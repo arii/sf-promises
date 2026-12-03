@@ -531,11 +531,7 @@ class CandidateExportTests(unittest.TestCase):
         json_raw = docs_json.read_text(encoding="utf-8")
         self.assertNotIn("/home/", json_raw, "Found /home/ path leak in docs/data.json")
         self.assertNotIn("/mnt/", json_raw, "Found /mnt/ path leak in docs/data.json")
-        docs_js = Path("docs/data.js")
-        if docs_js.exists():
-            js_raw = docs_js.read_text(encoding="utf-8")
-            self.assertNotIn("/home/", js_raw, "Found /home/ path leak in docs/data.js")
-            self.assertNotIn("/mnt/", js_raw, "Found /mnt/ path leak in docs/data.js")
+        self.assertFalse(Path("docs/data.js").exists(), "docs/data.js was retired; data.json is the only data file")
 
         # 10. Metadata has valid commit_sha and exported_at
         meta = data.get("metadata", {})
