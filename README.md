@@ -27,39 +27,9 @@ live on a shared Archil disk that every machine mounts at `/mnt/archil` (see
 [Workspace setup](#workspace-setup)). Work reads and writes the disk directly;
 nothing is copied to a machine-local database.
 
-The current product requirements are in [PRD.md](PRD.md). The original
-`Archil Hackathon Nov 10 - SF Promises Export/` contains historical plans and
-research and the historical runbook; its old counts and budget limits are
-not proof of current results.
+## Agents
 
-## For agents: start here
-
-1. Read this README.
-2. Open ONLY your lane brief in `agent/lanes/` and follow it.
-3. Record current checks and blockers in the collaboration log; the hackathon runbook is historical.
-4. Comments/collaboration go in `WORKING_NOTES.md`. Blockers/questions go in
-   `QUESTIONS.md`.
-
-### Optional agent skills
-
-The SF Promises-specific `keenable-temporal-audit` skill ships with this repo
-(`.agents/skills/`). No external skills are required to develop, test,
-or deploy SF Promises.
-
-Install generic skills only when needed, directly from their upstream sources.
-For example, `npx skills add microsoft/playwright-cli --skill playwright-cli -g`
-installs the Playwright skill without adding files to this checkout.
-
-| Skills | Upstream |
-| --- | --- |
-| General engineering practices | [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills) |
-| Playwright CLI | [microsoft/playwright-cli](https://github.com/microsoft/playwright-cli) |
-| Hugging Face | [huggingface/skills](https://github.com/huggingface/skills) |
-| LangGraph | [langchain-ai/langchain-skills](https://github.com/langchain-ai/langchain-skills) |
-| Remotion | [remotion-dev/skills](https://github.com/remotion-dev/skills) |
-| Impeccable | [pbakaus/impeccable](https://github.com/pbakaus/impeccable) |
-
-Don't commit personal installs or downloaded copies to this public repo.
+Agent instructions live in [AGENTS.md](AGENTS.md).
 
 ## Dispatch: tell an agent one line
 
@@ -93,9 +63,6 @@ for new work; do not replace the shared archive with an empty database.
 - Blocked 15 minutes on your lane? Cut scope per your brief's cut rule and keep
   moving. Never block another lane.
 - `.env` holds keys and stays out of version control. No secrets in the DB.
-- Specs: `Archil Hackathon Nov 10 - SF Promises Export/02-technical-design.md`
-  (schema, enums, pipeline), `.../03-validation-and-tests.md` (N01–N12),
-  `.../10-event-runbook.md` (checkpoints, cut rules).
 
 ## Key paths
 
@@ -105,12 +72,7 @@ for new work; do not replace the shared archive with an empty database.
 - Intake reports: `<workspace>/runs/intake-round/results.json`
 - Code: `src/checks.py`, `src/arbitrator.py` — Fixtures: `mocks/`
 - Tests: `tests/test_checks.py` (`pytest`)
-- Seed data: `Archil Hackathon Nov 10 - SF Promises Export/05-sources-and-seed-promises.md`,
-  `.../data/promises-P13-P112.csv`
-
-The extended CSV is currently used by the validation harness; do not remove it
-until its inputs and independent test expectations have been migrated and
-verified. Keep `mocks/` for deterministic offline tests.
+Keep `mocks/` for deterministic offline tests.
 
 ## Workspace setup
 
@@ -136,7 +98,7 @@ ls "$SF_PROMISES_WORKSPACE"                   # promises.db  sources/  staging/
 
 `scripts/mount_archil.sh [--read-only]` runs these steps and is safe to re-run.
 `archil mount` runs as root; a sudoers rule for `/usr/bin/archil` makes it
-passwordless (see `QUESTIONS.md`, item 5).
+passwordless.
 
 Unmount with `sudo archil unmount /mnt/archil` (not `umount`). Add
 `--read-only` when you only need to read. Inside Docker, the container needs
@@ -216,8 +178,8 @@ historical database and evidence have been recovered and validated.
 V2 is incomplete and does not publish verdicts. Its offline pieces use a
 separate schema, content-addressed sources, preliminary gates, separate
 advocate bundles and review-only snapshots. A successful preliminary screen
-is not proof of a claim. See `PROGRESS_REPORT.md` for verified increments and
-blockers; do not use the incomplete components to replace the live site.
+is not proof of a claim. Do not use the incomplete components to replace the
+live site.
 
 Run the Python tests from the repository root with `python3 -m pytest`. To
 regenerate unverified snapshot leads without overwriting an existing file:
@@ -273,17 +235,10 @@ python3 -m scripts.workspace_backup verify --workspace /path/to/restore-test
 
 The script uses SQLite's backup API, copies sources/manifests, checks SQLite
 `quick_check`/foreign keys, verifies content-addressed filenames and a complete
-SHA-256 inventory, and refuses overwrite. Record the Git hash, dirty state,
-UTC timestamp, destination and verification output in `WORKING_NOTES.md`.
-Keep writers stopped until completion. Source records may contain historical
+SHA-256 inventory, and refuses overwrite. Keep writers stopped until completion. Source records may contain historical
 absolute paths: recovery must reconcile those paths and evidence provenance
 before switching a restored archive into production; this script preserves
 the database and saved bytes rather than rewriting historical records.
 
 Retain the last known-good Pages files separately. To roll back publication,
 restore that reviewed export, not an unvalidated database-generated replacement.
-
-## Event milestones
-
-The runbook records the event milestones, current checks, and cut rules. Its
-target counts are goals, not verified totals.

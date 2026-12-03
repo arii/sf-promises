@@ -4,18 +4,36 @@
 
 Read `README.md`, then your lane brief in `agent/lanes/`. Dispatch needs only:
 "read README, work on Verdict" (or Fetcher, Extractor, Demo Page, Tests).
+Open ONLY your lane brief in `agent/lanes/` and follow it.
+
+### Optional agent skills
+
+The SF Promises-specific `keenable-temporal-audit` skill ships with this repo
+(`.agents/skills/`). No external skills are required to develop, test,
+or deploy SF Promises.
+
+Install generic skills only when needed, directly from their upstream sources.
+For example, `npx skills add microsoft/playwright-cli --skill playwright-cli -g`
+installs the Playwright skill without adding files to this checkout.
+
+| Skills | Upstream |
+| --- | --- |
+| General engineering practices | [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills) |
+| Playwright CLI | [microsoft/playwright-cli](https://github.com/microsoft/playwright-cli) |
+| Hugging Face | [huggingface/skills](https://github.com/huggingface/skills) |
+| LangGraph | [langchain-ai/langchain-skills](https://github.com/langchain-ai/langchain-skills) |
+| Remotion | [remotion-dev/skills](https://github.com/remotion-dev/skills) |
+| Impeccable | [pbakaus/impeccable](https://github.com/pbakaus/impeccable) |
+
+Don't commit personal installs or downloaded copies to this public repo.
 
 ## Code Map
 
 - `README.md` — dispatch surface: lane table, shared rules, checkpoints
 - `agent/lanes/lane-b-fetcher.md` … `lane-f-tests.md` — self-contained lane briefs
-- `Archil Hackathon Nov 10 - SF Promises Export` — specs (`02-technical-design.md`,
-  `03-validation-and-tests.md`, `05-sources-and-seed-promises.md`,
-  `10-event-runbook.md` = status checkboxes, `data/`, `src/` reference code)
 - `src/` — `schema.sql`, `checks.py`, `arbitrator.py` (Verdict lane owns)
 - `tests/` — full suite (622 passing on 2026-11-23), keep green (`python3 -m pytest`)
 - `mocks/` — P02/P05 fixtures for advocates and demo
-- `WORKING_NOTES.md` — collaboration log · `QUESTIONS.md` — blockers/questions
 - `SF_PROMISES_WORKSPACE` (default `/mnt/archil/workspace`, the shared Archil disk; mount it per README "Workspace setup") — `promises.db`, `sources/`, `staging/`
 
 ## Rules
@@ -105,9 +123,7 @@ python3 -m scripts.workspace_backup verify --workspace /path/to/restore-test
 
 The script uses SQLite's backup API, copies sources/manifests, checks SQLite
 `quick_check`/foreign keys, verifies content-addressed filenames and a complete
-SHA-256 inventory, and refuses overwrite. Record the Git hash, dirty state,
-UTC timestamp, destination and verification output in `WORKING_NOTES.md`.
-Keep writers stopped until completion. Source records may contain historical
+SHA-256 inventory, and refuses overwrite. Keep writers stopped until completion. Source records may contain historical
 absolute paths: recovery must reconcile those paths and evidence provenance
 before switching a restored archive into production; this script preserves
 the database and saved bytes rather than rewriting historical records.

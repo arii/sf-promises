@@ -220,7 +220,7 @@ databases need a schema migration first.
    - letting the outcome stage accept delivery **or** survival when the other
      is not yet applicable.
 5. **Decide.** Adopt only the changes that raise recall without raising
-   false accepts or lowering gold agreement. Record the decision in `PRD.md`.
+   false accepts or lowering gold agreement.
 
 ## Success criteria
 
@@ -230,7 +230,7 @@ databases need a schema migration first.
   correct reason.
 - False-accept rate stays 0.0% on the 50 adversarial mutations, and gold-set
   agreement does not drop.
-- Every rule change is documented in `PRD.md` and covered by a test.
+- Every rule change is covered by a test.
 
 ## Constraints
 
@@ -248,7 +248,5 @@ databases need a schema migration first.
   `src/lifecycle_rubric.py` (`decide_verdict`), `src/relevance.py`.
 - Queue: `seeds/discovery_targets.json` (built by
   `scripts/build_discovery_queue.py`) and `seeds/canonical_targets.json`.
-- Run log: `WORKING_NOTES.md`, 2026-11-23, "First v2 audit of qualified
-  discovery candidates".
 - The v2 database from the first run: `/mnt/archil/workspace/v2/promises.db`
   (12 candidates, 14 quarantine rows, 4 `promises_pending`).

@@ -8,7 +8,7 @@ code to make tests pass.
 ## Owns / touches
 - Writes: test harness code, `test_cases`, `test_runs`, `test_results` rows.
 - Must not touch: `src/` pipeline code, demo, fetcher/extractors. A failing
-  test is a real contract — report it in `WORKING_NOTES.md`, do not weaken it.
+  test is a real contract — do not weaken it.
 
 ## Inputs
 - N01–N12 definitions: `Archil Hackathon Nov 10 - SF Promises Export/03-validation-and-tests.md`
