@@ -69,6 +69,31 @@ window.runCheck = async () => {
     g.c.scrollLeft = g.cards[3].offsetLeft - g.c.offsetLeft; await sleep(100); await settle();
     await width(390); await settle(); checkSwipe('back to 390, slide 4', geo());
     await width(1100); await sleep(300); await width(390); await settle(); checkSwipe('desktop round trip', geo());
+    const d = f.contentDocument;
+    const tabs = [...d.querySelectorAll('#explore [role="tab"]')];
+    function checkTab(index, label) {
+      tabs.forEach((tab, i) => {
+        const panel = d.getElementById(tab.getAttribute('aria-controls'));
+        const selected = i === index;
+        if (tab.getAttribute('aria-selected') !== String(selected) ||
+            tab.tabIndex !== (selected ? 0 : -1) ||
+            panel?.getAttribute('role') !== 'tabpanel' ||
+            panel?.getAttribute('aria-labelledby') !== tab.id ||
+            (panel?.getClientRects().length > 0) !== selected) {
+          out.errors.push(label + ': incorrect state for ' + tab.id);
+        }
+      });
+    }
+    if (tabs.length !== 2) throw Error('expected exactly two Explore tabs');
+    checkTab(0, 'initial tab');
+    tabs[0].focus();
+    for (const [key, index] of [['ArrowLeft', 1], ['ArrowRight', 0], ['End', 1], ['Home', 0]]) {
+      d.activeElement.dispatchEvent(new f.contentWindow.KeyboardEvent('keydown', {key, bubbles: true}));
+      checkTab(index, key);
+      if (d.activeElement !== tabs[index]) out.errors.push(key + ': focus did not follow selection');
+    }
+    tabs[1].click();
+    checkTab(1, 'click');
   } catch (e) { out.errors.push('exception: ' + e); }
   return out;
 };

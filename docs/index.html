@@ -304,13 +304,13 @@
         <!-- Carousel Pagination & Navigation Controls -->
         <div class="carousel-controls-bar" id="stories-carousel-controls" aria-label="Featured Stories Carousel Controls">
           <button type="button" class="carousel-arrow btn-carousel-prev" id="btn-carousel-prev" aria-label="Previous featured story">&#8249;</button>
-          <div class="carousel-dots-row" id="carousel-dots" role="tablist" aria-label="Story navigation dots">
-            <button type="button" class="carousel-dot active" data-index="0" aria-label="Go to story 1 of 6" role="tab" aria-selected="true"></button>
-            <button type="button" class="carousel-dot" data-index="1" aria-label="Go to story 2 of 6" role="tab" aria-selected="false"></button>
-            <button type="button" class="carousel-dot" data-index="2" aria-label="Go to story 3 of 6" role="tab" aria-selected="false"></button>
-            <button type="button" class="carousel-dot" data-index="3" aria-label="Go to story 4 of 6" role="tab" aria-selected="false"></button>
-            <button type="button" class="carousel-dot" data-index="4" aria-label="Go to story 5 of 6" role="tab" aria-selected="false"></button>
-            <button type="button" class="carousel-dot" data-index="5" aria-label="Go to story 6 of 6" role="tab" aria-selected="false"></button>
+          <div class="carousel-dots-row" id="carousel-dots" role="group" aria-label="Story navigation dots">
+            <button type="button" class="carousel-dot active" data-index="0" aria-label="Go to story 1 of 6" aria-current="true"></button>
+            <button type="button" class="carousel-dot" data-index="1" aria-label="Go to story 2 of 6"></button>
+            <button type="button" class="carousel-dot" data-index="2" aria-label="Go to story 3 of 6"></button>
+            <button type="button" class="carousel-dot" data-index="3" aria-label="Go to story 4 of 6"></button>
+            <button type="button" class="carousel-dot" data-index="4" aria-label="Go to story 5 of 6"></button>
+            <button type="button" class="carousel-dot" data-index="5" aria-label="Go to story 6 of 6"></button>
           </div>
           <span class="carousel-counter font-mono" id="carousel-counter">1 / 6 &middot; Swipe &rarr;</span>
           <button type="button" class="carousel-arrow btn-carousel-next" id="btn-carousel-next" aria-label="Next featured story">&#8250;</button>
@@ -324,12 +324,12 @@
           <p class="section-lead">Search and filter the 86 published commitments, or switch to the rejected and test records that never reached the registry.</p>
         </div>
 
-        <div class="tabs-container" role="tablist" aria-label="Commitments view options">
-          <div class="tab-buttons-group">
-            <button type="button" class="tab-nav-btn active" id="tab-btn-promises" role="tab" aria-selected="true" aria-controls="promises-table-container">
+        <div class="tabs-container">
+          <div class="tab-buttons-group" role="tablist" aria-label="Commitments view options">
+            <button type="button" class="tab-nav-btn active" id="tab-btn-promises" role="tab" aria-selected="true" aria-controls="promises-panel">
               Commitment Registry <span class="tab-badge font-mono" id="tab-count-promises">86</span>
             </button>
-            <button type="button" class="tab-nav-btn" id="tab-btn-quarantine" role="tab" aria-selected="false" aria-controls="quarantine-table-container">
+            <button type="button" class="tab-nav-btn" id="tab-btn-quarantine" role="tab" aria-selected="false" aria-controls="quarantine-panel" tabindex="-1">
               Rejected &amp; Test Records <span class="tab-badge font-mono" id="tab-count-quarantine">13</span>
             </button>
           </div>
@@ -342,6 +342,7 @@
           </div>
         </div>
 
+        <div id="promises-panel" role="tabpanel" aria-labelledby="tab-btn-promises">
         <!-- Primary Explore Control Row: Search + Segmented Verdict Filters + More Filters Button -->
         <div class="explore-primary-controls">
           <div class="search-input-wrapper">
@@ -461,11 +462,6 @@
           <span class="chips-label">ACTIVE FILTERS:</span>
           <div class="chips-container" id="chips-container"></div>
           <button type="button" class="btn-clear-all" id="btn-clear-all-chips">Clear all &times;</button>
-        </div>
-
-        <!-- Quarantine Header Line (visible only when Quarantine tab active) -->
-        <div class="quarantine-header-status hidden" id="quarantine-header-status">
-          <p class="quarantine-header-line">13 items stopped before publishing: 12 planted tests, 1 real candidate. 0 reached the main table.</p>
         </div>
 
         <!-- DESKTOP 4-COLUMN TABLE (>=768px) -->
@@ -2832,8 +2828,109 @@
           <div class="promises-empty-state" id="promises-empty-state" hidden></div>
         </div>
 
+        <!-- VIEW 2: GEOGRAPHIC MAP & SUPERVISOR DISTRICTS -->
+        <div class="explore-view-panel hidden" id="explore-map-view" aria-label="San Francisco Geographic Map and District Coverage">
+          <div class="map-layout-grid">
+            <div class="sf-svg-map-card">
+              <div class="map-card-header">
+                <div>
+                  <h3 class="map-card-title">San Francisco Coordinate Map</h3>
+                  <p class="map-card-sub">Solid markers show exact street locations; ringed markers denote citywide or regional display centroids (never physical claim sites).</p>
+                </div>
+                <div class="map-legend font-mono">
+                  <span class="legend-item"><span class="pin-dot kept"></span>Kept</span>
+                  <span class="legend-item"><span class="pin-dot broken"></span>Broken</span>
+                  <span class="legend-item"><span class="pin-dot in_progress"></span>In progress</span>
+                  <span class="legend-item"><span class="pin-ring"></span>Display Centroid</span>
+                </div>
+              </div>
+              <div class="map-mode-bar">
+                <div class="map-mode-toggle" role="group" aria-label="Map style">
+                  <button type="button" class="btn-map-mode" id="btn-map-mode-street" data-map-mode="street" aria-pressed="false" aria-describedby="map-mode-note">Street map</button>
+                  <button type="button" class="btn-map-mode" id="btn-map-mode-simple" data-map-mode="simple" aria-pressed="true" aria-describedby="map-mode-note">Simple map</button>
+                </div>
+                <p class="map-mode-note" id="map-mode-note">The simple map is keyboard accessible: every marker is a button.</p>
+              </div>
+              <div class="street-map-wrap hidden" id="street-map-wrap">
+                <div class="street-map" id="street-map"></div>
+              </div>
+              <div class="street-map-regional hidden" id="street-map-regional"></div>
+              <div class="sf-svg-canvas-wrap" id="sf-svg-map-wrap"></div>
+              <div class="map-selected-card hidden" id="map-selected-card"></div>
+            </div>
+            <div class="district-coverage-card">
+              <h3 class="map-card-title">Supervisor District Coverage (D1&ndash;D11)</h3>
+              <p class="map-card-sub">Published records omit Districts 2, 4, 8, and 11; the stratified intake queue fills those coverage gaps.</p>
+              <div class="district-bars-list" id="district-bars-list"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- VIEW 3: CANONICAL ENTITY ACCOUNTABILITY PROFILES -->
+        <div class="explore-view-panel hidden" id="explore-entities-view" aria-label="Accountability Profiles by Entity">
+          <div class="entities-header-note">
+            <strong>Sample-size disclosure:</strong> 24 of 31 canonical entities have only 1 recorded commitment (flagged <code>n=1 caution</code> below) so raw percentages should not be read as broad track records.
+          </div>
+          <div class="entities-grid" id="entities-profiles-grid"></div>
+        </div>
+
+        <!-- VIEW 4: EVIDENCE QUALITY, CONTRADICTION & SOURCING AUDIT DASHBOARD -->
+        <div class="explore-view-panel hidden" id="explore-audit-view" aria-label="Evidence Quality and Coverage Audit Dashboard">
+          <div class="audit-kpis-grid" id="audit-kpis-grid"></div>
+          <div class="audit-two-col">
+            <div class="audit-panel-card">
+              <h3>10-Pillar Coverage: Published vs. Qualified Intake</h3>
+              <p class="audit-panel-sub">Shows concentration in Civic/Housing (52%) alongside outcome-blind intake diversification.</p>
+              <div id="audit-pillar-matrix"></div>
+            </div>
+            <div class="audit-panel-card">
+              <h3>Verification Activity</h3>
+              <p class="audit-panel-sub">Click any item to inspect its checks, contradictions, and source hash in the drawer.</p>
+              <div id="audit-review-queue-list"></div>
+            </div>
+          </div>
+          <div class="audit-two-col">
+            <div class="audit-panel-card">
+              <h3>Discovery Funnel: Intake to Verification</h3>
+              <p class="audit-panel-sub">Stage counts from the exported funnel summary. Intake-register and database stages measure different cohorts, so conversion rates never mix them.</p>
+              <div id="audit-funnel-bars"></div>
+            </div>
+            <div class="audit-panel-card">
+              <h3>Rejection Reason Codes</h3>
+              <p class="audit-panel-sub">Reason-code distribution across the rejected and test records; codes sum exactly to the record count.</p>
+              <div id="audit-reason-bars"></div>
+            </div>
+          </div>
+          <div class="audit-panel-card">
+            <h3>Blocked-Domain Denials</h3>
+            <p class="audit-panel-sub">Per-domain histogram of leads the allowlist denied during discovery, tagged with each domain's reviewed source type.</p>
+            <div id="audit-denial-bars"></div>
+          </div>
+          <div class="audit-panel-card">
+            <h3>Per-Window Discovery Funnels</h3>
+            <p class="audit-panel-sub">Each discovery window's funnel (raw results → allowlisted → archived sources → leads → gate reached), summed over its recorded rounds — a horizon change is visible by comparing windows round over round.</p>
+            <div id="audit-window-funnel-bars"></div>
+          </div>
+        </div>
+
+        <!-- Pagination Controls -->
+        <div class="pagination-controls" id="pagination-controls">
+          <button type="button" class="btn-pagination-primary" id="btn-show-more">
+            Show 10 more
+          </button>
+          <button type="button" class="btn-pagination-tertiary" id="btn-show-all">
+            Show all 86
+          </button>
+        </div>
+
+        </div><!-- end promises panel -->
+
+        <div id="quarantine-panel" role="tabpanel" aria-labelledby="tab-btn-quarantine" tabindex="0" hidden>
+        <div class="quarantine-header-status" id="quarantine-header-status">
+          <p class="quarantine-header-line">13 items stopped before publishing: 12 planted tests, 1 real candidate. 0 reached the main table.</p>
+        </div>
         <!-- Unified Quarantine Registry Cards (Exactly 13 items) -->
-        <div class="quarantine-cards-container hidden" id="quarantine-table-container">
+        <div class="quarantine-cards-container" id="quarantine-table-container">
           <div class="quarantine-cards-list" id="quarantine-cards-list">
               <div class="quarantine-card" id="quarantine-card-Q-N01" data-qid="Q-N01">
                 <div class="quarantine-card-header">
@@ -3084,101 +3181,7 @@
               </div>
           </div><!-- end quarantine cards -->
         </div>
-
-        <!-- VIEW 2: GEOGRAPHIC MAP & SUPERVISOR DISTRICTS -->
-        <div class="explore-view-panel hidden" id="explore-map-view" aria-label="San Francisco Geographic Map and District Coverage">
-          <div class="map-layout-grid">
-            <div class="sf-svg-map-card">
-              <div class="map-card-header">
-                <div>
-                  <h3 class="map-card-title">San Francisco Coordinate Map</h3>
-                  <p class="map-card-sub">Solid markers show exact street locations; ringed markers denote citywide or regional display centroids (never physical claim sites).</p>
-                </div>
-                <div class="map-legend font-mono">
-                  <span class="legend-item"><span class="pin-dot kept"></span>Kept</span>
-                  <span class="legend-item"><span class="pin-dot broken"></span>Broken</span>
-                  <span class="legend-item"><span class="pin-dot in_progress"></span>In progress</span>
-                  <span class="legend-item"><span class="pin-ring"></span>Display Centroid</span>
-                </div>
-              </div>
-              <div class="map-mode-bar">
-                <div class="map-mode-toggle" role="group" aria-label="Map style">
-                  <button type="button" class="btn-map-mode" id="btn-map-mode-street" data-map-mode="street" aria-pressed="false" aria-describedby="map-mode-note">Street map</button>
-                  <button type="button" class="btn-map-mode" id="btn-map-mode-simple" data-map-mode="simple" aria-pressed="true" aria-describedby="map-mode-note">Simple map</button>
-                </div>
-                <p class="map-mode-note" id="map-mode-note">The simple map is keyboard accessible: every marker is a button.</p>
-              </div>
-              <div class="street-map-wrap hidden" id="street-map-wrap">
-                <div class="street-map" id="street-map"></div>
-              </div>
-              <div class="street-map-regional hidden" id="street-map-regional"></div>
-              <div class="sf-svg-canvas-wrap" id="sf-svg-map-wrap"></div>
-              <div class="map-selected-card hidden" id="map-selected-card"></div>
-            </div>
-            <div class="district-coverage-card">
-              <h3 class="map-card-title">Supervisor District Coverage (D1&ndash;D11)</h3>
-              <p class="map-card-sub">Published records omit Districts 2, 4, 8, and 11; the stratified intake queue fills those coverage gaps.</p>
-              <div class="district-bars-list" id="district-bars-list"></div>
-            </div>
-          </div>
-        </div>
-
-        <!-- VIEW 3: CANONICAL ENTITY ACCOUNTABILITY PROFILES -->
-        <div class="explore-view-panel hidden" id="explore-entities-view" aria-label="Accountability Profiles by Entity">
-          <div class="entities-header-note">
-            <strong>Sample-size disclosure:</strong> 24 of 31 canonical entities have only 1 recorded commitment (flagged <code>n=1 caution</code> below) so raw percentages should not be read as broad track records.
-          </div>
-          <div class="entities-grid" id="entities-profiles-grid"></div>
-        </div>
-
-        <!-- VIEW 4: EVIDENCE QUALITY, CONTRADICTION & SOURCING AUDIT DASHBOARD -->
-        <div class="explore-view-panel hidden" id="explore-audit-view" aria-label="Evidence Quality and Coverage Audit Dashboard">
-          <div class="audit-kpis-grid" id="audit-kpis-grid"></div>
-          <div class="audit-two-col">
-            <div class="audit-panel-card">
-              <h3>10-Pillar Coverage: Published vs. Qualified Intake</h3>
-              <p class="audit-panel-sub">Shows concentration in Civic/Housing (52%) alongside outcome-blind intake diversification.</p>
-              <div id="audit-pillar-matrix"></div>
-            </div>
-            <div class="audit-panel-card">
-              <h3>Verification Activity</h3>
-              <p class="audit-panel-sub">Click any item to inspect its checks, contradictions, and source hash in the drawer.</p>
-              <div id="audit-review-queue-list"></div>
-            </div>
-          </div>
-          <div class="audit-two-col">
-            <div class="audit-panel-card">
-              <h3>Discovery Funnel: Intake to Verification</h3>
-              <p class="audit-panel-sub">Stage counts from the exported funnel summary. Intake-register and database stages measure different cohorts, so conversion rates never mix them.</p>
-              <div id="audit-funnel-bars"></div>
-            </div>
-            <div class="audit-panel-card">
-              <h3>Rejection Reason Codes</h3>
-              <p class="audit-panel-sub">Reason-code distribution across the rejected and test records; codes sum exactly to the record count.</p>
-              <div id="audit-reason-bars"></div>
-            </div>
-          </div>
-          <div class="audit-panel-card">
-            <h3>Blocked-Domain Denials</h3>
-            <p class="audit-panel-sub">Per-domain histogram of leads the allowlist denied during discovery, tagged with each domain's reviewed source type.</p>
-            <div id="audit-denial-bars"></div>
-          </div>
-          <div class="audit-panel-card">
-            <h3>Per-Window Discovery Funnels</h3>
-            <p class="audit-panel-sub">Each discovery window's funnel (raw results → allowlisted → archived sources → leads → gate reached), summed over its recorded rounds — a horizon change is visible by comparing windows round over round.</p>
-            <div id="audit-window-funnel-bars"></div>
-          </div>
-        </div>
-
-        <!-- Pagination Controls -->
-        <div class="pagination-controls" id="pagination-controls">
-          <button type="button" class="btn-pagination-primary" id="btn-show-more">
-            Show 10 more
-          </button>
-          <button type="button" class="btn-pagination-tertiary" id="btn-show-all">
-            Show all 86
-          </button>
-        </div>
+        </div><!-- end quarantine panel -->
 
         <!-- Back to Top Button -->
         <div class="back-to-top-row">
