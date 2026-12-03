@@ -1123,60 +1123,20 @@
 
   function setTab(tabName) {
     activeTab = tabName;
-    const tabPromises = document.getElementById('tab-btn-promises');
-    const tabQuarantine = document.getElementById('tab-btn-quarantine');
-    const tablePromises = document.getElementById('promises-table-container');
-    const containerQuarantine = document.getElementById('quarantine-table-container');
-    const qHeader = document.getElementById('quarantine-header-status');
-    const primaryControls = document.querySelector('.explore-primary-controls');
-    const moreFiltersPanel = document.getElementById('more-filters-panel');
-    const showingStatus = document.getElementById('table-showing-status');
-    const paginationControls = document.getElementById('pagination-controls');
-    const viewSwitcher = document.getElementById('view-mode-switcher');
-
-    if (tabName === 'quarantine') {
-      if (tabPromises) {
-        tabPromises.classList.remove('active');
-        tabPromises.setAttribute('aria-selected', 'false');
+    for (const name of ['promises', 'quarantine']) {
+      const selected = name === tabName;
+      const tab = document.getElementById(`tab-btn-${name}`);
+      const panel = document.getElementById(`${name}-panel`);
+      if (tab) {
+        tab.classList.toggle('active', selected);
+        tab.setAttribute('aria-selected', String(selected));
+        tab.tabIndex = selected ? 0 : -1;
       }
-      if (tabQuarantine) {
-        tabQuarantine.classList.add('active');
-        tabQuarantine.setAttribute('aria-selected', 'true');
-      }
-
-      // Hide verified-only controls and alternate views
-      if (viewSwitcher) viewSwitcher.classList.add('hidden');
-      if (primaryControls) primaryControls.classList.add('hidden');
-      if (moreFiltersPanel) moreFiltersPanel.classList.add('hidden');
-      if (showingStatus) showingStatus.classList.add('hidden');
-      if (paginationControls) paginationControls.classList.add('hidden');
-      if (tablePromises) tablePromises.classList.add('hidden');
-      setViewMode(activeViewMode, false);
-
-      // Show quarantine elements
-      if (qHeader) qHeader.classList.remove('hidden');
-      if (containerQuarantine) containerQuarantine.classList.remove('hidden');
-    } else {
-      if (tabQuarantine) {
-        tabQuarantine.classList.remove('active');
-        tabQuarantine.setAttribute('aria-selected', 'false');
-      }
-      if (tabPromises) {
-        tabPromises.classList.add('active');
-        tabPromises.setAttribute('aria-selected', 'true');
-      }
-
-      // Restore verified controls
-      if (viewSwitcher) viewSwitcher.classList.remove('hidden');
-      if (primaryControls) primaryControls.classList.remove('hidden');
-      if (showingStatus) showingStatus.classList.remove('hidden');
-
-      // Hide quarantine elements
-      if (qHeader) qHeader.classList.add('hidden');
-      if (containerQuarantine) containerQuarantine.classList.add('hidden');
-
-      setViewMode(activeViewMode, true);
+      if (panel) panel.hidden = !selected;
     }
+    const viewSwitcher = document.getElementById('view-mode-switcher');
+    if (viewSwitcher) viewSwitcher.classList.toggle('hidden', tabName !== 'promises');
+    setViewMode(activeViewMode, tabName === 'promises');
   }
 
   function switchToQuarantineAndHighlight(qid) {
@@ -3390,10 +3350,23 @@
     });
 
     // Tabs switching
-    const tabPromises = document.getElementById('tab-btn-promises');
-    const tabQuarantine = document.getElementById('tab-btn-quarantine');
-    if (tabPromises) tabPromises.addEventListener('click', () => setTab('promises'));
-    if (tabQuarantine) tabQuarantine.addEventListener('click', () => setTab('quarantine'));
+    const tabNames = ['promises', 'quarantine'];
+    tabNames.forEach((name, index) => {
+      const tab = document.getElementById(`tab-btn-${name}`);
+      if (!tab) return;
+      tab.addEventListener('click', () => setTab(name));
+      tab.addEventListener('keydown', event => {
+        let next;
+        if (event.key === 'Home') next = 0;
+        else if (event.key === 'End') next = tabNames.length - 1;
+        else if (event.key === 'ArrowLeft') next = (index - 1 + tabNames.length) % tabNames.length;
+        else if (event.key === 'ArrowRight') next = (index + 1) % tabNames.length;
+        else return;
+        event.preventDefault();
+        setTab(tabNames[next]);
+        document.getElementById(`tab-btn-${tabNames[next]}`)?.focus();
+      });
+    });
 
     // Segmented verdict filters
     document.querySelectorAll('.btn-seg-verdict').forEach(btn => {
@@ -3737,10 +3710,10 @@
         dots.forEach((d, i) => {
           if (i === idx) {
             d.classList.add('active');
-            d.setAttribute('aria-selected', 'true');
+            d.setAttribute('aria-current', 'true');
           } else {
             d.classList.remove('active');
-            d.setAttribute('aria-selected', 'false');
+            d.removeAttribute('aria-current');
           }
         });
         if (carouselCounter) {
