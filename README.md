@@ -149,6 +149,37 @@ reported and never published. Added records carry `pipeline: "v2"`; duplicates
 are skipped; counts and `database_status.v2_merge` say how many came from v2.
 Only the staging directory is written.
 
+### Verify a held round-3 export
+
+For #125, verify against the shared Archil workspace, not a local recovery
+copy or a previous `docs/data.json`. On a read-only mount, stage the export
+outside both the mount and the live site:
+
+```bash
+mountpoint /mnt/archil
+workspace=/mnt/archil/workspace
+ls "$workspace"
+stage=$(mktemp -d "$HOME/sf-promises-export-review.XXXXXXXX")
+shards=()
+for shard in "$workspace"/v2-run2/shard-{0..3} "$workspace"/v2-run3/shard-{0..7}; do
+  shards+=(--v2-db "$shard/promises.db" --v2-sources "$shard/sources")
+done
+python3 -m src.export_data --db "$workspace/promises.db" \
+  --output-dir "$stage/baseline" "${shards[@]}"
+```
+
+Use the four run-2 shards and eight run-3 shards. If database validation
+fails, record the error and stop; do not substitute a local database or
+create a foreign-key baseline to bypass the check. For a successful export,
+record the staging path, promise IDs and counts, verdict and source-hash
+differences, and whether the staged JSON is byte-equivalent to #120. Check
+all 85 additions against the run-3 shard rows and list missing or differing
+records. For #123, rerun the exporter with the candidate enrichment code in a
+separate checkout and stage to a different directory; compare the summary
+text by promise ID. Do not run the standalone enrichment script against the
+live data. Verification does not authorize publishing or replacing files in
+`docs/`.
+
 ### Credentials
 
 Keys live in a git-ignored `.env` at the repository root. `.env.example` lists
