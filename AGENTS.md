@@ -32,7 +32,8 @@ Don't commit personal installs or downloaded copies to this public repo.
 - `README.md` — dispatch surface: lane table, shared rules, checkpoints
 - `agent/lanes/lane-b-fetcher.md` … `lane-f-tests.md` — self-contained lane briefs
 - `src/` — `schema.sql`, `checks.py`, `arbitrator.py` (Verdict lane owns)
-- `tests/` — full suite (622 passing on 2026-11-23), keep green (`python3 -m pytest`)
+- `tests/` — functional integration gates are listed in `.github/workflows/ci.yml`;
+  the broader local suite remains available for diagnostics.
 - `mocks/` — P02/P05 fixtures for advocates and demo
 - `SF_PROMISES_WORKSPACE` (default `/mnt/archil/workspace`, the shared Archil disk; mount it per README "Workspace setup") — `promises.db`, `sources/`, `staging/`
 

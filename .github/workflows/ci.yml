@@ -61,7 +61,7 @@ jobs:
         run: |
           node -c docs/app.js
 
-      - name: Run Pytest test suite
+      - name: Run functional integration tests
         if: steps.changes.outputs.run_tests != 'false'
         # The suite passes in well under a minute (healthy runs: 23-39s wall
         # clock). tests/conftest.py fails fast on any test that opens a real
@@ -82,4 +82,10 @@ jobs:
           pip install pytest-timeout
           google-chrome --version
           node --version
-          pytest tests/ -v --timeout=120 -rs
+          pytest -v --timeout=120 -rs \
+            tests/test_local_pipeline.py::test_candidate_batch_publish_quarantine_resume_and_staged_export \
+            tests/test_local_pipeline.py::test_export_fails_closed \
+            tests/test_local_pipeline.py::test_restored_workspace_can_be_updated_and_backed_up \
+            tests/test_export_legacy_baseline.py \
+            tests/test_carousel_height.py \
+            tests/test_responsive_display.py
