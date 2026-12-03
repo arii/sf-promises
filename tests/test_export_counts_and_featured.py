@@ -72,8 +72,7 @@ class TestExportCountsAndFeatured(unittest.TestCase):
 
     def test_featured_ids_are_all_published_in_the_exported_dataset(self):
         import json
-        text = (ROOT / "docs/data.js").read_text(encoding="utf-8")
-        data = json.loads(text[text.index("{"):text.rindex("}") + 1])
+        data = json.loads((ROOT / "docs/data.json").read_text(encoding="utf-8"))
         published = {p["promise_id"] for p in data["promises"]}
         self.assertEqual([pid for pid in EXPORT.FEATURED_IDS if pid not in published], [])
 

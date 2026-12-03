@@ -257,7 +257,8 @@ def test_apply_v2_merge_rewrites_only_the_staged_export(base, tmp_path):
     merged = json.loads((staging / "data.json").read_text())
     assert merged["promises"][-1]["promise_id"] == "P901"
     assert merged["promises"][:-1] == base["promises"]
-    assert (staging / "data.js").read_text().startswith("/* SF Promises")
+    assert (staging / "data.json").is_file()
+    assert not (staging / "data.js").exists()
     assert (ROOT / "docs" / "data.json").read_bytes() == live_before
     assert legacy_text != (staging / "data.json").read_text()
     with pytest.raises(ValueError):
@@ -282,7 +283,7 @@ def test_cli_merges_v2_after_legacy_export(tmp_path):
     data = json.loads((out / "data.json").read_text())
     assert data["promises"][-1]["pipeline"] == "v2"
     assert data["database_status"]["v2_promises_added"] == 1
-    assert "P901" in (out / "data.js").read_text()
+    assert not (out / "data.js").exists()
     bad = subprocess.run(
         [sys.executable, "src/export_data.py", "--db", str(legacy / "promises.db"),
          "--output-dir", str(tmp_path / "out2"), "--v2-db", str(legacy / "promises.db")],
