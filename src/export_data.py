@@ -2206,12 +2206,12 @@ def main():
     else:
         export(allow_existing_fk_violations=args.allow_existing_fk_violations)
         for name in ("index.html", "app.js", "styles.css", "display-consistency.css", "list.min.js"):
-            source = docs / name
+            source = LIVE_DOCS / name
             if source.is_file():
                 shutil.copyfile(source, OUTPUT_DIR / name)
         # styles.css references fonts/ by relative URL; bundle them so the
         # staged preview does not depend on the repository checkout.
-        fonts = docs / "fonts"
+        fonts = LIVE_DOCS / "fonts"
         if fonts.is_dir():
             shutil.copytree(fonts, OUTPUT_DIR / "fonts", dirs_exist_ok=True)
         payload = json.loads(Path(OUT_JSON).read_text())
