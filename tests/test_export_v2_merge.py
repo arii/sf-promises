@@ -274,7 +274,7 @@ def test_cli_merges_v2_after_legacy_export(tmp_path):
     db, _ = make_v2(tmp_path / "v2", [{"pid": "P901"}])
     out = tmp_path / "out"
     result = subprocess.run(
-        [sys.executable, "docs/export_data.py", "--db", str(legacy / "promises.db"),
+        [sys.executable, "src/export_data.py", "--db", str(legacy / "promises.db"),
          "--output-dir", str(out), "--v2-db", str(db)],
         capture_output=True, text=True, cwd=ROOT)
     assert result.returncode == 0, result.stderr
@@ -284,7 +284,7 @@ def test_cli_merges_v2_after_legacy_export(tmp_path):
     assert data["database_status"]["v2_promises_added"] == 1
     assert "P901" in (out / "data.js").read_text()
     bad = subprocess.run(
-        [sys.executable, "docs/export_data.py", "--db", str(legacy / "promises.db"),
+        [sys.executable, "src/export_data.py", "--db", str(legacy / "promises.db"),
          "--output-dir", str(tmp_path / "out2"), "--v2-db", str(legacy / "promises.db")],
         capture_output=True, text=True, cwd=ROOT)
     assert bad.returncode != 0

@@ -15,8 +15,8 @@ from src.sources import archive_source
 
 
 def _load_exporter_module():
-    """Load docs/export_data.py by path (docs is not a package)."""
-    path = Path(__file__).resolve().parents[1] / "docs" / "export_data.py"
+    """Load src/export_data.py by path (the exporter is not a package module)."""
+    path = Path(__file__).resolve().parents[1] / "src" / "export_data.py"
     spec = importlib.util.spec_from_file_location("docs_export_data", path)
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)

@@ -135,7 +135,7 @@ python3 -m src.database "$SF_PROMISES_WORKSPACE/promises.db" # new work only
 python3 -m src.run_live --candidate-batch P01
 python3 -m src.run_live --durability-cycle --dry-run
 python3 scripts/run_intake_round.py
-python3 docs/export_data.py --output-dir "$SF_PROMISES_WORKSPACE/staging/exports/review"
+python3 -m src.export_data --output-dir "$SF_PROMISES_WORKSPACE/staging/exports/review"
 ```
 
 Intake and discovery need `KEENABLE_API_KEY`.
@@ -212,10 +212,12 @@ This writes unverified proposals to pending, not published promises. The
 command requires a newly initialized, supported v2 database and rechecks the
 saved source and metadata; it never creates a missing database.
 
-For an existing v2 database and source archive, write an export file:
+For an existing v2 database and source archive, stage an export outside `docs/`,
+then copy its `data.json` over the live snapshot:
 
 ```bash
-python3 -m src.export --database /path/to/v2.sqlite --sources /path/to/sources --output docs/data.json
+python3 -m src.export_data --db /path/to/v2.sqlite --sources /path/to/sources --output-dir /path/to/staging
+cp /path/to/staging/data.json docs/data.json
 ```
 
 Open `docs/index.html` to inspect its tallies, filters, and pipeline visualization.

@@ -9,7 +9,7 @@ using `scripts/upload_to_huggingface.py`.
 
 1. **Fresh export.** The script stages from the repo's export artifacts, not the
    database directly. Re-export first so the snapshot is current:
-   - `python docs/export_data.py` (refreshes `docs/data.json` and `docs/data.js`)
+   - `python3 -m src.export_data` (stage an export, then copy its `data.json` into `docs/`)
    - confirm `data/sf_promises_master.csv` and `data/intake_ledger.csv` are current
      (regenerate them with the export/consolidation scripts if a live round just ran).
 2. **Token.** A Hugging Face token with **write** access to `onasafari/sf-promises`

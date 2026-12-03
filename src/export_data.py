@@ -28,8 +28,9 @@ from src.workspace import database_path, workspace
 DB_PATH = os.environ.get("PROMISES_DB", str(database_path()))
 STAGING_DIR = os.environ.get("STAGING_DIR", str(workspace() / "staging"))
 OUT_JSON = "docs/data.json"
-OUT_JS = "docs/data.js"
 OUTPUT_DIR = Path("docs")
+# Staged exports must never land in the live site directory.
+LIVE_DOCS = Path(__file__).resolve().parents[1] / "docs"
 
 # Rich SF Neighborhoods mapping
 NEIGHBORHOOD_MAP = {
@@ -1259,7 +1260,7 @@ def _load_from_db(db_path):
     _db_ids = {p["promise_id"] for p in all_promises}
     _q_ids = {_qr["promise_id"] for _qr in real_quarantined}
     pending_ids = sorted(set(_csv_text) - _db_ids - _q_ids)
-    previous_export = Path(__file__).with_name("data.json")
+    previous_export = LIVE_DOCS / "data.json"
     if not _csv_text and previous_export.exists():
         # The seed CSV lives on the export worker, not in git. Without it the
         # pending queue would silently vanish from the snapshot, so carry it
@@ -1665,12 +1666,6 @@ def export(*, allow_existing_fk_violations=False):
     with open(OUT_JSON, "w", encoding="utf-8") as f:
         json.dump(payload, f, indent=2)
 
-    with open(OUT_JS, "w", encoding="utf-8") as f:
-        f.write("/* SF Promises - Dynamic SQLite Export */\n")
-        f.write("window.__DEMO_DATA__ = ")
-        json.dump(payload, f, indent=2)
-        f.write(";\n")
-
     pre_render_index_html(payload["promises"], payload["quarantined"], verdict_counts, commit_sha[:8])
 
     print("Data export complete.")
@@ -2000,7 +1995,6 @@ def pre_render_index_html(promises, quarantined, verdict_counts, commit_sha):
     import re
     # Cache-busting query strings
     html = re.sub(r'href="styles\.css(?:\?[^"]*)?"', f'href="styles.css?v={commit_sha}"', html)
-    html = re.sub(r'src="data\.js(?:\?[^"]*)?"', f'src="data.js?v={commit_sha}"', html)
     html = re.sub(r'src="app\.js(?:\?[^"]*)?"', f'src="app.js?v={commit_sha}"', html)
 
     # Keep every visible count and filter on the same latest-verdict snapshot.
@@ -2140,25 +2134,19 @@ def apply_v2_merge(output_dir, v2_sources):
     """Add v2-published promises to the staged export in ``output_dir``.
 
     ``v2_sources`` is a list of (database path, sources dir). Reads and
-    rewrites only data.json, data.js and index.html inside the staging
+    rewrites only data.json and index.html inside the staging
     directory; v2 databases and source trees are opened read-only.
     """
-    global OUTPUT_DIR, OUT_JSON, OUT_JS
+    global OUTPUT_DIR, OUT_JSON
     output_dir = Path(output_dir).resolve()
-    docs = Path(__file__).resolve().parent
-    if output_dir == docs or docs in output_dir.parents:
+    if output_dir == LIVE_DOCS or LIVE_DOCS in output_dir.parents:
         raise ValueError("Stage exports outside the live docs directory")
     OUTPUT_DIR = output_dir
-    OUT_JSON, OUT_JS = str(output_dir / "data.json"), str(output_dir / "data.js")
+    OUT_JSON = str(output_dir / "data.json")
     payload = json.loads(Path(OUT_JSON).read_text(encoding="utf-8"))
     report = merge_v2(payload, v2_sources)
     with open(OUT_JSON, "w", encoding="utf-8") as f:
         json.dump(payload, f, indent=2)
-    with open(OUT_JS, "w", encoding="utf-8") as f:
-        f.write("/* SF Promises - Dynamic SQLite Export */\n")
-        f.write("window.__DEMO_DATA__ = ")
-        json.dump(payload, f, indent=2)
-        f.write(";\n")
     pre_render_index_html(payload["promises"], payload["quarantined"],
                           payload["database_status"]["counts"],
                           payload["metadata"]["commit_sha"][:8])
@@ -2167,7 +2155,7 @@ def apply_v2_merge(output_dir, v2_sources):
 
 
 def main():
-    global DB_PATH, STAGING_DIR, OUT_JSON, OUT_JS, OUTPUT_DIR
+    global DB_PATH, STAGING_DIR, OUT_JSON, OUTPUT_DIR
     parser = argparse.ArgumentParser(description="Stage a validated database-backed export")
     parser.add_argument("--db", "--database", type=Path, default=Path(DB_PATH))
     parser.add_argument("--sources", type=Path)
@@ -2194,8 +2182,7 @@ def main():
     ]
     kind = validate_database(args.db, allow_existing_fk_violations=args.allow_existing_fk_violations)
     OUTPUT_DIR = args.output_dir.resolve()
-    docs = Path(__file__).resolve().parent
-    if OUTPUT_DIR == docs or docs in OUTPUT_DIR.parents:
+    if OUTPUT_DIR == LIVE_DOCS or LIVE_DOCS in OUTPUT_DIR.parents:
         parser.error("Stage exports outside the live docs directory")
     if v2_sources and kind == "current":
         parser.error("--v2-db merges into a legacy export, not a v2 review snapshot")
@@ -2207,7 +2194,7 @@ def main():
     OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
     DB_PATH = str(args.db.resolve())
     STAGING_DIR = os.environ.get("STAGING_DIR", str(args.db.resolve().parent / "staging"))
-    OUT_JSON, OUT_JS = str(OUTPUT_DIR / "data.json"), str(OUTPUT_DIR / "data.js")
+    OUT_JSON = str(OUTPUT_DIR / "data.json")
     if kind == "current":
         with sqlite3.connect(args.db.resolve().as_uri() + "?mode=ro", uri=True) as conn:
             write_candidate_snapshot(
@@ -2215,17 +2202,16 @@ def main():
                 as_of=datetime.now(timezone.utc), output=Path(OUT_JSON),
             )
         payload = json.loads(Path(OUT_JSON).read_text())
-        Path(OUT_JS).write_text("window.__DEMO_DATA__ = " + json.dumps(payload) + ";\n")
         print(f"Review-only export: {len(payload['promises'])} promises; {payload['tallies']}")
     else:
         export(allow_existing_fk_violations=args.allow_existing_fk_violations)
         for name in ("index.html", "app.js", "styles.css", "display-consistency.css", "list.min.js"):
-            source = docs / name
+            source = LIVE_DOCS / name
             if source.is_file():
                 shutil.copyfile(source, OUTPUT_DIR / name)
         # styles.css references fonts/ by relative URL; bundle them so the
         # staged preview does not depend on the repository checkout.
-        fonts = docs / "fonts"
+        fonts = LIVE_DOCS / "fonts"
         if fonts.is_dir():
             shutil.copytree(fonts, OUTPUT_DIR / "fonts", dirs_exist_ok=True)
         payload = json.loads(Path(OUT_JSON).read_text())

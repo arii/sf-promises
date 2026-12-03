@@ -69,7 +69,7 @@ SECTOR_PILLAR = {
     "Education & Youth": "Civic Life",
 }
 
-# The site's category buckets (docs/export_data.py SF_CATEGORY_MAP). A v2 sector
+# The site's category buckets (src/export_data.py SF_CATEGORY_MAP). A v2 sector
 # that the legacy export already renders under another name is folded into that
 # bucket; sectors without a legacy equivalent keep their own name.
 SECTOR_CATEGORY = {

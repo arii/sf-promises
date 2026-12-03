@@ -4,7 +4,7 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-SPEC = importlib.util.spec_from_file_location("demo_export_counts", ROOT / "docs/export_data.py")
+SPEC = importlib.util.spec_from_file_location("demo_export_counts", ROOT / "src/export_data.py")
 EXPORT = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(EXPORT)
 

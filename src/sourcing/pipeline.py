@@ -220,20 +220,12 @@ def run_sourcing_cycle(
                 d = c.to_dict()
                 writer.writerow({k: d.get(k, "") for k in csv_fields})
 
-        # Attach sourcing_audit summary into docs/data.json & docs/data.js if present
+        # Attach sourcing_audit summary into docs/data.json if present
         data_json_path = repo_root / "docs" / "data.json"
-        data_js_path = repo_root / "docs" / "data.js"
         if data_json_path.exists():
             djson = json.loads(data_json_path.read_text(encoding="utf-8"))
             djson.setdefault("database_status", {})["sourcing_audit"] = summary
             data_json_path.write_text(json.dumps(djson, indent=2), encoding="utf-8")
-            if data_js_path.exists():
-                data_js_path.write_text(
-                    "/* SF Promises - Dynamic SQLite Export */\nwindow.__DEMO_DATA__ = "
-                    + json.dumps(djson, indent=2)
-                    + ";\n",
-                    encoding="utf-8",
-                )
 
     return output_payload
 

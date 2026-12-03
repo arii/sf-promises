@@ -7,7 +7,7 @@ from collections import Counter
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-SPEC = importlib.util.spec_from_file_location("demo_export", ROOT / "docs/export_data.py")
+SPEC = importlib.util.spec_from_file_location("demo_export", ROOT / "src/export_data.py")
 EXPORT = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(EXPORT)
 

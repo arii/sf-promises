@@ -2039,16 +2039,11 @@ def main():
     with open("data/evidence_review_queue.json", "w", encoding="utf-8") as f:
         json.dump(review_queue, f, indent=2)
 
-    # Save to docs/data.json and docs/data.js
+    # Save to docs/data.json (the only data file the site loads)
     with open("docs/data.json", "w", encoding="utf-8") as f:
         json.dump(data, f, indent=2)
 
-    with open("docs/data.js", "w", encoding="utf-8") as f:
-        f.write("window.__DEMO_DATA__ = ")
-        json.dump(data, f, indent=2)
-        f.write(";\n")
-
-    print(f"Successfully enriched {len(enriched_promises)} promises in docs/data.json and docs/data.js")
+    print(f"Successfully enriched {len(enriched_promises)} promises in docs/data.json")
 
 if __name__ == "__main__":
     main()
