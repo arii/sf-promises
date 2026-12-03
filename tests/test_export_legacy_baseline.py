@@ -39,7 +39,7 @@ def test_export_accepts_recorded_baseline_only_with_opt_in(legacy_workspace, tmp
     database = root / "promises.db"
     before = database.read_bytes()
     output = tmp_path / "export"
-    command = [sys.executable, "docs/export_data.py", "--db", str(database), "--output-dir", str(output)]
+    command = [sys.executable, "src/export_data.py", "--db", str(database), "--output-dir", str(output)]
     strict = subprocess.run(command, capture_output=True, text=True)
     assert strict.returncode != 0
     assert "foreign key check failed" in strict.stderr
@@ -73,7 +73,7 @@ def test_export_baseline_opt_in_fails_closed(legacy_workspace, tmp_path, fault):
         database.write_bytes((root / "promises.db").read_bytes())
     output = tmp_path / "export"
     result = subprocess.run([
-        sys.executable, "docs/export_data.py", "--db", str(database),
+        sys.executable, "src/export_data.py", "--db", str(database),
         "--output-dir", str(output), "--allow-existing-fk-violations",
     ], capture_output=True, text=True)
     assert result.returncode != 0
@@ -101,7 +101,7 @@ def test_staged_export_bundles_fonts_referenced_by_css(tmp_path):
     before = database.read_bytes()
     output = tmp_path / "export"
     result = subprocess.run(
-        [sys.executable, "docs/export_data.py", "--db", str(database), "--output-dir", str(output)],
+        [sys.executable, "src/export_data.py", "--db", str(database), "--output-dir", str(output)],
         capture_output=True, text=True,
     )
     assert result.returncode == 0, result.stderr

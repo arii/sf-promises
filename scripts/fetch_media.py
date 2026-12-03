@@ -55,7 +55,7 @@ def main(argv=None) -> int:
                 print(f"staged {len(found)} entity image candidates -> {path}")
             else:
                 written = media.apply_candidates(media.load_candidates(path), client)
-                print(f"wrote {len(written)} files; re-run docs/export_data.py to refresh docs/data.json")
+                print(f"wrote {len(written)} files; re-run src/export_data.py to refresh docs/data.json")
     except media.MediaError as exc:
         print(f"refused: {exc}", file=sys.stderr)
         return 1

@@ -41,7 +41,8 @@ def main():
         check("promises.db available for DB-dependent checks", True,
               "skipped: DB not available; file-based checks still ran")
     q = lambda s, a=(): con.execute(s, a).fetchall()
-    code = {n: read(n) for n in ("app.js", "index.html", "export_data.py", "styles.css")}
+    code = {n: read(n) for n in ("app.js", "index.html", "styles.css")}
+    code["export_data.py"] = open(os.path.join(ROOT, "src", "export_data.py"), encoding="utf-8").read()
     data = json.load(open(os.path.join(DEMO, "data.json"), encoding="utf-8"))
 
     if con:

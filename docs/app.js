@@ -487,22 +487,18 @@
   }
 
   async function init() {
-    if (window.__DEMO_DATA__) {
-      demoData = window.__DEMO_DATA__;
-    } else {
-      // Late-data path: show a loading state while fetching, and a visible
-      // error banner on failure — the statically-baked table stays readable,
-      // but the user must know that charts, filters and the drawer are dead.
-      setDataLoadState('loading');
-      try {
-        const res = await fetch('data.json');
-        if (!res.ok) throw new Error('HTTP ' + res.status);
-        demoData = await res.json();
-      } catch (err) {
-        console.error('Failed to load data.json', err);
-        setDataLoadState('error');
-        return;
-      }
+    // Show a loading state while fetching, and a visible error banner on
+    // failure — the statically-baked table stays readable, but the user must
+    // know that charts, filters and the drawer are dead.
+    setDataLoadState('loading');
+    try {
+      const res = await fetch('data.json');
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      demoData = await res.json();
+    } catch (err) {
+      console.error('Failed to load data.json', err);
+      setDataLoadState('error');
+      return;
     }
     setDataLoadState('loaded');
     await loadEntityMedia();

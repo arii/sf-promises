@@ -93,9 +93,6 @@ class TestUICounts(unittest.TestCase):
         app_match = re.search(r'<script[^>]+src="app\.js\?v=[a-zA-Z0-9_-]+"', self.html)
         self.assertIsNotNone(app_match, "app.js missing ?v= query string")
 
-        data_match = re.search(r'<script[^>]+src="data\.js\?v=[a-zA-Z0-9_-]+"', self.html)
-        self.assertIsNotNone(data_match, "data.js missing ?v= query string")
-
     def test_no_unsanitized_local_paths_in_html(self):
         """Zero /home/ or /mnt/ local paths allowed in docs/index.html."""
         home_matches = re.findall(r'/home/[^\s"\'<>]+', self.html)

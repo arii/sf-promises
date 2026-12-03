@@ -147,7 +147,7 @@ def test_candidate_batch_publish_quarantine_resume_and_staged_export(tmp_path, m
         assert conn.execute("SELECT count(*) FROM quarantined").fetchone()[0] == 1
     output = tmp_path / "export"
     baseline = Path("docs/data.json").read_bytes()
-    result = subprocess.run([sys.executable, "docs/export_data.py", "--output-dir", str(output)],
+    result = subprocess.run([sys.executable, "src/export_data.py", "--output-dir", str(output)],
                             capture_output=True, text=True)
     assert result.returncode == 0, result.stderr
     document = json.loads((output / "data.json").read_text())
@@ -178,7 +178,7 @@ def test_export_fails_closed(tmp_path, kind):
     elif kind == "invalid":
         database.write_bytes(b"not sqlite")
     output = tmp_path / "export"
-    result = subprocess.run([sys.executable, "docs/export_data.py", "--db", str(database),
+    result = subprocess.run([sys.executable, "src/export_data.py", "--db", str(database),
                              "--output-dir", str(output)], capture_output=True, text=True)
     assert result.returncode != 0
     assert not output.exists()
@@ -195,7 +195,7 @@ def test_legacy_export_stages_without_changing_live_files(tmp_path, monkeypatch)
     output = tmp_path / "export"
     names = ("docs/data.json", "docs/data.js", "docs/index.html", "data/evidence_review_queue.json")
     before = {name: Path(name).read_bytes() for name in names}
-    result = subprocess.run([sys.executable, "docs/export_data.py", "--db", str(database),
+    result = subprocess.run([sys.executable, "src/export_data.py", "--db", str(database),
                              "--output-dir", str(output)], capture_output=True, text=True)
     assert result.returncode == 0, result.stderr
     payload = json.loads((output / "data.json").read_text())
@@ -227,7 +227,7 @@ def test_backup_restore_verifies_database_and_all_source_hashes(tmp_path):
 def test_staged_legacy_export_preserves_committed_pending_ids(tmp_path, stale_output):
     database = tmp_path / "legacy.db"
     _make_history_fixture_db(database)
-    script = Path("docs/export_data.py").resolve()
+    script = Path("src/export_data.py").resolve()
     baseline = json.loads(script.with_name("data.json").read_text())
     expected = baseline["database_status"]["pending_intake_ids"]
     assert expected
