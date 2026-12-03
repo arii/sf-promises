@@ -5,11 +5,7 @@
 Run Python commands from the repository root.
 
 ```bash
-# Full unit suite
-pytest
-
-# One test
-pytest tests/test_checks.py::test_domain_pass
+# Run the functional integration checks using the pytest selection in .github/workflows/ci.yml.
 
 # Run the deterministic relevance examples
 python3 src/relevance.py
