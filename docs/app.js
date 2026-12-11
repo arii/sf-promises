@@ -110,6 +110,15 @@
     if (['sf.gov', 'flysfo.com', 'sfgov.org', 'sfmta.com', 'legistar.com', 'granicus.com', 'sfpublicworks'].some(h => url.includes(h))) {
       return 'Official';
     }
+    let host = '';
+    try {
+      host = new URL(url).hostname;
+    } catch (e) {
+      host = url;
+    }
+    if (host === 'sfusd.edu' || host.endsWith('.sfusd.edu') || host.endsWith('.gov')) {
+      return 'Official';
+    }
     if (url.includes('wikipedia.org')) {
       return 'Reference';
     }
