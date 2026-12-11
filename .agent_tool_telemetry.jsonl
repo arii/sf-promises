@@ -1,1 +1,0 @@
-{"tool":"agent.submit_pr","session":"/srv/repos/.worktrees/sfpromises-141","ok":false,"ms":0,"ts":"2026-12-11T16:01:03.831Z","detail":"missing mandatory tool receipts (usedRag=false, usedScope=true). Run td init (or init-and-rag) or repo read-agent-context first, then td verify-scope and td audit-worktree."}
