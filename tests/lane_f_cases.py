@@ -1,6 +1,6 @@
 """Lane F case definitions: P01-P12 ground truth + N01-N12 planted specs.
 
-Source of truth: Archil Hackathon Nov 10 - SF Promises Export/03-validation-and-tests.md
+Originally ported from the hackathon-2026-11-10 release (03-validation-and-tests.md).
 Do NOT rename with a test_ prefix: this module is data, not a pytest file.
 """
 
@@ -107,7 +107,7 @@ P01_P12 = {
     },
 }
 
-# N01-N12 planted specs: expected catching check + reason, per 03-validation-and-tests.md.
+# N01-N12 planted specs: expected catching check + reason (ported from hackathon-2026-11-10).
 N01_N12 = {
     "N01": {"base": "P05", "check": "accuracy_quote", "reason": "quote none",
             "desc": "changed word in quote (beds->units), extractor output only"},

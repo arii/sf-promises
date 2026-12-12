@@ -17,7 +17,7 @@ never decide verdicts.
 - Must not touch: `promises_pending`, `promises`, checks, demo, tests.
 
 ## Inputs
-- Seed URLs: `Archil Hackathon Nov 10 - SF Promises Export/05-sources-and-seed-promises.md`
+- Seed targets: `seeds/canonical_targets.json`, `seeds/discovery_targets.json`, and `data/sf_promises_master.csv` (original hackathon seed doc preserved in the `hackathon-2026-11-10` release).
 - Legistar: `https://webapi.legistar.com/v1/sfgov/matters?$top=5`
   (expect MatterId, MatterFile, MatterName, MatterStatusName, MatterPassedDate).
   No `contains()`, no `$count`; see tech design §7.

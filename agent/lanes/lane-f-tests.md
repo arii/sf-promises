@@ -11,9 +11,9 @@ code to make tests pass.
   test is a real contract — do not weaken it.
 
 ## Inputs
-- N01–N12 definitions: `Archil Hackathon Nov 10 - SF Promises Export/03-validation-and-tests.md`
-- Extended set: `Archil Hackathon Nov 10 - SF Promises Export/data/promises-P13-P112.csv`
-  (100 rows incl. 25 non-SF fillers P88–P112 → 72 cleaned SF rows).
+- N01–N12 definitions: `tests/lane_f_cases.py`
+- Extended set: `data/promises-P13-P112.csv` (optional local/staged seed CSV, not
+  tracked in git; 100 rows incl. 25 non-SF fillers P88–P112 → 72 cleaned SF rows).
 - Existing: `tests/test_checks.py` (11/11 passing — keep green).
 
 ## Run order
@@ -33,7 +33,7 @@ code to make tests pass.
 ## Pass criteria
 A test passes only when: verdict matches expected AND every claim cites a
 saved source with matching hash AND the bundle is complete. Clean run =
-12 passes + 12 catches. Failed-run rule: see `03-validation-and-tests.md`.
+12 passes + 12 catches.
 
 ## Cut rule
 Cut P08, P10, P12 first (keep P01, P02, P05, P06, P09, P11). Then cut re-check,
