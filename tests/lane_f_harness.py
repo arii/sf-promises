@@ -32,7 +32,7 @@ from src.workspace import database_path
 from tests.lane_f_cases import CLEAN_EXTRA, HARD_EXTRA, N01_N12, P01_P12  # noqa: E402
 
 DB_PATH = str(database_path())
-CSV_PATH = "Archil Hackathon Nov 10 - SF Promises Export/data/promises-P13-P112.csv"
+CSV_PATH = "data/promises-P13-P112.csv"
 RUN_ID = "F-" + datetime.now(timezone.utc).strftime("%Y%m%d-%H%M%S")
 
 PIPELINE_FUNCS = "src/checks.py + src/arbitrator.py"

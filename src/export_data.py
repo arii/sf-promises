@@ -1239,7 +1239,7 @@ def _load_from_db(db_path):
     # original code aliased _qrows to real_quarantined and re-appended each
     # row, spinning forever whenever the quarantined table had a row.)
     _csv_text = {}
-    for cp in ("data/promises-P13-P112.csv", "/home/ari/sf-promises/Archil Hackathon Nov 10 - SF Promises Export/data/promises-P13-P112.csv"):
+    for cp in ("data/promises-P13-P112.csv", os.path.join(STAGING_DIR, "promises-P13-P112.csv")):
         if os.path.exists(cp):
             with open(cp, encoding="utf-8") as _cf:
                 for _r in csv.DictReader(_cf):

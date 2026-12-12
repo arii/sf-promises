@@ -10,9 +10,9 @@ files. Run one promise at a time, never batched across promises.
 - `src/checks.py` + `src/arbitrator.py` exist; `tests/test_checks.py` passes
   11/11 (domain, hash, quote, speaker, P02 broken-none logic, planted bad
   quote/speaker/hash catches).
-- Still missing: port `relevance.py` from
-  `Archil Hackathon Nov 10 - SF Promises Export/src/` to top-level `src/`,
-  date + evidence-type + rubric checks, and the verdict-write transaction.
+- `src/relevance.py` is in place at top-level `src/`.
+- Still missing: date + evidence-type + rubric checks, and the verdict-write
+  transaction.
 
 ## Owns / touches
 - Writes: `src/checks.py`, `src/arbitrator.py`, `src/relevance.py`,
