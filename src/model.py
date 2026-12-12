@@ -14,18 +14,16 @@ import httpx
 NEBIUS_MAX_COMPLETION_TOKENS = 4096
 NEBIUS_SPEND_LIMIT_USD = Decimal("5")
 OPENROUTER_MODELS = (
-    "cohere/north-mini-code:free",
-    "nvidia/nemotron-3.5-lightning:free",
-    "nvidia/nemotron-3-super-120b-a12b:free",
-    "qwen/qwen3.8-27b:free",
     "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "nvidia/nemotron-3.5-lightning:free",
+    "scaledown/toolcall:free",
+    "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
 )
 NEBIUS_MODELS = (
     "Qwen/Qwen3-30B-A3B-Instruct-2507",
-    "nvidia/Nemotron-3.5-Lightning",
     "nvidia/Nemotron-3_5-Lightning",
-    "MiniMaxAI/MiniMax-M3",
-    "nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B",
+    "openai/gpt-oss-120b",
+    "Qwen/Qwen3.8-27B",
 )
 
 

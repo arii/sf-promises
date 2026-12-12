@@ -97,11 +97,12 @@ curl -s https://openrouter.ai/api/v1/models \
   | jq '.data[] | {id, pricing}'
 ```
 
-Preferred IDs, in order: `cohere/north-mini-code:free`,
-`nvidia/nemotron-3.5-lightning:free`,
-`nvidia/nemotron-3-super-120b-a12b:free`, `qwen/qwen3.8-27b:free`, and
-`nvidia/nemotron-3-ultra-550b-a55b:free`. Use Nebius only after OpenRouter
-rate limits; the coordinator's persistent spend ledger is capped at $5.
+Preferred IDs, in order: `nvidia/nemotron-3-ultra-550b-a55b:free`,
+`nvidia/nemotron-3.5-lightning:free`, `scaledown/toolcall:free`, and
+`nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free`. Use Nebius only after
+OpenRouter rate limits; the coordinator's persistent spend ledger is capped
+at $5. Nebius fallbacks: `Qwen/Qwen3-30B-A3B-Instruct-2507`,
+`nvidia/Nemotron-3_5-Lightning`, `openai/gpt-oss-120b`, `Qwen/Qwen3.8-27B`.
 
 For extraction, pass the Pydantic bundle schema as a function tool named
 `record_promise_evidence`, force that tool with `tool_choice`, and set
