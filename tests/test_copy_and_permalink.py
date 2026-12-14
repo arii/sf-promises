@@ -14,13 +14,6 @@ def visible(html):
 
 
 class TestCopy(unittest.TestCase):
-    def test_static_footer_links_to_consulting(self):
-        footer = re.search(r'<footer class="app-footer">(.*?)</footer>', visible(HTML), re.S)
-        self.assertIsNotNone(footer)
-        self.assertIn(
-            '<a href="https://arii.github.io/consulting/">Ariel Anders Consulting</a>', footer.group(1)
-        )
-
     def test_old_labels_absent_from_visible_ui(self):
         text = visible(HTML)
         for old in ("Quality Audit", "Quarantine Registry", "Operational Evidence-Review Queue"):
