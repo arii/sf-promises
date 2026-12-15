@@ -2000,6 +2000,7 @@ def pre_render_index_html(promises, quarantined, verdict_counts, commit_sha):
     # Keep every visible count and filter on the same latest-verdict snapshot.
     summary = [
         ("kept", "kept", "Kept"),
+        ("delayed_or_partial", "delayed", "Delivered late / partial"),
         ("in_progress", "progress", "In progress"),
         ("broken", "broken", "Broken"),
         ("undecided", "undecided", "Undecided"),
@@ -2037,6 +2038,12 @@ def pre_render_index_html(promises, quarantined, verdict_counts, commit_sha):
     html = re.sub(r'(id="btn-show-all">\s*Show all )\d+',
                   lambda m: f'{m[1]}{total}', html)
     html = re.sub(r'(<span id="viz-total" class="font-mono">)\d+(</span>)',
+                  lambda m: f'{m[1]}{total}{m[2]}', html)
+    html = re.sub(r'(Search and filter the )\d+( published commitments)',
+                  lambda m: f'{m[1]}{total}{m[2]}', html)
+    html = re.sub(r'(All Commitments \()\d+(\))',
+                  lambda m: f'{m[1]}{total}{m[2]}', html)
+    html = re.sub(r'(outcome distribution of )\d+( verified promises)',
                   lambda m: f'{m[1]}{total}{m[2]}', html)
 
     # Update tally numbers in hero & bar
