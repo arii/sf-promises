@@ -16,7 +16,7 @@ import httpx
 from langgraph.checkpoint.sqlite.aio import AsyncSqliteSaver
 
 from src.advocates import stage_advocate
-from src.agent_lane import DEFAULT_TIMEOUT_SECONDS, AgentLane
+from src.agent_lane import DEFAULT_TIMEOUT_SECONDS, AgentLane, LaneTimeout
 from src.candidate_sandbox import WorkerAuditError, audit_in_sandbox
 from src.database import APPLICATION_ID, SCHEMA_VERSION, initialize_database
 from src.discovery import discover_and_archive, fetch_and_archive, pool_outcome_sources
@@ -619,6 +619,32 @@ def transient_fetch_failure(phases):
                for phase in phases.values() for entry in phase.get("blocked", []))
 
 
+async def audit_record(conn, *, root, staging_root, lead, research, complete,
+                     as_of, search_exhausted, retry_quarantined):
+    """Audit one lead; a timed-out model request is a retryable blocker.
+
+    A LaneTimeout must not escape: it would abort the whole candidate batch
+    instead of blocking just its own record.
+    """
+    try:
+        return await audit_in_sandbox(
+            conn, root=root, staging_root=staging_root, lead=lead,
+            research=research, complete=complete, as_of=as_of,
+            search_exhausted=search_exhausted,
+            retry_quarantined=retry_quarantined,
+        )
+    except ModelResponseError:
+        return {"promise_id": lead["promise_id"], "status": "blocked",
+                "reason": "INVALID_MODEL_RESPONSE"}
+    except WorkerAuditError as error:
+        cause = error.__cause__ or error
+        return {"promise_id": lead["promise_id"], "status": "blocked",
+                "reason": "WORKER_CHECK_FAILED", "detail": str(cause)[:500]}
+    except LaneTimeout as error:
+        return {"promise_id": lead["promise_id"], "status": "blocked",
+                "reason": "MODEL_TIMEOUT", "detail": str(error)[:500]}
+
+
 async def candidate_batch(database, seed_ids, *, resumes=None, retry_quarantined=False):
     """Run candidate audits sequentially; provider failures propagate as blocked."""
     leads = load_queue()
@@ -652,23 +678,14 @@ async def candidate_batch(database, seed_ids, *, resumes=None, retry_quarantined
             )
 
             async def audit(lead, research, *, search_exhausted):
-                try:
-                    return await audit_in_sandbox(
-                        conn,
-                        root=database.parent / "sources",
-                        staging_root=database.parent / "staging", lead=lead,
-                        research=research, complete=complete,
-                        as_of=datetime.now(timezone.utc).date(),
-                        search_exhausted=search_exhausted,
-                        retry_quarantined=retry_quarantined,
-                    )
-                except ModelResponseError:
-                    return {"promise_id": lead["promise_id"], "status": "blocked",
-                            "reason": "INVALID_MODEL_RESPONSE"}
-                except WorkerAuditError as error:
-                    cause = error.__cause__ or error
-                    return {"promise_id": lead["promise_id"], "status": "blocked",
-                            "reason": "WORKER_CHECK_FAILED", "detail": str(cause)[:500]}
+                return await audit_record(
+                    conn, root=database.parent / "sources",
+                    staging_root=database.parent / "staging", lead=lead,
+                    research=research, complete=complete,
+                    as_of=datetime.now(timezone.utc).date(),
+                    search_exhausted=search_exhausted,
+                    retry_quarantined=retry_quarantined,
+                )
 
             for pid in seed_ids:
                 existing = conn.execute(
