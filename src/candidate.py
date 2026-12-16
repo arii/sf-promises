@@ -260,7 +260,7 @@ async def audit_candidate(conn, *, root, staging_root, lead, research, complete,
             extra["date_resolutions"] = resolutions
         try:
             candidates = await extract_with_model(
-                None, None, [], root=root, promise_id=pid, path=origin["path"],
+                root=root, promise_id=pid, path=origin["path"],
                 digest=origin["sha256"], source_url=origin["url"],
                 target=lead["promise_text"], completion=complete, published=published,
                 entity=lead.get("entity"), **extra,

@@ -99,7 +99,7 @@ def _extract(tmp_path, text, chosen):
                 "promised_date": "2024-03-01", "deadline": "2027-12-31"}]})}}]}}]}
 
     candidates = asyncio.run(extract_with_model(
-        None, None, [], root=root, promise_id="P1", path=saved["path"], digest=saved["sha256"],
+        root=root, promise_id="P1", path=saved["path"], digest=saved["sha256"],
         source_url="https://sf.gov/port-agenda", target=TARGET, completion=complete,
         published=date(2024, 3, 1), entity="Port of San Francisco"))
     return candidates, seen["lines"], load_archived_text(root, "P1", saved["path"], saved["sha256"])

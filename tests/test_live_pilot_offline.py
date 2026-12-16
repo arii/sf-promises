@@ -55,11 +55,9 @@ class OfflineLivePilotTests(unittest.IsolatedAsyncioTestCase):
                 return fetch_response(
                     url=url, content=content[phase], published_at=dates[phase])
 
-        async def extract(_client, api_key, models, **kwargs):
-            self.assertEqual(api_key, "openrouter-test-key")
-            self.assertTrue(models)
-            self.assertTrue(all(model.endswith(":free") for model in models))
-            self.assertEqual(kwargs["provider"], "openrouter")
+        async def extract(*, completion, target, **kwargs):
+            self.assertTrue(callable(completion))
+            self.assertEqual(target, seed["promise_text"])
             return [Candidate(
                 promise_id="P36", promise_text=seed["promise_text"], speaker="Ed Lee",
                 promised_date=date(2017, 4, 20), deadline=date(2020, 12, 31),

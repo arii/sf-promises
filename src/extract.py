@@ -14,7 +14,7 @@ from src.date_resolution import (
 )
 from src.evidence import is_allowlisted_url
 from src.outcome_rules import outcome_rules_enabled
-from src.model import ModelResponseError, free_completion, nebius_completion
+from src.model import ModelResponseError
 from src.sources import is_verbatim_quote, load_archived_text, snap_quote
 from src.temporal import deadline_from_quote
 
@@ -242,9 +242,9 @@ def _resolve_missing_dates(candidates, segments, published, text=None):
     return resolutions
 
 
-async def extract_with_model(client, api_key, models, *, root, promise_id,
-                             path, digest, source_url, provider="openrouter", target=None,
-                             completion=None, published=None, date_resolutions=None,
+async def extract_with_model(*, root, promise_id,
+                             path, digest, source_url, completion, target=None,
+                             published=None, date_resolutions=None,
                              entity=None):
     """Extract from a public archived source; caller must verify URL provenance.
 
@@ -313,23 +313,10 @@ async def extract_with_model(client, api_key, models, *, root, promise_id,
     }
 
     async def complete(prompt):
-        if completion is not None:
-            response = await completion(
-                prompt, tools=tools, tool_choice=tool_choice, max_tokens=4096,
-                temperature=0,
-            )
-        elif provider == "nebius" and len(models) == 1:
-            response = await nebius_completion(
-                client, api_key, models[0], prompt, tools=tools,
-                tool_choice=tool_choice, max_tokens=4096, temperature=0,
-            )
-        elif provider == "openrouter":
-            response = await free_completion(
-                client, api_key, models, prompt, tools=tools,
-                tool_choice=tool_choice, max_tokens=4096, temperature=0,
-            )
-        else:
-            raise ValueError("Unsupported model provider or model count")
+        response = await completion(
+            prompt, tools=tools, tool_choice=tool_choice, max_tokens=4096,
+            temperature=0,
+        )
         try:
             message = response["choices"][0]["message"]
         except (KeyError, IndexError, TypeError):
