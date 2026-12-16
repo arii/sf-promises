@@ -193,7 +193,7 @@ def test_legacy_export_stages_without_changing_live_files(tmp_path, monkeypatch)
     (staging / "kept_P83.json").write_text(json.dumps(bundle))
     monkeypatch.setenv("STAGING_DIR", str(staging))
     output = tmp_path / "export"
-    names = ("docs/data.json", "docs/data.js", "docs/index.html", "data/evidence_review_queue.json")
+    names = ("docs/data.json", "docs/app.js", "docs/index.html", "data/evidence_review_queue.json")
     before = {name: Path(name).read_bytes() for name in names}
     result = subprocess.run([sys.executable, "src/export_data.py", "--db", str(database),
                              "--output-dir", str(output)], capture_output=True, text=True)
@@ -228,7 +228,7 @@ def test_staged_legacy_export_preserves_committed_pending_ids(tmp_path, stale_ou
     database = tmp_path / "legacy.db"
     _make_history_fixture_db(database)
     script = Path("src/export_data.py").resolve()
-    baseline = json.loads(script.with_name("data.json").read_text())
+    baseline = json.loads((Path(__file__).resolve().parents[1] / "docs" / "data.json").read_text())
     expected = baseline["database_status"]["pending_intake_ids"]
     assert expected
     output = tmp_path / "export"
@@ -259,7 +259,8 @@ def test_backup_manifest_detects_missing_sources(tmp_path):
 
 def test_fallback_pending_ids_exclude_published_and_quarantined(tmp_path, monkeypatch):
     exporter = _load_exporter_module()
-    previous = json.loads(Path(exporter.__file__).with_name("data.json").read_text())
+    repo_root = Path(__file__).resolve().parents[1]
+    previous = json.loads((repo_root / "docs" / "data.json").read_text())
     pending = previous["database_status"]["pending_intake_ids"]
     published_id, quarantined_id = pending[:2]
     database = tmp_path / "legacy.db"

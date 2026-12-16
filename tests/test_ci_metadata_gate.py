@@ -41,7 +41,7 @@ class TestCiMetadataGate(unittest.TestCase):
         self.assertIn('  test:\n', workflow)
         self.assertIn('cancel-in-progress: ${{ github.event_name == \'pull_request\' }}', workflow)
         self.assertEqual(workflow.count("if: steps.changes.outputs.run_tests != 'false'"), 5)
-        for command in ['python-version: "3.11"', 'node -c docs/app.js', 'pytest tests/ -v --timeout=120', 'timeout-minutes: 10', 'PYTHONUNBUFFERED: "1"']:
+        for command in ['python-version: "3.11"', 'node -c docs/app.js', 'pytest -v --timeout=120 -rs', 'tests/test_export_legacy_baseline.py', 'timeout-minutes: 10', 'PYTHONUNBUFFERED: "1"']:
             self.assertIn(command, workflow)
 
     def test_real_git_funding_and_site_diffs(self):
