@@ -1883,8 +1883,13 @@ def generate_featured_stories_html(promises, quarantined):
             bundles = p.get("advocate_bundles", {})
             k_claims = ((bundles.get("kept") or {}) if isinstance(bundles, dict) else {}).get("claims", [])
             b_claims = ((bundles.get("broken") or {}) if isinstance(bundles, dict) else {}).get("claims", [])
-            k_count = len(k_claims) if isinstance(k_claims, list) else (1 if verdict == "kept" else 0)
-            b_count = len(b_claims) if isinstance(b_claims, list) else (1 if verdict == "broken" else 0)
+            # Card counts must agree with the drawer: verdict-relative
+            # supporting/contradicting, not raw kept/broken bundle sizes.
+            sup_count = p.get("verdict_supporting_evidence_count")
+            con_count = p.get("verdict_contradicting_evidence_count")
+            if not isinstance(sup_count, int) or not isinstance(con_count, int):
+                sup_count = len(k_claims) if isinstance(k_claims, list) else (1 if verdict == "kept" else 0)
+                con_count = len(b_claims) if isinstance(b_claims, list) else (1 if verdict == "broken" else 0)
             
             cards_html.append(f'''          <div class="story-card" data-story-pid="{pid}">
             <div class="story-card-top">
@@ -1900,7 +1905,7 @@ def generate_featured_stories_html(promises, quarantined):
             </div>
             <div class="story-card-bottom">
               <div class="story-provenance-info font-mono">
-                <span class="story-evidence-count">evidence: {k_count} for, {b_count} against</span>
+                <span class="story-evidence-count">evidence: {sup_count} for, {con_count} against</span>
               </div>
               <button type="button" class="btn-story-evidence" data-pid="{pid}" aria-label="Inspect verification for {html_esc(title)}">
                 Inspect &rarr;
