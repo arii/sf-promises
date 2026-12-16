@@ -1641,7 +1641,8 @@ def export(*, allow_existing_fk_violations=False):
     with open(OUT_JSON, "w", encoding="utf-8") as f:
         json.dump(payload, f, indent=2)
 
-    pre_render_index_html(payload["promises"], payload["quarantined"], verdict_counts, commit_sha[:8])
+    pre_render_index_html(payload["promises"], payload["quarantined"], verdict_counts, commit_sha[:8],
+                          payload["metadata"]["last_updated"])
 
     print("Data export complete.")
     print(f"  Exported {len(all_promises)} promises with verdicts {dict(verdict_counts)}")
@@ -1959,7 +1960,8 @@ def generate_quarantine_card_html(q, idx):
               </div>'''
 
 
-def pre_render_index_html(promises, quarantined, verdict_counts, commit_sha):
+def pre_render_index_html(promises, quarantined, verdict_counts, commit_sha,
+                          last_updated=None):
     index_path = OUTPUT_DIR / "index.html"
     if not os.path.exists(index_path):
         return
@@ -2062,14 +2064,14 @@ def pre_render_index_html(promises, quarantined, verdict_counts, commit_sha):
             flags=re.DOTALL
         )
 
-    # Footer data version
-    now_utc = datetime.now(timezone.utc)
-    date_str = now_utc.strftime("%b %d, %Y")
-    if '<span id="footer-data-version"' in html:
+    # Footer date: stamp the data's own last_updated, never the export run
+    # time, so the footer matches data.json before and after JS load.
+    if last_updated:
         html = re.sub(
-            r'(<span id="footer-data-version"[^>]*>)(.*?)(</span>)',
-            rf'\g<1>Data as of {date_str} &middot; commit {commit_sha[:7]}\g<3>',
-            html
+            r'(<div class="footer-line footer-line-date[^"]*">)(.*?)(</div>)',
+            rf'\g<1>Data updated {last_updated}\g<3>',
+            html,
+            flags=re.DOTALL,
         )
 
     with open(index_path, "w", encoding="utf-8") as f:
@@ -2131,7 +2133,8 @@ def apply_v2_merge(output_dir, v2_sources):
         json.dump(payload, f, indent=2)
     pre_render_index_html(payload["promises"], payload["quarantined"],
                           payload["database_status"]["counts"],
-                          payload["metadata"]["commit_sha"][:8])
+                          payload["metadata"]["commit_sha"][:8],
+                          payload["metadata"]["last_updated"])
     print(format_report(report))
     return report
 
@@ -2212,7 +2215,8 @@ def main():
         payload = json.loads(Path(OUT_JSON).read_text())
         pre_render_index_html(payload["promises"], payload["quarantined"],
                               payload["database_status"]["counts"],
-                              payload["metadata"]["commit_sha"][:8])
+                              payload["metadata"]["commit_sha"][:8],
+                              payload["metadata"]["last_updated"])
         if v2_sources:
             apply_v2_merge(OUTPUT_DIR, v2_sources)
 

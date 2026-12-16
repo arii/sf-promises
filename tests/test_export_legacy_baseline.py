@@ -163,6 +163,34 @@ class _RangeHandler(http.server.SimpleHTTPRequestHandler):
         pass
 
 
+def test_staged_footer_matches_staged_metadata(tmp_path):
+    root = tmp_path / "ws"
+    root.mkdir()
+    database = root / "promises.db"
+    _make_history_fixture_db(database)
+    output = tmp_path / "export"
+    result = subprocess.run(
+        [sys.executable, "src/export_data.py", "--db", str(database), "--output-dir", str(output)],
+        capture_output=True, text=True,
+    )
+    assert result.returncode == 0, result.stderr
+    staged = json.loads((output / "data.json").read_text())
+    footer = re.search(
+        r'<div class="footer-line footer-line-date[^"]*">(.*?)</div>',
+        (output / "index.html").read_text(), re.DOTALL)
+    assert footer is not None
+    assert footer.group(1).strip() == f"Data updated {staged['metadata']['last_updated']}"
+    # The committed page must agree with the committed snapshot, so
+    # search engines and no-JS readers see a date the data supports.
+    repo_docs = Path(__file__).resolve().parents[1] / "docs"
+    live_data = json.loads((repo_docs / "data.json").read_text())
+    live_footer = re.search(
+        r'<div class="footer-line footer-line-date[^"]*">(.*?)</div>',
+        (repo_docs / "index.html").read_text(), re.DOTALL)
+    assert live_footer is not None
+    assert live_footer.group(1).strip() == f"Data updated {live_data['metadata']['last_updated']}"
+
+
 @pytest.mark.allow_network
 def test_staged_export_bundles_local_map_media_and_icons(tmp_path):
     root = tmp_path / "ws"
