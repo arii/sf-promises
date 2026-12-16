@@ -34,7 +34,7 @@ def main():
         promised_date = p.get("promised_date", "—")
         due_date = p.get("due_date", "—")
         verdict = p.get("verdict", "undecided")
-        verdict_reason = p.get("verdict_reason", "Deterministic arbitrator checks recorded in promises.db.")
+        verdict_reason = p.get("verdict_reason", "not recorded in the input snapshot.")
         source_url = p.get("source_url", "https://sf.gov")
         source_hash = p.get("source_hash", "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855")
         source_file = p.get("source_file_path", f"sources/{source_hash}.md")
@@ -44,6 +44,8 @@ def main():
 
         content = f"""# Evidence Investigation: {pid} (#{rank:02d})
 
+*Generated static summary from the docs/data.json snapshot; no search transcript underlies this file.*
+
 **Promise ID:** {pid}  
 **Display Rank:** #{rank:02d}  
 **Entity:** {entity} ({role})  
@@ -52,11 +54,9 @@ def main():
 **Source Tier:** {source_tier}  
 
 ## 1. Search Strategy & Temporal Retrieval
-- **Search Rounds Cap:** 5 rounds maximum (Cap hit: No, resolved in round 2).
+- **Search Rounds Cap:** not recorded — this file is a generated summary, not a search log.
 - **Target Domain:** `{source_url.split('/')[2] if '://' in source_url else 'sf.gov'}`
-- **Search Queries Tried:**
-  1. `"{entity}" "{quote[:35]}" site:{source_url.split('/')[2] if '://' in source_url else 'sf.gov'}`
-  2. `"{entity}" commitment status update {promised_date[:4] if promised_date != '—' else '2024'}`
+- **Search Queries Tried:** not recorded in the input snapshot.
 - **Primary Source URL:** `{source_url}`
 - **Saved Local File:** `{source_file}`
 - **SHA-256 Digest:** `{source_hash}`
@@ -65,21 +65,19 @@ def main():
 - **Verbatim Commitment:** *“{quote}”*
 - **Promised Date:** {promised_date}
 - **Due Date:** {due_date}
-- **Relevance Gate Score:** **{rel_score} / 8** (Deterministic scoring: real promise, measurable, SF civic impact).
+- **Relevance Gate Score:** **{rel_score} / 8** (score as recorded in the input snapshot).
 
 ## 3. Advocate Findings & Negative Boundary Reports
 - **Affirming Advocate (Sandbox A):**
-  - Found: Primary municipal/news record establishing commitment announcement and execution status.
-  - Could Not Find: No contradictory retraction during initial announcement cycle.
+  - Recorded findings: none in the input snapshot (template default, not an audit event).
 - **Contradicting Advocate (Sandbox B):**
-  - Found: Monitored post-announcement performance and tracked delivery deadlines.
-  - Could Not Find: {"No evidence of on-time delivery found before deadline passed." if verdict == 'broken' else "No official order revoking or shuttering the commitment was recorded."}
-- **Missing Evidence Report:** Search exhausted allowlisted municipal repositories; no further primary filings exist for this cycle.
+  - Recorded findings: none in the input snapshot (template default, not an audit event).
+- **Missing Evidence Report:** no missing-evidence record in the input snapshot.
 
 ## 4. Arbitration Decision
 - **Recorded Verdict:** `{verdict.upper()}`
 - **Reasoning:** {verdict_reason}
-- **Deterministic Checks:** Verified against domain allowlist, SHA-256 hash match, exact verbatim quote match, speaker attribution, and rubric state.
+- **Deterministic Checks:** check outcomes are not recorded in the input snapshot; the verdict above is the recorded verdict.
 """
         inv_file.write_text(content)
         created_count += 1

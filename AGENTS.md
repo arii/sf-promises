@@ -151,7 +151,8 @@ repository root.
 - `scripts/fill_investigations.py` — one-shot backfill (2026-11-12) that
   created missing `investigations/<promise_id>.md` records from
   `docs/data.json`; skips records that already exist. Retained for provenance
-  of the investigation records.
+  of the investigation records. Templates state only recorded-data provenance;
+  dossiers are generated summaries, not search logs.
 - `scripts/build_outside_the_box_promises.py` — one-shot generator
   (2026-11-12) of the tracked `seeds/outside_the_box_candidates.json`
   (hand-curated outside-the-box promise set with media fields). Retained as
