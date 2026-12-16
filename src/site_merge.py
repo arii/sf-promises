@@ -23,7 +23,9 @@ from src.relevance import evaluate_relevance
 from src.sentences import display_sentence
 from src.sources import is_verbatim_quote
 from src.taxonomy import NOT_STATED, screen_taxonomy
-from src.temporal import check_origin_dates, screen_forward_looking
+from src.temporal import (
+    check_origin_dates, coerce_evidence_date, screen_forward_looking,
+)
 
 # Evidence phases (beyond ORIGIN) a verdict needs: a delivery sentence for the kept
 # family, a delivery plus a survival sentence for a reversal, and the contrary
@@ -100,16 +102,6 @@ def _timestamp(value):
     return parsed.astimezone(timezone.utc)
 
 
-def _date(value):
-    try:
-        return date.fromisoformat(value)
-    except (TypeError, ValueError):
-        try:
-            return datetime.fromisoformat(value).date()
-        except (TypeError, ValueError):
-            return None
-
-
 def open_v2_database(path):
     """Open read-only and validate identity and integrity, or raise."""
     try:
@@ -176,8 +168,8 @@ def _load_promise(conn, promise, source_root, today):
     except (ValueError, KeyError, TypeError):
         return None, "relevance_invalid"
 
-    promised = _date(promise["date_promised"])
-    deadline = _date(promise["date_deadline"])
+    promised = coerce_evidence_date(promise["date_promised"])
+    deadline = coerce_evidence_date(promise["date_deadline"])
     if promise["date_deadline"] is not None and deadline is None:
         return None, "promise_date_invalid"
     if promised is None or promised > today:
@@ -211,7 +203,7 @@ def _load_promise(conn, promise, source_root, today):
             failures = failures + ["quote_not_verified_in_database"]
         if failures:
             return None, "evidence_unverified:" + ",".join(failures)
-        published = _date(item["published_date"])
+        published = coerce_evidence_date(item["published_date"])
         if published is None or published > today:
             return None, "evidence_date_invalid"
         rebased.append({**item, "_file": path.name, "_published": published,

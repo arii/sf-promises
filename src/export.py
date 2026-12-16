@@ -15,7 +15,9 @@ from src.outcome_rules import recorded_origin_date_failures, recorded_outcome_ru
 from src.relevance import evaluate_relevance
 from src.sources import is_verbatim_quote
 from src.taxonomy import screen_taxonomy
-from src.temporal import check_origin_dates, screen_forward_looking
+from src.temporal import (
+    check_origin_dates, coerce_evidence_date, screen_forward_looking,
+)
 from src.workspace import database_path
 
 
@@ -44,16 +46,6 @@ def _rows(conn, query, parameters=()):
     cursor = conn.execute(query, parameters)
     fields = [column[0] for column in cursor.description]
     return [dict(zip(fields, row)) for row in cursor.fetchall()]
-
-
-def _date(value):
-    try:
-        return date.fromisoformat(value)
-    except (TypeError, ValueError):
-        try:
-            return datetime.fromisoformat(value).date()
-        except (TypeError, ValueError):
-            return None
 
 
 def build_snapshot(conn, *, source_root, as_of):
@@ -118,8 +110,8 @@ def build_snapshot(conn, *, source_root, as_of):
                 )
                 if _utc_datetime(row["ingested_at"]) <= as_of
             ]
-            promised = _date(promise["date_promised"])
-            deadline = _date(promise["date_deadline"])
+            promised = coerce_evidence_date(promise["date_promised"])
+            deadline = coerce_evidence_date(promise["date_deadline"])
             if deadline is None and promise["date_deadline"] is not None:
                 raise ValueError(f"Invalid deadline for {pid}")
             if promised is None or promised > as_of.date():
@@ -144,16 +136,16 @@ def build_snapshot(conn, *, source_root, as_of):
                 item["phase"] == "ORIGIN"
                 and is_verbatim_quote(promise["promise_text"], item["verbatim_quote"])
                 and not screen_forward_looking(promise["promise_text"])
-                and _date(item["published_date"]) is not None
+                and coerce_evidence_date(item["published_date"]) is not None
                 and not _origin_date_failures(
-                    promised, _date(item["published_date"]), deadline,
+                    promised, coerce_evidence_date(item["published_date"]), deadline,
                     quote=promise["promise_text"], recorded=recorded)
-                and _date(item["published_date"]) <= as_of.date()
+                and coerce_evidence_date(item["published_date"]) <= as_of.date()
                 for item in evidence
             ):
                 raise ValueError(f"Missing valid origin evidence for {pid}")
             for item in evidence:
-                published = _date(item["published_date"])
+                published = coerce_evidence_date(item["published_date"])
                 if published is None or published > as_of.date():
                     raise ValueError(f"Invalid evidence date for {pid}")
                 failures = screen_saved_source(
