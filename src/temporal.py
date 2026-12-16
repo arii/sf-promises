@@ -1,7 +1,7 @@
 """Temporal screening for candidates; provenance is checked separately."""
 
 import calendar
-from datetime import date
+from datetime import date, datetime
 import re
 
 from src.checks import normalize_whitespace
@@ -50,6 +50,21 @@ def deadline_from_quote(quote, *, published=None, promised=None):
         if 1 <= years <= 30 and promised.year + years <= 9999:
             candidates.append(date(promised.year + years, 12, 31))
     return candidates[0] if candidates and len(set(candidates)) == 1 else None
+
+
+def coerce_evidence_date(value):
+    """Coerce an ISO date or datetime string to a date, else None.
+
+    Shared by the review snapshot exporter and the Pages site merge so both
+    tolerate datetime evidence stamps without inferring missing dates.
+    """
+    try:
+        return date.fromisoformat(value)
+    except (TypeError, ValueError):
+        try:
+            return datetime.fromisoformat(value).date()
+        except (TypeError, ValueError):
+            return None
 
 
 def screen_forward_looking(quote):
