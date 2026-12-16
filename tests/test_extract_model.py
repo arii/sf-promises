@@ -1,11 +1,8 @@
-import asyncio
 import json
 import tempfile
 import unittest
 from datetime import date
 from pathlib import Path
-
-import httpx
 
 from src.extract import (
     InvalidPromiseDate, QuoteNotFound, _materialize_quotes, _source_segments,
@@ -16,8 +13,8 @@ from src.sources import archive_source
 
 
 class ModelExtractionTests(unittest.IsolatedAsyncioTestCase):
-    async def test_saved_source_is_sent_to_free_model_and_result_verified(self):
-        requests = []
+    async def test_saved_source_is_sent_through_completion_and_result_verified(self):
+        calls = []
         response = {"candidates": [{
             "promise_id": "P1", "promise_text": "We will build a library.",
             "speaker": "Mayor", "promised_date": "2024-01-01", "deadline": None,
@@ -34,44 +31,32 @@ class ModelExtractionTests(unittest.IsolatedAsyncioTestCase):
             {"content": f"<think>reasoning</think>{json.dumps(response)}"},
         ]
 
-        def handler(request):
-            if request.method == "GET":
-                return httpx.Response(200, json={"data": [{
-                    "id": "vendor/model:free", "pricing": {"prompt": "0", "completion": "0"}
-                }]})
-            requests.append(json.loads(request.content))
-            return httpx.Response(200, json={"choices": [{"message": outputs.pop(0)}]})
+        async def completion(messages, **kwargs):
+            calls.append((messages, kwargs))
+            return {"choices": [{"message": outputs.pop(0)}]}
 
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
             saved = archive_source(root, "P1", b"Mayor: We will build a library.", ".txt")
-            async with httpx.AsyncClient(transport=httpx.MockTransport(handler)) as client:
-                result, content_fallback = await asyncio.gather(
-                    extract_with_model(
-                        client, "test-key", ["vendor/model:free"], root=root,
-                        promise_id="P1", path=saved["path"], digest=saved["sha256"],
-                        source_url="https://sf.gov/news/example",
-                    ),
-                    extract_with_model(
-                    client, "test-key", ["vendor/model:free"], root=root,
-                    promise_id="P1", path=saved["path"], digest=saved["sha256"],
-                    source_url="https://sf.gov/news/example",
-                    ),
-                )
+            kwargs = dict(root=root, promise_id="P1", path=saved["path"],
+                          digest=saved["sha256"],
+                          source_url="https://sf.gov/news/example",
+                          completion=completion)
+            result = await extract_with_model(**kwargs)
+            content_fallback = await extract_with_model(**kwargs)
         self.assertEqual(result[0].promise_text, "Mayor: We will build a library.")
         self.assertEqual(content_fallback[0].promise_text, "We will build a library.")
-        self.assertEqual(requests[0]["model"], "vendor/model:free")
-        self.assertIn("We will build a library.", requests[0]["messages"][1]["content"])
+        self.assertIn("We will build a library.", calls[0][0][1]["content"])
         self.assertEqual(
-            requests[0]["tool_choice"]["function"]["name"],
+            calls[0][1]["tool_choice"]["function"]["name"],
             "record_promise_evidence",
         )
         self.assertEqual(
-            requests[0]["tools"][0]["function"]["parameters"],
-            requests[1]["tools"][0]["function"]["parameters"],
+            calls[0][1]["tools"][0]["function"]["parameters"],
+            calls[1][1]["tools"][0]["function"]["parameters"],
         )
-        self.assertEqual(requests[0]["max_tokens"], 4096)
-        self.assertEqual(requests[0]["temperature"], 0)
+        self.assertEqual(calls[0][1]["max_tokens"], 4096)
+        self.assertEqual(calls[0][1]["temperature"], 0)
 
     def test_bad_segment_and_unrelated_approximate_quote_are_rejected(self):
         source = "We will build a library. Another sentence."
@@ -111,7 +96,7 @@ class ModelExtractionTests(unittest.IsolatedAsyncioTestCase):
             root = Path(directory)
             saved = archive_source(root, "P1", b"We will build a library.", ".txt")
             result = await extract_with_model(
-                None, None, [], root=root, promise_id="P1", path=saved["path"],
+                root=root, promise_id="P1", path=saved["path"],
                 digest=saved["sha256"], source_url="https://sf.gov/example",
                 completion=completion, published=date(2024, 2, 1),
             )
@@ -133,7 +118,7 @@ class ModelExtractionTests(unittest.IsolatedAsyncioTestCase):
             saved = archive_source(root, "P1", b"We will build a library.", ".txt")
             with self.assertRaises(InvalidPromiseDate):
                 await extract_with_model(
-                    None, None, [], root=root, promise_id="P1", path=saved["path"],
+                    root=root, promise_id="P1", path=saved["path"],
                     digest=saved["sha256"], source_url="https://sf.gov/example",
                     completion=completion, published=date(2024, 2, 1),
                 )
@@ -151,7 +136,7 @@ class ModelExtractionTests(unittest.IsolatedAsyncioTestCase):
             saved = archive_source(root, "P1", b"We will build a library.", ".txt")
             with self.assertRaises(ModelResponseError):
                 await extract_with_model(
-                    None, None, [], root=root, promise_id="P1", path=saved["path"],
+                    root=root, promise_id="P1", path=saved["path"],
                     digest=saved["sha256"], source_url="https://sf.gov/example",
                     completion=completion, published=date(2024, 2, 1),
                 )
@@ -171,7 +156,7 @@ class ModelExtractionTests(unittest.IsolatedAsyncioTestCase):
             saved = archive_source(root, "P1", b"We will build a library.", ".txt")
             with self.assertRaises(InvalidPromiseDate):
                 await extract_with_model(
-                    None, None, [], root=root, promise_id="P1", path=saved["path"],
+                    root=root, promise_id="P1", path=saved["path"],
                     digest=saved["sha256"], source_url="https://sf.gov/example",
                     completion=completion, published=date(2024, 2, 1),
                 )
@@ -180,19 +165,19 @@ class ModelExtractionTests(unittest.IsolatedAsyncioTestCase):
     async def test_changed_source_is_rejected_before_network(self):
         calls = []
 
-        def handler(request):
-            calls.append(request)
-            return httpx.Response(500)
+        async def completion(messages, **kwargs):
+            calls.append((messages, kwargs))
+            raise AssertionError("completion must not run for a changed source")
 
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
             saved = archive_source(root, "P1", b"source", ".txt")
             Path(saved["path"]).write_text("changed")
-            async with httpx.AsyncClient(transport=httpx.MockTransport(handler)) as client:
-                with self.assertRaises(ValueError):
-                    await extract_with_model(
-                        client, "test-key", ["vendor/model:free"], root=root,
-                        promise_id="P1", path=saved["path"], digest=saved["sha256"],
-                        source_url="https://sf.gov/news/example",
-                    )
+            with self.assertRaises(ValueError):
+                await extract_with_model(
+                    root=root,
+                    promise_id="P1", path=saved["path"], digest=saved["sha256"],
+                    source_url="https://sf.gov/news/example",
+                    completion=completion,
+                )
         self.assertEqual(calls, [])

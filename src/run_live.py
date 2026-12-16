@@ -365,9 +365,9 @@ async def run(database, seed_id):
             )
 
             candidates = await extract_with_model(
-                client, keys.get("OPENROUTER_API_KEY"), list(OPENROUTER_MODELS), root=root,
+                root=root,
                 promise_id=seed_id, path=origin["path"], digest=origin["sha256"],
-                source_url=origin["url"], provider="openrouter",
+                source_url=origin["url"],
                 target=seed["promise_text"], completion=complete,
             )
             matching = [item for item in candidates if item.promise_text == seed["promise_text"]]
@@ -582,9 +582,9 @@ async def extract_pending(database, seed_id, run_id):
                     published = None
                 try:
                     candidates = await extract_with_model(
-                        client, keys.get("OPENROUTER_API_KEY"), list(OPENROUTER_MODELS), root=root,
+                        root=root,
                         promise_id=seed_id, path=source["path"], digest=source["sha256"],
-                        source_url=source["url"], provider="openrouter",
+                        source_url=source["url"],
                         target=lead["promise_text"], completion=complete, published=published,
                     )
                 except InvalidPromiseDate:
