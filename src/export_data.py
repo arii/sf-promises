@@ -2196,6 +2196,19 @@ def main():
         fonts = LIVE_DOCS / "fonts"
         if fonts.is_dir():
             shutil.copytree(fonts, OUTPUT_DIR / "fonts", dirs_exist_ok=True)
+        # The frontend loads the street-map bundle, avatar assets, and icons
+        # by relative URL; bundle them so the staged preview is self-contained.
+        map_dir = LIVE_DOCS / "map"
+        if map_dir.is_dir():
+            shutil.copytree(map_dir, OUTPUT_DIR / "map", dirs_exist_ok=True)
+        media_dir = LIVE_DOCS / "media"
+        if media_dir.is_dir():
+            shutil.copytree(media_dir, OUTPUT_DIR / "media", dirs_exist_ok=True)
+        for name in ("favicon.svg", "favicon-32x32.png", "favicon.ico",
+                     "apple-touch-icon.png"):
+            source = LIVE_DOCS / name
+            if source.is_file():
+                shutil.copyfile(source, OUTPUT_DIR / name)
         payload = json.loads(Path(OUT_JSON).read_text())
         pre_render_index_html(payload["promises"], payload["quarantined"],
                               payload["database_status"]["counts"],

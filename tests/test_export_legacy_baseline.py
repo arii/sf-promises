@@ -1,8 +1,12 @@
+import functools
+import http.server
 import json
 import re
 import sqlite3
 import subprocess
 import sys
+import threading
+import urllib.request
 from pathlib import Path
 
 import pytest
@@ -114,3 +118,91 @@ def test_staged_export_bundles_fonts_referenced_by_css(tmp_path):
         assert staged.is_file(), url
         assert staged.read_bytes() == (repo_docs / url).read_bytes(), url
     assert database.read_bytes() == before
+
+
+class _RangeHandler(http.server.SimpleHTTPRequestHandler):
+    """Minimal byte-range support: stdlib SimpleHTTPRequestHandler has none.
+
+    Same pattern the docs/map README recommends for local preview: serve the
+    staged directory with a server that answers Range, so PMTiles and other
+    ranged assets load exactly as on Pages.
+    """
+
+    def do_GET(self):
+        rng = self.headers.get("Range")
+        if not rng or not rng.startswith("bytes="):
+            super().do_GET()
+            return
+        path = self.translate_path(self.path.split("?", 1)[0])
+        if not Path(path).is_file():
+            self.send_error(404)
+            return
+        size = Path(path).stat().st_size
+        start, _, end = rng[len("bytes="):].partition("-")
+        try:
+            first = int(start) if start else 0
+            last = int(end) if end else size - 1
+        except ValueError:
+            self.send_error(416)
+            return
+        if first >= size:
+            self.send_error(416)
+            return
+        last = min(last, size - 1)
+        with open(path, "rb") as handle:
+            handle.seek(first)
+            data = handle.read(last - first + 1)
+        self.send_response(206)
+        self.send_header("Content-Type", self.guess_type(path))
+        self.send_header("Content-Range", f"bytes {first}-{last}/{size}")
+        self.send_header("Content-Length", str(len(data)))
+        self.end_headers()
+        self.wfile.write(data)
+
+    def log_message(self, *args):
+        pass
+
+
+@pytest.mark.allow_network
+def test_staged_export_bundles_local_map_media_and_icons(tmp_path):
+    root = tmp_path / "ws"
+    root.mkdir()
+    database = root / "promises.db"
+    _make_history_fixture_db(database)
+    output = tmp_path / "export"
+    result = subprocess.run(
+        [sys.executable, "src/export_data.py", "--db", str(database), "--output-dir", str(output)],
+        capture_output=True, text=True,
+    )
+    assert result.returncode == 0, result.stderr
+    repo_docs = Path(__file__).resolve().parents[1] / "docs"
+    expected = [
+        "map/sf-z14.pmtiles",
+        "map/vendor/maplibre-gl.js",
+        "media/manifest.json",
+        "favicon.svg",
+        "favicon.ico",
+    ]
+    for name in expected:
+        staged = output / name
+        assert staged.is_file(), name
+        assert staged.read_bytes() == (repo_docs / name).read_bytes(), name
+    handler = functools.partial(_RangeHandler, directory=str(output))
+    server = http.server.ThreadingHTTPServer(("localhost", 0), handler)
+    thread = threading.Thread(target=server.serve_forever, daemon=True)
+    thread.start()
+    try:
+        base = f"http://localhost:{server.server_port}"
+        partial = urllib.request.Request(
+            base + "/map/sf-z14.pmtiles", headers={"Range": "bytes=0-99"})
+        with urllib.request.urlopen(partial) as response:
+            assert response.status == 206
+            assert response.headers["Content-Range"].startswith("bytes 0-99/")
+            assert len(response.read()) == 100
+        for name in ("media/manifest.json", "favicon.svg"):
+            with urllib.request.urlopen(base + "/" + name) as response:
+                assert response.status == 200
+                assert response.read() == (repo_docs / name).read_bytes()
+    finally:
+        server.shutdown()
+        thread.join()
