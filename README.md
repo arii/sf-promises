@@ -212,15 +212,29 @@ This writes unverified proposals to pending, not published promises. The
 command requires a newly initialized, supported v2 database and rechecks the
 saved source and metadata; it never creates a missing database.
 
-For an existing v2 database and source archive, stage an export outside `docs/`,
-then copy its `data.json` over the live snapshot:
+For an existing v2 database and source archive, stage a review export outside `docs/`
+for inspection only. Review snapshots carry `snapshot_kind:
+candidate_not_published` and can never enter the published site — never copy
+a staged file over `docs/data.json` by hand.
 
 ```bash
 python3 -m src.export_data --db /path/to/v2.sqlite --sources /path/to/sources --output-dir /path/to/staging
-cp /path/to/staging/data.json docs/data.json
 ```
 
-Open `docs/index.html` to inspect its tallies, filters, and pipeline visualization.
+Only a reviewed Pages artifact produced by the standard Archil-backed export
+may be published, and only through the guarded promotion script, which
+rejects review snapshots and non-artifacts without touching the live file:
+
+```bash
+# 1. Stage outside docs/, inspect tallies, filters, and pipeline visualization.
+# 2. A human approves the staged preview.
+python3 scripts/promote_pages.py --staged /path/to/staging/data.json
+# 3. Rollback restores the previous snapshot kept at docs/data.json.prev:
+cp docs/data.json.prev docs/data.json
+```
+
+The obsolete `promote_demo.sh` raw-copy helper is removed; it copied
+nonexistent pilot files and bypassed every check above.
 
 ## Backup and restore
 
