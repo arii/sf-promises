@@ -7,10 +7,14 @@ import tempfile
 import httpx
 
 from src.model import (
+    ModelResponseError,
     NebiusBudgetExceeded,
     NebiusSpendLedger,
     completion_with_fallback,
     free_completion,
+    has_structured_response,
+    response_model_id,
+    twt_completion,
 )
 
 
@@ -225,6 +229,59 @@ class ModelTests(unittest.IsolatedAsyncioTestCase):
         self.assertFalse(any(path.endswith("/chat/completions")
                              for method, host, path in requests
                              if host == "api.tokenfactory.nebius.com"))
+
+
+class TwtCompletionTests(unittest.IsolatedAsyncioTestCase):
+    async def test_gateway_request_uses_routing_model_and_budget_ceiling(self):
+        seen = {}
+
+        def handler(request):
+            seen["url"] = str(request.url)
+            seen["ceiling"] = request.headers.get("X-Max-Cost-Usd")
+            seen["payload"] = json.loads(request.content)
+            return httpx.Response(200, json={
+                "model": "openrouter:some/paid-model",
+                "choices": [{"finish_reason": "stop", "message": {
+                    "tool_calls": [{"function": {
+                        "name": "record_it", "arguments": '{"ok": true}'}}]}}],
+                "usage": {"prompt_tokens": 10, "completion_tokens": 4},
+            })
+
+        tool_choice = {"type": "function", "function": {"name": "record_it"}}
+        async with httpx.AsyncClient(transport=httpx.MockTransport(handler)) as client:
+            response = await twt_completion(
+                [{"role": "user", "content": "evidence"}],
+                budget_usd=Decimal("0.25"), base_url="http://twt/v1",
+                client=client, tools=[{"type": "function"}],
+                tool_choice=tool_choice,
+            )
+        self.assertEqual(seen["url"], "http://twt/v1/chat/completions")
+        self.assertEqual(seen["ceiling"], "0.25")
+        # The gateway routes: no static model ID, paid models allowed.
+        self.assertEqual(seen["payload"]["model"], "default")
+        self.assertTrue(has_structured_response(response, tool_choice))
+        self.assertEqual(response_model_id(response), "openrouter:some/paid-model")
+
+    async def test_no_eligible_route_is_a_blocking_model_error(self):
+        def handler(request):
+            return httpx.Response(402, json={"error": "no eligible route"})
+
+        async with httpx.AsyncClient(transport=httpx.MockTransport(handler)) as client:
+            with self.assertRaises(ModelResponseError):
+                await twt_completion(
+                    [{"role": "user", "content": "x"}],
+                    budget_usd=Decimal("0.01"), base_url="http://twt/v1",
+                    client=client,
+                )
+
+    async def test_budget_is_required_and_positive(self):
+        async with httpx.AsyncClient() as client:
+            with self.assertRaises(ValueError):
+                await twt_completion(
+                    [{"role": "user", "content": "x"}],
+                    budget_usd=Decimal("0"), base_url="http://twt/v1",
+                    client=client,
+                )
 
 
 if __name__ == "__main__":

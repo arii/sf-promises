@@ -2,6 +2,7 @@
 
 import argparse
 import asyncio
+from decimal import Decimal, InvalidOperation
 from datetime import date, datetime, timezone
 import json
 import os
@@ -35,6 +36,7 @@ from src.model import (
     NebiusSpendLedger,
     completion_with_fallback,
     response_model_id,
+    twt_completion,
 )
 from src.quarantine import quarantine_candidate
 from src.relevance import record_relevance
@@ -108,13 +110,43 @@ def lane_timeout():
     return value
 
 
+def job_budget_usd():
+    """Explicit per-job spend ceiling for TwT routing (required, positive)."""
+    raw = os.environ.get("SF_PROMISES_JOB_BUDGET_USD", "").strip()
+    try:
+        value = Decimal(raw)
+    except (InvalidOperation, ValueError):
+        raise ValueError(
+            "SF_PROMISES_JOB_BUDGET_USD must be an explicit positive USD budget"
+        ) from None
+    if value <= 0:
+        raise ValueError(
+            "SF_PROMISES_JOB_BUDGET_USD must be an explicit positive USD budget"
+        )
+    return value
+
+
 def build_completion(client, keys, *, lane_root):
     """Completion callable for pipeline stages: the agent lane by default,
-    or the OpenRouter/Nebius provider path behind the same interface when
-    MODEL_PROVIDER selects it."""
+    Tokens with Taste when MODEL_PROVIDER=twt, or the legacy
+    OpenRouter/Nebius provider path behind the same interface."""
     provider = model_provider()
     if provider == "agent":
         return AgentLane(lane_root, timeout_seconds=lane_timeout()).completion
+    if provider == "twt":
+        budget = job_budget_usd()
+        base_url = os.environ.get("TWT_BASE_URL", "").strip() or None
+        uds = os.environ.get("TWT_UDS", "").strip() or None
+        if not base_url and not uds:
+            raise ValueError("TwT gateway is not configured (TWT_UDS or TWT_BASE_URL)")
+
+        async def complete(messages, **options):
+            return await twt_completion(
+                messages, budget_usd=budget, base_url=base_url, uds=uds,
+                **options,
+            )
+
+        return complete
     if provider in ("openrouter", "nebius"):
         spend_ledger = NebiusSpendLedger(Path(lane_root).parent / "nebius-spend.db")
 

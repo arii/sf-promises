@@ -163,6 +163,42 @@ class _RangeHandler(http.server.SimpleHTTPRequestHandler):
         pass
 
 
+def test_staged_story_cards_match_drawer_counts(tmp_path):
+    # Cards and drawer must both show verdict-relative counts (#140).
+    root = tmp_path / "ws"
+    root.mkdir()
+    database = root / "promises.db"
+    _make_history_fixture_db(database)
+    output = tmp_path / "export"
+    result = subprocess.run(
+        [sys.executable, "src/export_data.py", "--db", str(database), "--output-dir", str(output)],
+        capture_output=True, text=True,
+    )
+    assert result.returncode == 0, result.stderr
+    staged = json.loads((output / "data.json").read_text())
+    by_id = {item["promise_id"]: item for item in staged["promises"]}
+    cards = re.findall(
+        r'data-story-pid="([A-Z0-9-]+)"[\s\S]{0,4000}?evidence: (\d+) for, (\d+) against',
+        (output / "index.html").read_text())
+    assert cards, "expected at least one staged story card"
+    for pid, sup, con in cards:
+        record = by_id[pid]
+        assert int(sup) == record["verdict_supporting_evidence_count"], pid
+        assert int(con) == record["verdict_contradicting_evidence_count"], pid
+    # Committed page agrees with committed data for every featured card.
+    repo_docs = Path(__file__).resolve().parents[1] / "docs"
+    live = json.loads((repo_docs / "data.json").read_text())
+    live_by_id = {item["promise_id"]: item for item in live["promises"]}
+    live_cards = re.findall(
+        r'data-story-pid="([A-Z0-9-]+)"[\s\S]{0,4000}?evidence: (\d+) for, (\d+) against',
+        (repo_docs / "index.html").read_text())
+    assert live_cards
+    for pid, sup, con in live_cards:
+        record = live_by_id[pid]
+        assert int(sup) == record["verdict_supporting_evidence_count"], pid
+        assert int(con) == record["verdict_contradicting_evidence_count"], pid
+
+
 def test_staged_footer_matches_staged_metadata(tmp_path):
     root = tmp_path / "ws"
     root.mkdir()

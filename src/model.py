@@ -321,3 +321,66 @@ async def nebius_completion(
     except (KeyError, IndexError, TypeError):
         raise ValueError("Model returned an invalid response") from None
     return result
+
+
+TWT_DEFAULT_MODEL = "default"
+
+
+async def twt_completion(
+    messages, *, budget_usd, base_url=None, uds=None, client=None,
+    tools=None, tool_choice=None,
+    max_tokens=NEBIUS_MAX_COMPLETION_TOKENS, temperature=0,
+):
+    """One completion through the Tokens with Taste gateway.
+
+    The gateway owns provider/model selection (live catalog, price, balance,
+    expiry): the request names only the routing model ``default``, plus the
+    caller's explicit spend ceiling as X-Max-Cost-Usd. No static model IDs,
+    no free-only requirement, no provider order lives here. Gateway failures
+    (no eligible route, ceiling exceeded, transport) become ModelResponseError
+    so a pipeline record blocks instead of aborting its batch.
+    """
+    if not isinstance(budget_usd, Decimal) or budget_usd <= 0:
+        raise ValueError("An explicit positive job budget is required")
+    if sum(len(message.get("content", "")) for message in messages) > 16000:
+        raise ValueError("Model input exceeds the size limit")
+    payload = {
+        "model": TWT_DEFAULT_MODEL,
+        "messages": messages,
+        "temperature": temperature,
+        "max_tokens": max_tokens,
+    }
+    if tools:
+        payload.update({"tools": tools, "tool_choice": tool_choice})
+    headers = {"X-Max-Cost-Usd": str(budget_usd)}
+    # Over the unix socket the gateway still serves under /v1.
+    url = (base_url or "http://localhost/v1").rstrip("/") + "/chat/completions"
+
+    async def _post(active_client):
+        response = await active_client.post(url, headers=headers, json=payload)
+        response.raise_for_status()
+        return response.json()
+
+    try:
+        if client is not None:
+            result = await _post(client)
+        else:
+            transport = (
+                httpx.AsyncHTTPTransport(uds=uds) if uds else None
+            )
+            async with httpx.AsyncClient(
+                transport=transport, trust_env=False, timeout=120.0
+            ) as owned:
+                result = await _post(owned)
+    except httpx.HTTPStatusError as error:
+        raise ModelResponseError(
+            f"TwT gateway returned HTTP {error.response.status_code}"
+        ) from error
+    except httpx.HTTPError as error:
+        raise ModelResponseError(f"TwT gateway unreachable: {error}") from error
+    try:
+        if result["choices"][0]["finish_reason"] == "length":
+            raise ModelResponseError("Model response was truncated")
+    except (KeyError, IndexError, TypeError):
+        raise ModelResponseError("Model returned an invalid response") from None
+    return result
