@@ -1747,14 +1747,7 @@ def enrich_promise(p):
         "tags": ["civic_accountability"]
     })
 
-    vm = VERDICT_META_DATA.get(pid, {
-        "verdict_confidence": 0.90,
-        "verdict_evidence_count": 2,
-        "verdict_contradiction_count": 0,
-        "verdict_reason_code": "on_time" if p.get("verdict") == "kept" else "in_progress_on_track",
-        "impact_score": 7,
-        "completion_percentage": 100 if p.get("verdict") == "kept" else 50
-    })
+    recorded_vm = VERDICT_META_DATA.get(pid)
 
     sm = get_source_metadata(p)
     verdict_lower = (p.get("verdict") or "undecided").lower()
@@ -1796,6 +1789,20 @@ def enrich_promise(p):
     k_claims = (bundles.get("kept") or {}).get("claims", []) if isinstance(bundles, dict) else []
     b_claims = (bundles.get("broken") or {}).get("claims", []) if isinstance(bundles, dict) else []
 
+    if recorded_vm is not None:
+        vm = recorded_vm
+    else:
+        # No recorded metrics: confidence, reason, impact and completion stay
+        # missing; only the listed-claim counts are derivable from the record.
+        vm = {
+            "verdict_confidence": None,
+            "verdict_evidence_count": len(k_claims) + len(b_claims),
+            "verdict_contradiction_count": len(b_claims),
+            "verdict_reason_code": None,
+            "impact_score": None,
+            "completion_percentage": None,
+        }
+
     raw_aff = int(vm.get("verdict_evidence_count") or 0)
     raw_contra = int(vm.get("verdict_contradiction_count") or 0)
     affirming_count = max(raw_aff, len(k_claims))
@@ -1835,10 +1842,11 @@ def enrich_promise(p):
         )
 
     # 3. Verification checks exposure (Fix 3)
-    checks = p.get("checks") or []
-    failed_checks = [c.get("check") or c.get("name") or "unknown" for c in checks if c.get("passed") is not True]
+    recorded_checks = p.get("checks")
+    failed_checks = [c.get("check") or c.get("name") or "unknown" for c in (recorded_checks or []) if c.get("passed") is not True]
     failed_check_count = len(failed_checks)
-    all_checks_passed = (failed_check_count == 0)
+    # A record with no checks key has unknown check state, not a clean bill.
+    all_checks_passed = None if recorded_checks is None else (failed_check_count == 0)
 
     # 4. Geographic scope vs point coordinates & missingness semantics (Fix 6 & Fix 7)
     raw_scope = p.get("geographic_scope")
