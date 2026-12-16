@@ -221,6 +221,19 @@ def test_showcase_verdicts_agree_with_registry(tmp_path):
             assert entry["verdict"] == staged_registry[entry["promise_id"]], entry["promise_id"]
 
 
+def test_p04_outcome_addresses_its_quote_claims():
+    # #139: the outcome must speak to the sold-out and attendance claims,
+    # in both the exporter map and the committed snapshot.
+    repo = Path(__file__).resolve().parents[1]
+    exporter = _load_exporter_module()
+    mapped = exporter.PROMISE_FACTUAL_OUTCOMES["P04"].lower()
+    assert "sold out" in mapped and "attendance" in mapped
+    live = json.loads((repo / "docs" / "data.json").read_text())
+    record = next(item for item in live["promises"] if item["promise_id"] == "P04")
+    committed = record["factual_outcome"].lower()
+    assert "sold out" in committed and "attendance" in committed
+
+
 def test_staged_footer_matches_staged_metadata(tmp_path):
     root = tmp_path / "ws"
     root.mkdir()
