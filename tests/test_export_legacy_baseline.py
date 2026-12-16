@@ -199,6 +199,28 @@ def test_staged_story_cards_match_drawer_counts(tmp_path):
         assert int(con) == record["verdict_contradicting_evidence_count"], pid
 
 
+def test_showcase_verdicts_agree_with_registry(tmp_path):
+    # #144: showcase verdicts are registry copies, never hand-maintained.
+    repo_docs = Path(__file__).resolve().parents[1] / "docs"
+    live = json.loads((repo_docs / "data.json").read_text())
+    registry = {item["promise_id"]: item["verdict"] for item in live["promises"]}
+    for entry in live["sf_showcase"]:
+        assert entry["verdict"] == registry[entry["promise_id"]], entry["promise_id"]
+    # A staged export derives them from its own registry too.
+    database = tmp_path / "legacy.db"
+    _make_history_fixture_db(database)
+    output = tmp_path / "export"
+    result = subprocess.run(
+        [sys.executable, "src/export_data.py", "--db", str(database), "--output-dir", str(output)],
+        capture_output=True, text=True)
+    assert result.returncode == 0, result.stderr
+    staged = json.loads((output / "data.json").read_text())
+    staged_registry = {item["promise_id"]: item["verdict"] for item in staged["promises"]}
+    for entry in staged["sf_showcase"]:
+        if entry["promise_id"] in staged_registry:
+            assert entry["verdict"] == staged_registry[entry["promise_id"]], entry["promise_id"]
+
+
 def test_staged_footer_matches_staged_metadata(tmp_path):
     root = tmp_path / "ws"
     root.mkdir()

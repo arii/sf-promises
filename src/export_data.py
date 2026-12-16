@@ -1479,6 +1479,13 @@ def export(*, allow_existing_fk_violations=False):
         }
     ]
 
+    # Showcase verdicts are copied from the registry, never hand-maintained:
+    # a hard-coded verdict went stale here before (#144).
+    _registry_verdicts = {p["promise_id"]: p["verdict"] for p in all_promises}
+    for _entry in sf_showcase:
+        if _entry["promise_id"] in _registry_verdicts:
+            _entry["verdict"] = _registry_verdicts[_entry["promise_id"]]
+
     total_quarantined = len(quarantined_items) + len(real_quarantined)
 
     import subprocess
