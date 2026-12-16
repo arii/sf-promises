@@ -7,7 +7,9 @@ opened. The page itself does not reference them.
 
 PMTiles is read with HTTP Range requests. GitHub Pages supports them, but
 `python3 -m http.server` does not. To preview locally, use a server that
-supports Range.
+supports Range, such as the minimal stdlib Range handler exercised by the
+legacy-export baseline test (`test_staged_export_bundles_local_map_media_and_icons`
+in `tests/test_export_legacy_baseline.py`).
 
 ## Map data
 
