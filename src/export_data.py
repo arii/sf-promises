@@ -522,31 +522,6 @@ PROMISE_FACTUAL_OUTCOMES = {
     "P85": "SFMTA secured federal grants and initiated Chinatown-to-North Beach Central Subway extension study, targeted through May 2028."
 }
 
-# Precision classification for civic dates (day, month, year, not_recorded)
-DATE_PRECISION_OVERRIDES = {
-    "P09": "year",
-    "P13": "year",
-    "P15": "year",
-    "P18": "year",
-    "P25": "year",
-    "P26": "year",
-    "P39": "year",
-    "P40": "year",
-    "P62": "year"
-}
-
-def get_date_precision(date_str, pid=None, note=""):
-    if not date_str or str(date_str).strip() in ("not recorded", "None", "—", "null", ""):
-        return "not_recorded"
-    if pid and pid in DATE_PRECISION_OVERRIDES:
-        return DATE_PRECISION_OVERRIDES[pid]
-    s = str(date_str).strip()
-    if "year" in (note or "").lower() or len(s) == 4:
-        return "year"
-    if len(s) == 7:
-        return "month"
-    return "day"
-
 def format_precision_date(date_str, precision="day"):
     if not date_str or str(date_str).strip() in ("not recorded", "None", "—", "null", ""):
         return "not recorded"
