@@ -762,12 +762,12 @@ urllib.request.urlretrieve(
 )
 
 con = sqlite3.connect("promises.sqlite")
-df = pd.read_sql_query(\"\"\"
+df = pd.read_sql_query('''
     SELECT entity_canonical_name, neighborhood_canonical, verdict, impact_score
     FROM promises
     WHERE category_l1 = 'Public Safety'
     ORDER BY impact_score DESC
-\"\"\", con)
+''', con)
 print(df)
 ```
 
