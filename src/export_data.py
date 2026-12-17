@@ -592,8 +592,8 @@ GEOGRAPHIC_SCOPES = {
 
 PROMISE_IMAGES = {
     "P02": {
-        "image_url": "https://www.sf.gov/sites/default/files/styles/og_image/public/2025-04/crisis-stabilization-center-822-geary.jpg",
-        "caption": "822 Geary Street 24/7 Police-Friendly Crisis Stabilization Center in the Tenderloin"
+        "image_url": "https://static.wixstatic.com/media/588bd9_6831c49fa3e3472b83e7cf1f3a31692f~mv2.jpg/v1/fill/w_1200,h_900,al_c,q_85/588bd9_6831c49fa3e3472b83e7cf1f3a31692f~mv2.jpg",
+        "caption": "Inside the 822 Geary Street 24/7 crisis stabilization center (San Francisco Public Works)"
     },
     "P05": {
         "image_url": "https://assets.sfstandard.com/image/994911177489/image_s94fpd5el5549a2690grvt1g5u/-S3840x2561-FPNG",
@@ -628,8 +628,8 @@ PROMISE_IMAGES = {
         "caption": "Golden Gate Park JFK Promenade car-free recreation corridor"
     },
     "P41": {
-        "image_url": "https://www.sfmta.com/sites/default/files/project-images/2022/Central_Subway_Union_Square_Station.jpg",
-        "caption": "Central Subway Chinatown-Rose Pak and Union Square station platforms"
+        "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d6/Northbound_test_train_at_Union_Square_Market_Street_station%2C_November_2022.jpg/960px-Northbound_test_train_at_Union_Square_Market_Street_station%2C_November_2022.jpg",
+        "caption": "Central Subway train at Union Square/Market Street station (Wikimedia Commons, CC BY-SA 4.0)"
     },
     "P83": {
         "image_url": "https://s.hdnux.com/photos/01/66/20/50/31001134/3/rawImage.jpg",
