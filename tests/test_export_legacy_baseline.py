@@ -234,6 +234,22 @@ def test_p04_outcome_addresses_its_quote_claims():
     assert "sold out" in committed and "attendance" in committed
 
 
+def test_p02_p41_images_match_exporter_map_and_are_not_the_dead_hotlinks():
+    # #146: the old sf.gov/sfmta hotlinks return 404. The exporter map and
+    # the committed snapshot must agree on the working replacements.
+    repo = Path(__file__).resolve().parents[1]
+    exporter = _load_exporter_module()
+    live = json.loads((repo / "docs" / "data.json").read_text())
+    dead = ("crisis-stabilization-center-822-geary.jpg", "Central_Subway_Union_Square_Station.jpg")
+    for pid in ("P02", "P41"):
+        mapped = exporter.PROMISE_IMAGES[pid]
+        record = next(item for item in live["promises"] if item["promise_id"] == pid)
+        assert record["image_url"] == mapped["image_url"]
+        assert record["media_image_url"] == mapped["image_url"]
+        assert record["media_caption"] == mapped["caption"]
+        assert not any(part in record["image_url"] for part in dead)
+
+
 def test_staged_footer_matches_staged_metadata(tmp_path):
     root = tmp_path / "ws"
     root.mkdir()
