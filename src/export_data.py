@@ -471,7 +471,7 @@ PROMISE_FACTUAL_OUTCOMES = {
     "SFO-01": "Runway 28L reopened June 21, 2024, beating the July 1, 2024 deadline by 10 days after completing the $51M taxiway realignment.",
     "SFO-02": "Harvey Milk Terminal 1 final phase completed July 1, 2024, delivering all 25 gates and post-security concourse connections under $2.4B program.",
     "P21": "Board of Supervisors voted 7-4 to make JFK Drive permanent car-free promenade; reaffirmed by San Francisco voters via Prop J.",
-    "P04": "Golden State Valkyries officially scheduled and hosted inaugural WNBA regular season home games at Chase Center.",
+    "P04": "Golden State Valkyries sold out all 44 regular-season home games at Chase Center over their first two seasons and led the WNBA in attendance, averaging 18,064 per game.",
     "P82": "Won the 2026 WNBA Finals on October 31, 2026, defeating Atlanta in Game 7 — fulfilling the five-year championship guarantee in year two.",
     "P83": "Opened 64,737-sq-ft flagship store at 8th and Market on March 10, 2022; later temporarily suspended operations in April 2023.",
     "P11": "Promised final tour retirement; Dead & Company subsequently staged multi-month Sphere residency and 3-day Golden Gate Park concerts.",
