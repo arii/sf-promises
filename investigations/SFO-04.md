@@ -32,5 +32,5 @@
 
 ## 4. Arbitration Decision
 - **Recorded Verdict:** `KEPT`
-- **Reasoning:** Relocated full SFO flight operations and opened the 11,000-square-foot Terminal 1 lounge on July 24, 2024.
+- **Reasoning:** Alaska moved its SFO flights to Harvey Milk Terminal 1 on June 19, 2024, and opened its 11,000-square-foot lounge there on July 24, 2024.
 - **Deterministic Checks:** check outcomes are not recorded in the input snapshot; the verdict above is the recorded verdict.

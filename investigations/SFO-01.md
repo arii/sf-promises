@@ -19,7 +19,7 @@
 
 ## 2. Extraction & Fact Verification
 - **Verbatim Commitment:** *“SFO announced today that Runway 28L will reopen ahead of schedule on Friday, June 21, 2024. The runway had been closed since January 16, 2024 for a major taxiway improvement and realignment project that was originally scheduled to conclude by July 1, 2024.”*
-- **Promised Date:** 2024-01-16
+- **Promised Date:** 2024-06
 - **Due Date:** 2024-07-01
 - **Relevance Gate Score:** **8 / 8** (score as recorded in the input snapshot).
 
@@ -32,5 +32,5 @@
 
 ## 4. Arbitration Decision
 - **Recorded Verdict:** `KEPT`
-- **Reasoning:** Runway 28L reopened June 21, 2024, beating the July 1, 2024 deadline by 10 days after completing the $51M taxiway realignment.
+- **Reasoning:** Runway 28L reopened June 21, 2024, beating the July 1, 2024 deadline by 10 days after completing the $75M taxiway reconstruction.
 - **Deterministic Checks:** check outcomes are not recorded in the input snapshot; the verdict above is the recorded verdict.
