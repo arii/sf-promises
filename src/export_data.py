@@ -589,23 +589,6 @@ GEOGRAPHIC_SCOPES = {
     "P59": "citywide_centroid"
 }
 
-# "Said" dates corrected against the source named on each line. The database
-# row still holds the old value, so the export applies these on top of it.
-PROMISED_DATE_CORRECTIONS = {
-    "P02": "2025-04-24",  # sf.gov release dated April 24, 2025 carries the quote
-    "P03": "2025-05-20",  # sf.gov release dated May 20, 2025: "today also introduced"
-    "P05": "2024-05",     # Mission Local: said at a May 2024 candidate event
-    "P06": "2014",        # SFMTA report gives only the year
-    "P08": "2022-05",     # CBS News Bay Area, May 25, 2022: $5 million budget announcement
-    "P10": "2015-06",     # SFist, June 16, 2015: "the Giants have now agreed to build" 40%
-    "P11": "2023-06",     # Mickey Hart interview cited to June 22, 2023, not the 2022 tour announcement
-    "P23": "2025-02-06",  # sf.gov release dated February 6, 2025
-    "P28": "2023-04-14",  # sf.gov release dated April 14, 2023
-    "P38": "2020-06-04",  # PG&E release dated June 4, 2020
-    "P57": "2016-11-02",  # Neowin article dated November 2, 2016
-    "P65": "2013",        # SFMTA report: contract notice to proceed issued June 17, 2013
-}
-
 # When a kept promise was actually undone. The verdict history only records
 # when the audit noticed it.
 REVERSED_DATES = {
@@ -1352,8 +1335,6 @@ def export(*, allow_existing_fk_violations=False):
             p["document_title"] = f"{p.get('entity', 'City')} Commitment"
             p["title"] = p["document_title"]
 
-        if pid in PROMISED_DATE_CORRECTIONS:
-            p["promised_date"] = PROMISED_DATE_CORRECTIONS[pid]
         if pid in REVERSED_DATES:
             p["reversed_date"] = REVERSED_DATES[pid]
 
@@ -1425,7 +1406,7 @@ def export(*, allow_existing_fk_violations=False):
         "entity_type": "politicians",
         "category": "Civic Governance",
         "neighborhood": "Tenderloin (822 Geary St)",
-        "promised_date": PROMISED_DATE_CORRECTIONS["P02"],
+        "promised_date": "2025-04-24",
         "due_date": None,
         "opened_date": "2025-04-28",
         "page_number": None,
