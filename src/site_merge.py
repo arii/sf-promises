@@ -607,7 +607,8 @@ def merge_v2(payload, sources):
     """Merge v2-published promises into ``payload`` in place.
 
     ``sources`` is a list of ``(database_path, sources_root)``. Existing
-    records are never modified. Returns a report dict.
+    records keep everything except the per-organization totals, which are
+    recounted over the merged set. Returns a report dict.
     """
     promises = payload["promises"]
     existing_before = len(promises)
@@ -657,6 +658,14 @@ def merge_v2(payload, sources):
                 by_url.setdefault(_url_key(evidence["url"]), []).append((promise_id, quotes))
             texts.add(_text_key(record["promise_text"]))
             report["added"].append({"promise_id": promise_id, "verdict": record["verdict"]})
+
+    # An organization's total is known only once every database is merged, so
+    # set it on all records here, the ones that were already in the payload too.
+    entity_key = lambda p: p.get("entity_canonical_name") or p.get("entity")
+    entity_counts = Counter(entity_key(p) for p in promises)
+    for p in promises:
+        p["entity_promise_count"] = entity_counts[entity_key(p)]
+        p["entity_sample_warning"] = entity_counts[entity_key(p)] < 3
 
     added = len(report["added"])
     by_verdict = dict(sorted(Counter(a["verdict"] for a in report["added"]).items()))
