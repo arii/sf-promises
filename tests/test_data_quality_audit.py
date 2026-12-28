@@ -27,6 +27,18 @@ def test_core_dataset_counts():
     assert len(quarantined) == 13
 
 
+def test_record_numbers_and_organization_totals_match_the_data():
+    promises = _load_data()["promises"]
+    assert sorted(p["impact_rank"] for p in promises) == list(range(1, len(promises) + 1))
+    assert all(p["display_no"] == p["impact_rank"] for p in promises)
+    totals = {}
+    for p in promises:
+        totals[p["entity_canonical_name"]] = totals.get(p["entity_canonical_name"], 0) + 1
+    wrong = [p["promise_id"] for p in promises
+             if p["entity_promise_count"] != totals[p["entity_canonical_name"]]]
+    assert wrong == []
+
+
 def test_fix1_explicit_date_precision():
     data = _load_data()
     promises = data["promises"]

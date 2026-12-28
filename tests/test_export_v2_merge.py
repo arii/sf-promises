@@ -166,6 +166,8 @@ def test_existing_records_unchanged_and_counts_updated(base, tmp_path):
     assert payload["metadata"]["v2_promises_added"] == 2
     assert payload["promises"][-1]["impact_rank"] == n + 2
     assert report["added_by_verdict"] == {"in_progress": 1, "kept": 1}
+    # Both new records name the same organization, so both show its total of 2.
+    assert [p["entity_promise_count"] for p in payload["promises"][n:]] == [2, 2]
 
 
 def test_colliding_id_gets_prefix(base, tmp_path):
