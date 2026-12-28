@@ -18019,7 +18019,7 @@
       "due_date": "2020-12-31",
       "page_number": null,
       "verdict": "kept",
-      "verdict_reason": "official primary evidence confirms completion with zero contradicting claims; due 2020-12-31 derived from 2020-wildfire-season/this-year scope in source anchored to promised 2020-02-07",
+      "verdict_reason": "official primary evidence confirms completion with zero contradicting claims; due 2020-12-31 derived from 2020-wildfire-season/this-year scope in source anchored to promised 2020-06-04",
       "source_id": "Sd2a17c8ccaf2",
       "source_url": "https://investor.pgecorp.com/news-events/press-releases/press-release-details/2020/PGE-Outlines-Actions-Its-Taking-to-Keep-Customers-and-Communities-Safe-During-2020-Wildfire-Season/default.aspx?print=1",
       "source_file_path": "384c310bb67941a4a131738f8ed7c9aa4d73e5bc41468a7d6c028caafc141812.md",
@@ -18134,7 +18134,7 @@
         {
           "check": "verdict_rubric",
           "passed": true,
-          "reason": "official primary evidence confirms completion with zero contradicting claims; due 2020-12-31 derived from 2020-wildfire-season/this-year scope in source anchored to promised 2020-02-07"
+          "reason": "official primary evidence confirms completion with zero contradicting claims; due 2020-12-31 derived from 2020-wildfire-season/this-year scope in source anchored to promised 2020-06-04"
         }
       ],
       "verdict_history": [
@@ -41663,7 +41663,7 @@
       "check_type": "accuracy_date",
       "failing_check": "Promised Date Window Check",
       "failing_check_code": "accuracy_date",
-      "reason": "Date out of range: completed_at 2024-12-01 predates promised_at 2025-01-07.",
+      "reason": "Date out of range: completed_at 2024-12-01 predates promised_at 2025-04-24.",
       "agent": "Kept Advocate",
       "quarantined_at": "2026-11-10T14:40:00Z",
       "quarantined_date": "Nov 10, 2026",

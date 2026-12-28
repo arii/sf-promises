@@ -32,5 +32,5 @@
 
 ## 4. Arbitration Decision
 - **Recorded Verdict:** `KEPT`
-- **Reasoning:** Final phase completed July 1, 2024, delivering all 25 gates and post-security concourse connections under the $2.4B capital program.
+- **Reasoning:** Harvey Milk Terminal 1's final phase opened with a ribbon cutting on June 17, 2024, completing the terminal that first opened in July 2019.
 - **Deterministic Checks:** check outcomes are not recorded in the input snapshot; the verdict above is the recorded verdict.

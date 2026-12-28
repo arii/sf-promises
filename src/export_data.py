@@ -762,7 +762,7 @@ PLANTED_TEST_CASES = [
         "check_type": "accuracy_date",
         "failing_check": "Promised Date Window Check",
         "failing_check_code": "accuracy_date",
-        "reason": "Date out of range: completed_at 2024-12-01 predates promised_at 2025-01-07.",
+        "reason": "Date out of range: completed_at 2024-12-01 predates promised_at 2025-04-24.",
         "agent": "Kept Advocate",
         "quarantined_at": "2026-11-10T14:40:00Z",
         "quarantined_date": "Nov 10, 2026",
