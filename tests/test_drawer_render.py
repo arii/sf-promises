@@ -53,8 +53,10 @@ console.log(JSON.stringify({
   }),
   provenanceEmpty: SFPDrawer.checkProvenanceHtml({ check: 'accuracy_quote', passed: true }),
   provenanceMissing: SFPDrawer.checkProvenanceHtml(undefined),
-  sfo01: (() => {
-    const p = data.promises.find(x => x.promise_id === 'SFO-01');
+  noSpeaker: (() => {
+    const p = { checks: ['authenticity_domain', 'authenticity_hash', 'accuracy_quote',
+      'accuracy_date', 'verdict_rubric'].map(c => ({ check: c, passed: true })),
+      relevance: { score: 8 } };
     const o = SFPDrawer.drawerCheckOutcomes(p);
     return { outcomes: o, summary: SFPDrawer.drawerChecksSummary(o, p) };
   })(),
@@ -205,15 +207,15 @@ class TestDrawerChecks(unittest.TestCase):
     def setUp(self):
         self.out = run_harness()
 
-    def test_sfo01_speaker_check_is_not_recorded(self):
-        sfo = self.out["sfo01"]
-        self.assertEqual(sfo["outcomes"]["authenticity_speaker"]["status"], "unrecorded")
+    def test_missing_speaker_check_is_not_recorded(self):
+        out = self.out["noSpeaker"]
+        self.assertEqual(out["outcomes"]["authenticity_speaker"]["status"], "unrecorded")
         for check in ("authenticity_domain", "authenticity_hash", "accuracy_quote",
                       "accuracy_date", "verdict_rubric"):
-            self.assertEqual(sfo["outcomes"][check]["status"], "pass", check)
-        self.assertEqual(sfo["summary"]["kind"], "partial")
-        self.assertEqual(sfo["summary"]["unrecorded"], 1)
-        self.assertEqual(sfo["summary"]["passed"], 6)
+            self.assertEqual(out["outcomes"][check]["status"], "pass", check)
+        self.assertEqual(out["summary"]["kind"], "partial")
+        self.assertEqual(out["summary"]["unrecorded"], 1)
+        self.assertEqual(out["summary"]["passed"], 6)
 
     def test_all_seven_recorded_passes_show_all_pass(self):
         self.assertEqual(self.out["allPass"]["summary"]["kind"], "pass")

@@ -92,7 +92,6 @@ DUE_DATE_PRECISION_OVERRIDES = {
     "P39": "year",
     "P40": "year",
     "P62": "year",
-    "SFO-03": "year",
 }
 
 TEN_PILLARS = (
@@ -124,10 +123,6 @@ PILLAR_BY_PROMISE_ID = {
     "P39": "Weather & Environment",
     "P40": "Weather & Environment",
     "P61": "Weather & Environment",
-    "SFO-03": "Weather & Environment",
-    "SFO-01": "Transit & Movement",
-    "SFO-02": "Transit & Movement",
-    "SFO-04": "Transit & Movement",
     "P06": "Transit & Movement",
     "P12": "Transit & Movement",
     "P41": "Transit & Movement",
@@ -159,9 +154,6 @@ PILLAR_BY_PROMISE_ID = {
 }
 
 RECORD_TYPE_BY_ID = {
-    "SFO-01": "project_or_opening",
-    "SFO-02": "project_or_opening",
-    "SFO-04": "project_or_opening",
     "P02": "project_or_opening",
     "P10": "project_or_opening",
     "P22": "project_or_opening",
@@ -202,22 +194,6 @@ GEOGRAPHY_DATA = {
         "supervisor_district": None,
         "is_citywide": True
     },
-    "SFO-01": {
-        "neighborhood_canonical": "SFO Airport",
-        "address_full": "Airfield Runway 28L/10R, San Francisco International Airport, San Francisco, CA 94128",
-        "latitude": 37.6213,
-        "longitude": -122.3790,
-        "supervisor_district": None,
-        "is_citywide": False
-    },
-    "SFO-02": {
-        "neighborhood_canonical": "SFO Airport",
-        "address_full": "Harvey Milk Terminal 1, San Francisco International Airport, San Francisco, CA 94128",
-        "latitude": 37.6169,
-        "longitude": -122.3872,
-        "supervisor_district": None,
-        "is_citywide": False
-    },
     "P21": {
         "neighborhood_canonical": "Golden Gate Park",
         "address_full": "JFK Promenade, Golden Gate Park, San Francisco, CA 94117",
@@ -256,22 +232,6 @@ GEOGRAPHY_DATA = {
         "latitude": 37.7686,
         "longitude": -122.4930,
         "supervisor_district": 1,
-        "is_citywide": False
-    },
-    "SFO-03": {
-        "neighborhood_canonical": "SFO Airport",
-        "address_full": "Terminal 3 Gate Concourse, San Francisco International Airport, San Francisco, CA 94128",
-        "latitude": 37.6189,
-        "longitude": -122.3855,
-        "supervisor_district": None,
-        "is_citywide": False
-    },
-    "SFO-04": {
-        "neighborhood_canonical": "SFO Airport",
-        "address_full": "Harvey Milk Terminal 1 Concourse B, San Francisco International Airport, San Francisco, CA 94128",
-        "latitude": 37.6175,
-        "longitude": -122.3860,
-        "supervisor_district": None,
         "is_citywide": False
     },
     "P01": {
@@ -866,18 +826,6 @@ CATEGORY_DATA = {
         "secondary_categories": ["Public Safety", "Social Services"],
         "tags": ["shelter_beds", "homelessness", "1500_beds", "street_homelessness"]
     },
-    "SFO-01": {
-        "category_l1": "Transportation",
-        "category_l2": "Airport Infrastructure",
-        "secondary_categories": ["Infrastructure"],
-        "tags": ["sfo", "runway_reconstruction", "aviation", "capital_projects"]
-    },
-    "SFO-02": {
-        "category_l1": "Transportation",
-        "category_l2": "Airport Infrastructure",
-        "secondary_categories": ["Infrastructure"],
-        "tags": ["sfo", "harvey_milk_terminal_1", "terminal_modernization", "gates"]
-    },
     "P21": {
         "category_l1": "Transportation",
         "category_l2": "Bicycle & Pedestrian Infrastructure",
@@ -907,18 +855,6 @@ CATEGORY_DATA = {
         "category_l2": "Live Music & Concerts",
         "secondary_categories": ["Culture"],
         "tags": ["dead_and_company", "farewell_tour", "golden_gate_park", "sphere_residency"]
-    },
-    "SFO-03": {
-        "category_l1": "Transportation",
-        "category_l2": "Airlines & Sustainable Aviation",
-        "secondary_categories": ["Environment & Energy"],
-        "tags": ["united_airlines", "sustainable_aviation_fuel", "saf", "net_zero"]
-    },
-    "SFO-04": {
-        "category_l1": "Transportation",
-        "category_l2": "Airlines & Gate Expansion",
-        "secondary_categories": ["Infrastructure"],
-        "tags": ["alaska_airlines", "harvey_milk_terminal_1", "gate_expansion", "concourse_b"]
     },
     "P01": {
         "category_l1": "Public Safety",
@@ -1200,22 +1136,6 @@ VERDICT_META_DATA = {
         "impact_score": 9,
         "completion_percentage": 25
     },
-    "SFO-01": {
-        "verdict_confidence": 0.99,
-        "verdict_evidence_count": 4,
-        "verdict_contradiction_count": 0,
-        "verdict_reason_code": "on_time",
-        "impact_score": 8,
-        "completion_percentage": 100
-    },
-    "SFO-02": {
-        "verdict_confidence": 0.99,
-        "verdict_evidence_count": 4,
-        "verdict_contradiction_count": 0,
-        "verdict_reason_code": "on_time",
-        "impact_score": 8,
-        "completion_percentage": 100
-    },
     "P21": {
         "verdict_confidence": 0.99,
         "verdict_evidence_count": 3,
@@ -1255,22 +1175,6 @@ VERDICT_META_DATA = {
         "verdict_reason_code": "goal_abandoned",
         "impact_score": 7,
         "completion_percentage": 0
-    },
-    "SFO-03": {
-        "verdict_confidence": 0.92,
-        "verdict_evidence_count": 2,
-        "verdict_contradiction_count": 0,
-        "verdict_reason_code": "in_progress_on_track",
-        "impact_score": 8,
-        "completion_percentage": 35
-    },
-    "SFO-04": {
-        "verdict_confidence": 0.98,
-        "verdict_evidence_count": 3,
-        "verdict_contradiction_count": 0,
-        "verdict_reason_code": "on_time",
-        "impact_score": 7,
-        "completion_percentage": 100
     },
     "P01": {
         "verdict_confidence": 0.98,
