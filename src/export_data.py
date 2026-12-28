@@ -203,13 +203,12 @@ SFO_PROMISES = [
         "entity_type": "city_government",
         "category": "Airport & Airlines",
         "neighborhood": "SFO (Airfield & Runways)",
-        "promised_date": "2024-01-16",
-        "promised_date_note": "derived from runway closure start",
+        "promised_date": "2024-06",
         "due_date": "2024-07-01",
         "opened_date": "2024-06-21",
         "page_number": None,
         "verdict": "kept",
-        "verdict_reason": "Runway 28L reopened June 21, 2024, beating the July 1, 2024 deadline by 10 days after completing the $51M taxiway realignment.",
+        "verdict_reason": "Runway 28L reopened June 21, 2024, beating the July 1, 2024 deadline by 10 days after completing the $75M taxiway reconstruction.",
         "source_id": "SFO-SRC-28L",
         "source_url": "https://www.flysfo.com/about/media/press-releases/sfo-reopen-runway-28l-ahead-schedule-friday-june-21st",
         "source_file_path": "sfo_runway_28l_reopening.md",
@@ -244,10 +243,10 @@ SFO_PROMISES = [
         "neighborhood": "SFO (Harvey Milk Terminal 1)",
         "promised_date": "2019-07-23",
         "due_date": "2024-07-01",
-        "opened_date": "2024-07-01",
+        "opened_date": "2024-06-17",
         "page_number": None,
         "verdict": "kept",
-        "verdict_reason": "Final phase completed July 1, 2024, delivering all 25 gates and post-security concourse connections under the $2.4B capital program.",
+        "verdict_reason": "Harvey Milk Terminal 1's final phase opened with a ribbon cutting on June 17, 2024, completing the terminal that first opened in July 2019.",
         "source_id": "SFO-SRC-T1",
         "source_url": "https://www.flysfo.com/about/media/press-releases/sfo-celebrates-completion-harvey-milk-terminal-1",
         "source_file_path": "sfo_harvey_milk_terminal_1_completion.md",
@@ -268,7 +267,7 @@ SFO_PROMISES = [
             {"check": "authenticity_domain", "passed": True, "reason": "flysfo.com is on the trusted official municipal domain allowlist"},
             {"check": "authenticity_hash", "passed": True, "reason": "SHA-256 matches fa3e92fe... byte-for-byte"},
             {"check": "accuracy_quote", "passed": True, "reason": "verbatim quote verified against saved press release"},
-            {"check": "accuracy_date", "passed": True, "reason": "opened July 1, 2024 matching capital program milestone"},
+            {"check": "accuracy_date", "passed": True, "reason": "opened June 17, 2024, before the July 1, 2024 milestone"},
             {"check": "verdict_rubric", "passed": True, "reason": "deterministic rubric: full scope verified operational = kept"}
         ]
     },
@@ -325,7 +324,7 @@ SFO_PROMISES = [
         "opened_date": "2024-07-24",
         "page_number": None,
         "verdict": "kept",
-        "verdict_reason": "Relocated full SFO flight operations and opened the 11,000-square-foot Terminal 1 lounge on July 24, 2024.",
+        "verdict_reason": "Alaska moved its SFO flights to Harvey Milk Terminal 1 on June 19, 2024, and opened its 11,000-square-foot lounge there on July 24, 2024.",
         "source_id": "SFO-SRC-ALA",
         "source_url": "https://www.flysfo.com/about/media/press-releases/alaska-airlines-opens-doors-harvey-milk-terminal-1-sfo",
         "source_file_path": "sfo_alaska_airlines_terminal_1.md",
@@ -445,7 +444,7 @@ PROMISE_TITLES = {
     "P86": "Potrero Power Station 2,600 Homes Plan",
     "P07": "3.5 Million New Homes in California by 2025",
     "P13": "10-Year Plan to End Chronic Homelessness",
-    "P15": "Add 5,000 Supportive Housing Units in 10 Years",
+    "P15": "30,000 Homes by 2020, 5,000 a Year",
     "P16": "Open 1,000 Additional Shelter Beds in SF",
     "P19": "Healthy San Francisco Universal Healthcare",
     "P20": "Interim Mayor Non-Candidacy Pledge",
@@ -456,34 +455,34 @@ PROMISE_TITLES = {
     "P38": "Reduce PSPS Wildfire Outage Scope by Half",
     "P39": "Install 7,500 EV Charging Ports",
     "P40": "PG&E Fleet Vehicle Electrification by 2030",
-    "P57": "Comcast Gigabit Fiber-to-the-Home Network",
+    "P57": "Comcast Gigabit Internet by Early 2017",
     "P03": "Permitting Reform & Small Business Overhaul",
-    "P58": "AT&T Public Market Street Wi-Fi Expansion",
+    "P58": "AT&T GigaPower Fiber Expansion",
     "P62": "Visa Mission Rock HQ 1,500 Staff Occupancy",
-    "P65": "Central Subway Contract Completion (May 2018)",
+    "P65": "Central Subway Contract Completion (February 2018)",
     "P85": "Central Subway Chinatown & North Beach Study"
 }
 
 # Concrete factual civic outcomes for all 54 published promises
 PROMISE_FACTUAL_OUTCOMES = {
-    "P02": "Opened 24/7 crisis stabilization center at 822 Geary St on April 28, 2025; admitted 344 clients in first 90 days.",
+    "P02": "Opened 24/7 crisis stabilization center at 822 Geary St on April 28, 2025; admitted 344 people in its first five months.",
     "P05": "Numeric 1,500-bed shelter target was not achieved; opened ~500 temporary beds before strategy was abandoned in July 2025.",
-    "SFO-01": "Runway 28L reopened June 21, 2024, beating the July 1, 2024 deadline by 10 days after completing the $51M taxiway realignment.",
-    "SFO-02": "Harvey Milk Terminal 1 final phase completed July 1, 2024, delivering all 25 gates and post-security concourse connections under $2.4B program.",
+    "SFO-01": "Runway 28L reopened June 21, 2024, beating the July 1, 2024 deadline by 10 days after completing the $75M taxiway reconstruction.",
+    "SFO-02": "Harvey Milk Terminal 1's final phase opened with a ribbon cutting on June 17, 2024, completing the terminal that first opened in July 2019.",
     "P21": "Board of Supervisors voted 7-4 to make JFK Drive permanent car-free promenade; reaffirmed by San Francisco voters via Prop J.",
     "P04": "Golden State Valkyries sold out all 44 regular-season home games at Chase Center over their first two seasons and led the WNBA in attendance, averaging 18,064 per game.",
     "P82": "Won the 2026 WNBA Finals on October 31, 2026, defeating Atlanta in Game 7 — fulfilling the five-year championship guarantee in year two.",
     "P83": "Opened 64,737-sq-ft flagship store at 8th and Market on March 10, 2022; later temporarily suspended operations in April 2023.",
     "P11": "Promised final tour retirement; Dead & Company subsequently staged multi-month Sphere residency and 3-day Golden Gate Park concerts.",
     "SFO-03": "Active commercial SAF intake delivered through SFO hydrant pipeline system; airline net-zero fleet target ongoing through 2050.",
-    "SFO-04": "Relocated full SFO flight operations and opened the 11,000-square-foot Terminal 1 lounge on July 24, 2024.",
-    "P01": "Issued fentanyl state of emergency declaration on inauguration day (Jan 8, 2025); Board of Supervisors enacted emergency powers.",
-    "P59": "Zoox launched commercial robotaxi service in San Francisco in November 2025, deploying purpose-built bidirectional autonomous vehicles.",
-    "P43": "Waymo secured CPUC driverless commercial deployment permit and launched 24/7 autonomous ride-hailing in SF on March 30, 2022.",
+    "SFO-04": "Alaska moved its SFO flights to Harvey Milk Terminal 1 on June 19, 2024, and opened its 11,000-square-foot lounge there on July 24, 2024.",
+    "P01": "Mayor Lurie introduced the ordinance on January 14, 2025; the Board of Supervisors passed it 10-1, and he signed it on February 12, 2025.",
+    "P59": "Zoox opened free robotaxi rides in SoMa, the Mission and the Design District on November 18, 2025, to people invited from its waitlist; it was not yet a commercial service.",
+    "P43": "Waymo began fully autonomous rides in San Francisco for its own employees in March 2022, with no safety driver.",
     "P41": "Tutor Perini missed the 2018 substantial completion milestone; Central Subway revenue passenger service delayed to January 2023.",
-    "P10": "Mission Rock Phase 1 delivered 537 residential units (over 40% affordable); remaining project phases actively under construction.",
+    "P10": "Phase 1 delivered 537 apartments, not yet 40% affordable: 161 (30%) were set below market rate, and the city approved a cut to 132 (24.6%) in April 2025. The 40% target covers all phases.",
     "P18": "Board of Supervisors adopted state-certified 82,200-home Housing Element; zoning remapped, multi-year construction underway through 2031.",
-    "P06": "Vision Zero target to eliminate all traffic fatalities by 2024 was missed; SF recorded 39 fatal traffic crashes in 2024.",
+    "P06": "Vision Zero target to eliminate all traffic deaths by 2024 was missed; 43 people died in 39 fatal collisions on San Francisco streets in 2024.",
     "P08": "City pledged to acquire or renovate 1,000 SRO units; acquired fewer than 300 units before capital funds were exhausted.",
     "P22": "Opened 200-bed Embarcadero Navigation Center at Seawall Lot 330 in December 2019; operated through scheduled transitional lease.",
     "P17": "Mayor Lurie pledged to hire 425 net new SFPD officers over three years; police academy classes active, target horizon through Jan 2028.",
@@ -496,30 +495,30 @@ PROMISE_FACTUAL_OUTCOMES = {
     "P30": "Delivered over 1,500 permanent supportive housing units through state Homekey funding and direct municipal building acquisitions.",
     "P36": "CleanPowerSF successfully enrolled citywide residential and commercial electric accounts into 100% greenhouse-gas-free supply.",
     "P09": "PG&E launched 10,000-mile system undergrounding initiative; completed ~1,200 miles with active work continuing through 2030.",
-    "P61": "SFPUC Water System Improvement Program missed the December 2015 completion date; final seismic pipeline retrofits finished in 2020.",
+    "P61": "The water system program missed its December 2015 completion date; local projects finished in June 2020, and regional projects are now forecast to finish in June 2032.",
     "P66": "Golden State Warriors delivered 18,064-seat Chase Center arena on schedule; hosted grand opening celebration on September 6, 2019.",
     "P64": "Treasure Island Phase 1 completed infrastructure and opened ~1,000 homes; remaining 7,000 homes in progressive multi-year buildout.",
     "P84": "Pier 70 restored historic Building 12 and public waterfront parks; commercial and residential parcel phases paused due to financing.",
     "P86": "Potrero Power Station completed site remediation and underground infrastructure; vertical construction of 2,600 homes ongoing.",
-    "P07": "California 3.5M housing goal missed; statewide residential permitting averaged under 115,000 homes annually between 2017 and 2025.",
+    "P07": "California missed the 3.5 million goal: 868,709 permits were issued and 640,873 homes built in Newsom's first seven years, by State Senate Republicans' count.",
     "P13": "San Francisco 10-Year Plan to End Chronic Homelessness ended in 2014 with chronic homelessness counts remaining elevated citywide.",
-    "P15": "Pledged 5,000 permanent supportive housing units by 2020; city recorded approximately 3,100 units delivered across the 10-year term.",
-    "P16": "Mayoral pledge to open 1,000 net new shelter beds passed deadline with fewer than 600 net new beds added to the system.",
-    "P19": "Healthy San Francisco universal healthcare access program launched in 2007; enrolled more than 150,000 uninsured residents.",
+    "P15": "San Francisco added about 27,000 net new homes from 2014 through 2020, short of 30,000. The mayor's goal also counted rehabilitated homes, which that total leaves out.",
+    "P16": "The deadline was missed; the City had opened 880 of the 1,000 promised shelter beds by March 2021.",
+    "P19": "Healthy San Francisco launched in 2007 and had enrolled over 50,000 people, almost 90% of the city's uninsured adults, by July 2010.",
     "P20": "Ed Lee pledged not to run for full-term Mayor as interim appointee; reversed pledge in August 2011, ran for and won 4-year term.",
     "P23": "Established downtown and Union Square hospitality recovery grant funds and expanded uniform foot patrols across retail corridors.",
     "P28": "San Francisco opened over 250 psychiatric and behavioral health treatment beds, exceeding the 200-bed baseline goal.",
     "P35": "Board of Supervisors enacted Mental Health SF legislation, creating the Office of Coordinated Care and 24/7 crisis mobile response.",
     "P37": "City expanded street crisis response teams, but documentation verifying the specific 2,000-placement milestone was not recorded.",
     "P38": "PG&E installed smart line sensors and switches, reducing 2020 PSPS wildfire shutoff customer outages by greater than 50%.",
-    "P39": "PG&E installed under 4,000 of the 7,500 targeted public EV charging ports prior to the 2020 program deadline.",
+    "P39": "PG&E had installed 4,180 of the up to 7,500 forecast EV charging ports by the end of 2020; the program ended at 4,827.",
     "P40": "PG&E initiated fleet EV conversions across utility trucks and vans; vehicle procurement actively continuing toward 2030 target.",
-    "P57": "Comcast deployed DOCSIS 3.1 gigabit coax upgrades citywide rather than the promised fiber-to-the-home residential network.",
+    "P57": "Comcast announced gigabit service for most of California on May 31, 2017, after its early 2017 target, using DOCSIS 3.1 over its existing lines.",
     "P03": "Mayor Lurie signed executive directive streamlining small business permitting and fee waivers within first 100 days.",
-    "P58": "AT&T installed Market Street public Wi-Fi access points; end-of-2016 records verifying the tripling of citywide locations were not documented.",
+    "P58": "AT&T planned to triple the Bay Area locations offered its GigaPower fiber internet by the end of 2016; no end-of-2016 count was found to check that against.",
     "P62": "Visa altered corporate real estate strategy during post-pandemic shifts, canceling planned 1,500-employee relocation to Mission Rock.",
-    "P65": "SFMTA contract substantial completion target of May 2018 was missed due to utility conflicts; station completion pushed to 2022.",
-    "P85": "SFMTA secured federal grants and initiated Chinatown-to-North Beach Central Subway extension study, targeted through May 2028."
+    "P65": "The February 2018 substantial completion date was missed; the Central Subway's soft opening came on November 19, 2022.",
+    "P85": "The Transportation Authority approved $230,700 in local Prop L sales tax for the Chinatown to North Beach extension study, which SFMTA expects to finish in May 2028."
 }
 
 def format_precision_date(date_str, precision="day"):
@@ -588,6 +587,12 @@ GEOGRAPHIC_SCOPES = {
     "P37": "citywide_centroid",
     "P43": "citywide_centroid",
     "P59": "citywide_centroid"
+}
+
+# When a kept promise was actually undone. The verdict history only records
+# when the audit noticed it.
+REVERSED_DATES = {
+    "P83": "2023-04-10",  # CBS News, April 11, 2023: closed Monday
 }
 
 PROMISE_IMAGES = {
@@ -1330,6 +1335,9 @@ def export(*, allow_existing_fk_violations=False):
             p["document_title"] = f"{p.get('entity', 'City')} Commitment"
             p["title"] = p["document_title"]
 
+        if pid in REVERSED_DATES:
+            p["reversed_date"] = REVERSED_DATES[pid]
+
         # Photographic source archives & media
         if pid in PROMISE_IMAGES:
             p["media_image_url"] = PROMISE_IMAGES[pid]["image_url"]
@@ -1398,7 +1406,7 @@ def export(*, allow_existing_fk_violations=False):
         "entity_type": "politicians",
         "category": "Civic Governance",
         "neighborhood": "Tenderloin (822 Geary St)",
-        "promised_date": "2025-01-07",
+        "promised_date": "2025-04-24",
         "due_date": None,
         "opened_date": "2025-04-28",
         "page_number": None,
@@ -1435,7 +1443,7 @@ def export(*, allow_existing_fk_violations=False):
             "quote": "“SFO announced today that Runway 28L will reopen ahead of schedule on Friday, June 21, 2024.”",
             "entity": "San Francisco International Airport",
             "verdict": "kept",
-            "evidence": "Runway 28L reopened June 21, 2024 beating the July 1 deadline after $51M taxiway realignment."
+            "evidence": "Runway 28L reopened June 21, 2024 beating the July 1 deadline after a $75M taxiway reconstruction."
         },
         {
             "promise_id": "P04",

@@ -45,7 +45,7 @@
     },
     {
       "promise_id": "P65",
-      "title": "Central Subway Contract Completion (May 2018)",
+      "title": "Central Subway Contract Completion (February 2018)",
       "verdict": "broken",
       "refuting_evidence_count": 3,
       "action_required": "Confirm primary archived sources for broken/missed claims"
@@ -75,7 +75,7 @@
     },
     {
       "promise_id": "P57",
-      "title": "Comcast Gigabit Fiber-to-the-Home Network",
+      "title": "Comcast Gigabit Internet by Early 2017",
       "verdict": "broken",
       "failed_check_count": 1,
       "failed_check_names": [
@@ -184,7 +184,7 @@
     },
     {
       "promise_id": "P15",
-      "title": "Add 5,000 Supportive Housing Units in 10 Years",
+      "title": "30,000 Homes by 2020, 5,000 a Year",
       "verdict": "broken",
       "source_credibility_score": 10,
       "has_contradictory_evidence": true,
@@ -224,7 +224,7 @@
     },
     {
       "promise_id": "P57",
-      "title": "Comcast Gigabit Fiber-to-the-Home Network",
+      "title": "Comcast Gigabit Internet by Early 2017",
       "verdict": "broken",
       "source_credibility_score": 10,
       "has_contradictory_evidence": true,
@@ -232,7 +232,7 @@
     },
     {
       "promise_id": "P58",
-      "title": "AT&T Public Market Street Wi-Fi Expansion",
+      "title": "AT&T GigaPower Fiber Expansion",
       "verdict": "undecided",
       "source_credibility_score": 10,
       "has_contradictory_evidence": true,
@@ -248,7 +248,7 @@
     },
     {
       "promise_id": "P65",
-      "title": "Central Subway Contract Completion (May 2018)",
+      "title": "Central Subway Contract Completion (February 2018)",
       "verdict": "broken",
       "source_credibility_score": 10,
       "has_contradictory_evidence": true,

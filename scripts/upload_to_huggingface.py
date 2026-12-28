@@ -46,7 +46,7 @@ quarantined = data.get("quarantined", [])
 meta = data.get("metadata", {})
 db_status = data.get("database_status", {})
 
-# 2. Export canonical commitments CSV (72 columns including precision, missingness, geo scope, and audit checks)
+# 2. Export canonical commitments CSV (precision, missingness, geo scope, and audit checks)
 csv_fields = [
     "promise_id",
     "impact_rank",
@@ -206,7 +206,7 @@ impacts = [p.get("impact_score") for p in promises if p.get("impact_score") is n
 data_summary = {
     "dataset_name": "SF Promises Public Ledger",
     "version": "2.1.0",
-    "last_updated": "2026-11-12",
+    "last_updated": meta.get("last_updated"),
     "total_verified_commitments": len(promises),
     "total_quarantined_records": len(quarantined),
     "verdict_distribution": {
@@ -345,7 +345,7 @@ schema_def = {
         "source_type_standardized": {"type": "string"},
         "source_domain_authority": {"type": "integer", "minimum": 1, "maximum": 10},
         "fact_check_status": {"type": "string", "enum": ["verified", "disputed", "unverified"]},
-        "source_archived_url": {"type": "string"},
+        "source_archived_url": {"type": ["string", "null"]},
         "source_hash": {"type": "string"}
     }
 }
@@ -538,9 +538,33 @@ con.commit()
 con.close()
 
 # 7. Create README.md (Comprehensive Dataset Card & Data Dictionary)
+# Counts are filled in from the exported data so the card cannot go stale (#142, #184).
+flagged = [p for p in promises if p.get("all_checks_passed") is False]
+entity_counts = Counter(p.get("entity_canonical_name") for p in promises)
+districts = {p.get("supervisor_district") for p in promises}
+card_values = {
+    "ROWS": len(promises),
+    "COLS": len(csv_fields),
+    "QUARANTINED": len(quarantined),
+    "INTAKE_ROWS": len(intake_rows),
+    "INTAKE_COLS": len(intake_rows[0]) if intake_rows else 0,
+    "AS_OF": meta.get("last_updated"),
+    "PASSED": len(promises) - len(flagged),
+    "FLAGGED": len(flagged),
+    "FLAGGED_IDS": ", ".join(f"`{p['promise_id']}`" for p in flagged),
+    "FAILED_CHECKS": sum(p.get("failed_check_count") or 0 for p in promises),
+    "LEGACY": sum(1 for p in promises if p.get("pipeline") != "v2"),
+    "BROKEN": verdict_counts.get("broken", 0),
+    "ENTITIES": len(entity_counts),
+    "SINGLE_ENTITIES": sum(1 for n in entity_counts.values() if n == 1),
+    "MISSING_DISTRICTS": ", ".join(str(n) for n in range(1, 12) if n not in districts),
+    "PINS": sum(1 for p in promises if p.get("is_centroid") is False),
+    "CENTROIDS": sum(1 for p in promises if p.get("is_centroid")),
+}
+
 readme_path = os.path.join(STAGING_DIR, "README.md")
 with open(readme_path, "w", encoding="utf-8") as f:
-    f.write(r"""---
+    card = r"""---
 license: mit
 task_categories:
 - tabular-classification
@@ -588,16 +612,18 @@ configs:
 ## Overview
 Civic accountability tracker for public commitments made across San Francisco — from City Hall, SF Board of Supervisors, and SFO Airport to Chase Center and neighborhood commercial corridors. Each record is linked to its saved source document and SHA-256 hash, evaluated through deterministic code checks, and published with explicit verification exceptions, date precision levels, missingness codes, and geographic scope metadata.
 
+**@ROWS@ published commitments as of @AS_OF@.**
+
 ## Available Configurations & Split Files
 
 Every Hugging Face Dataset Viewer configuration reads from an isolated split path under `data/` to prevent mixed-schema auto-loader collisions:
 
 | Config Name | Split Path | Rows | Columns | Description |
 |---|---|---|---|---|
-| `default` / `commitments` | `data/commitments/train.csv` | 54 | 72 | Primary enriched tabular ledger with precision flags, missingness semantics, geo scope/centroids, evidence counts, and check exception flags |
-| `standardized_16col` | `data/standardized_16col/train.csv` | 54 | 16 | Standardized master schema (`sf_promises_master.csv`) for cross-city comparisons |
-| `quarantined` | `data/quarantined/train.csv` | 13 | 10 | Registry of planted tests and rejected claims stopped before publishing |
-| `intake_ledger` | `data/intake_ledger/train.csv` | 63 | 23 | Outcome-blind stratified sourcing register across 10 pillars and all 11 supervisor districts |
+| `default` / `commitments` | `data/commitments/train.csv` | @ROWS@ | @COLS@ | Primary enriched tabular ledger with precision flags, missingness semantics, geo scope/centroids, evidence counts, and check exception flags |
+| `standardized_16col` | `data/standardized_16col/train.csv` | @LEGACY@ | 16 | The first @LEGACY@ commitments in a standardized master schema (`sf_promises_master.csv`) for cross-city comparisons |
+| `quarantined` | `data/quarantined/train.csv` | @QUARANTINED@ | 10 | Registry of planted tests and rejected claims stopped before publishing |
+| `intake_ledger` | `data/intake_ledger/train.csv` | @INTAKE_ROWS@ | @INTAKE_COLS@ | Outcome-blind stratified sourcing register across 10 pillars and all 11 supervisor districts |
 
 Root convenience files (`promises.csv`, `sf_promises_master.csv`, `quarantined.csv`, `intake_ledger.csv`, `promises.sqlite`, `SCHEMA.json`, `data_summary.json`, `evidence_review_queue.json`, `intake_candidate_register.json`, `promises.json`) are kept alongside the `data/` split directories for direct script access.
 
@@ -616,17 +642,17 @@ Every statement is checked byte-for-byte against its saved disk snapshot via SHA
 
 ### 3. Deterministic Arbitration & Visible Exceptions
 Rather than hiding partial verification failures, every record exposes `all_checks_passed`, `failed_check_count`, and the specific check results:
-- **47 of 54** published commitments pass all deterministic checks (`all_checks_passed = true`).
-- **7 commitments** (`P82`, `P83`, `P17`, `P61`, `P37`, `P57`, `P58`) remain published with explicit exception flags (`all_checks_passed = false`, totaling **22** failed or unrecorded checks).
+- **@PASSED@ of @ROWS@** published commitments pass all deterministic checks (`all_checks_passed = true`).
+- **@FLAGGED@ commitments** (@FLAGGED_IDS@) remain published with explicit exception flags (`all_checks_passed = false`, totaling **@FAILED_CHECKS@** failed or unrecorded checks).
 
 ### 4. Evidence Reconciliation Model
-`promises.db` stores **124** total evidence rows across the project:
-- **99** direct verdict-supporting/contradicting claims attached to the 54 published commitments
+`promises.db` stores **124** total evidence rows for the first @LEGACY@ commitments:
+- **99** direct verdict-supporting/contradicting claims attached to those @LEGACY@ commitments
 - **11** background context records
 - **8** intake/archival discovery records
 - **6** duplicate/superseded claim rows retained for lineage
 
-Every published record (including all **17** broken commitments) carries `verdict_supporting_evidence_count >= 1`, distinguishing affirming vs. refuting direction from whether the evidence supports the final verdict.
+Every published record (including all **@BROKEN@** broken commitments) carries `verdict_supporting_evidence_count >= 1`, distinguishing affirming vs. refuting direction from whether the evidence supports the final verdict.
 
 ### 5. Confidence & Impact Metrics
 - **Verdict Confidence ($C \in [0.0, 1.0]$)**:
@@ -639,9 +665,9 @@ Every published record (including all **17** broken commitments) carries `verdic
 
 ## Known Biases & Research Limitations
 
-- **Sample Size & Single-Record Entities ($n=54$, 31 canonical entities)**: 24 of 31 canonical entities currently have only $n=1$ tracked commitment (flagged via `entity_sample_warning = true`). Aggregate keep/break percentages per entity should not be extrapolated as broad track records.
-- **Topic & District Skew**: Published records skew toward Civic Life and Housing/Neighborhoods and omit Districts 2, 4, 8, and 11; the `intake_ledger` split documents ongoing outcome-blind collection closing those gaps.
-- **Coordinate Display Centroids**: Only 12 records represent exact street-level pins (`is_centroid = false`). The remaining 42 records carry `is_centroid = true` (citywide, regional, or neighborhood display centroids) and must not be interpreted as physical project locations in spatial joins.
+- **Sample Size & Single-Record Entities ($n=@ROWS@$, @ENTITIES@ canonical entities)**: @SINGLE_ENTITIES@ of @ENTITIES@ canonical entities currently have only $n=1$ tracked commitment (flagged via `entity_sample_warning = true`). Aggregate keep/break percentages per entity should not be extrapolated as broad track records.
+- **Topic & District Skew**: Published records skew toward Civic Life and Housing/Neighborhoods and omit supervisor districts @MISSING_DISTRICTS@; the `intake_ledger` split documents ongoing outcome-blind collection closing those gaps.
+- **Coordinate Display Centroids**: Only @PINS@ records represent exact street-level pins (`is_centroid = false`). The remaining @CENTROIDS@ records carry `is_centroid = true` (citywide, regional, or neighborhood display centroids) and must not be interpreted as physical project locations in spatial joins.
 - **Date Precision & Missingness**: Imprecise statements (e.g., `"2024"`) preserve precision in `promise_date_precision` / `due_date_precision` (`year | month | day`). Missing dates/addresses carry explicit reason codes (`not_applicable | not_yet_known | not_captured`).
 
 ---
@@ -676,7 +702,7 @@ If you use this dataset in civic-tech research, public policy analysis, or AI go
 
 ### Core Promise Data
 - `promise_id` *(string)*: Unique identifier (e.g., `P01`, `P02`, `SFO-01`)
-- `impact_rank` *(integer)*: Civic impact & public debate rank (#1 to #54)
+- `impact_rank` *(integer)*: Civic impact & public debate rank (#1 to #@ROWS@)
 - `promise_text` *(string)*: Clean promise statement
 - `verbatim_quote` *(string)*: Exact quotation from official primary source document
 - `entity` *(string)*: Raw entity string
@@ -711,7 +737,7 @@ If you use this dataset in civic-tech research, public policy analysis, or AI go
 - `tags` *(array)*: Free-form tags for filtering (e.g., *homelessness*, *mental_health*, *stabilization_center*)
 
 ### Verdict Metadata
-- `verdict` *(enum)*: Outcome status (`kept`, `in_progress`, `broken`, `undecided`)
+- `verdict` *(enum)*: Outcome status (`kept`, `delayed_or_partial`, `in_progress`, `broken`, `undecided`, `kept_then_reversed`)
 - `verdict_reason` *(string)*: Plain-English factual rationale from arbitrator checks
 - `verdict_reason_code` *(string)*: Structured enum (`on_time`, `delayed_but_kept`, `numeric_target_missed`, `in_progress_on_track`, `goal_abandoned`, etc.)
 - `verdict_confidence` *(float)*: Confidence certainty score (0.00 to 1.00)
@@ -727,7 +753,7 @@ If you use this dataset in civic-tech research, public policy analysis, or AI go
 - `source_type_standardized` *(enum)*: `official_government`, `news_mainstream`, `news_local`, `corporate_release`, `legal_record`, `academic_report`
 - `source_domain_authority` *(integer)*: Domain authority rating (1 to 10)
 - `fact_check_status` *(enum)*: `verified`, `disputed`, `unverified`
-- `source_archived_url` *(string)*: Wayback Machine permanent archive URL
+- `source_archived_url` *(string/null)*: Wayback Machine capture list for the source URL; empty when no capture is recorded
 - `source_hash` *(string)*: SHA-256 cryptographic digest of saved source bytes
 
 ---
@@ -739,7 +765,7 @@ If you use this dataset in civic-tech research, public policy analysis, or AI go
 ```python
 import pandas as pd
 
-# Load primary commitments (51 columns)
+# Load primary commitments (@COLS@ columns)
 df = pd.read_csv("https://huggingface.co/datasets/onasafari/sf-promises/raw/main/promises.csv")
 print(f"Loaded {len(df)} commitments")
 print(df.groupby('category_l1')['verdict'].value_counts())
@@ -789,7 +815,10 @@ print(f"Quarantined count: {len(quarantined['train'])}")
 
 - **Live Web Explorer**: [https://arii.github.io/sf-promises/](https://arii.github.io/sf-promises/)
 - **GitHub Repository**: [https://github.com/arii/sf-promises](https://github.com/arii/sf-promises)
-""")
+"""
+    for key, value in card_values.items():
+        card = card.replace(f"@{key}@", str(value))
+    f.write(card)
 
 # 8. Validate staged splits locally before any Hub upload
 # Expected row counts reconcile against the live export (docs/data.json, the master

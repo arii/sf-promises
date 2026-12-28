@@ -98,6 +98,7 @@
     const v = (verdict || '').toLowerCase().replace(/[\s-]+/g, '_');
     if (v === 'in_progress') return 'In progress';
     if (v === 'kept') return 'Kept';
+    if (v === 'delayed_or_partial') return 'Delivered late / partial';
     if (v === 'kept_then_reversed') return 'Later closed / reversed';
     if (v === 'broken') return 'Broken';
     if (v === 'undecided') return 'Undecided';
@@ -340,6 +341,8 @@
   // verdict timeline renders for the reversal step. Null when the record was
   // never reversed.
   function reversalDate(promise) {
+    const recorded = dateKey((promise || {}).reversed_date);
+    if (recorded) return recorded;
     const history = Array.isArray((promise || {}).verdict_history) ? promise.verdict_history : [];
     for (let i = history.length - 1; i >= 0; i--) {
       const entry = history[i] || {};
@@ -357,7 +360,8 @@
   //   delivered — DELIVERY: completion_date, else for verdicts whose outcome
   //               confirms delivery (kept / kept_then_reversed) the earliest
   //               kept-advocate evidence date
-  //   reversed  — SURVIVAL: the kept_then_reversed verdict-history date
+  //   reversed  — SURVIVAL: reversed_date, else the kept_then_reversed
+  //               verdict-history date
   function outcomePhases(p) {
     if (!p || typeof p !== 'object') return [];
     const phases = [];

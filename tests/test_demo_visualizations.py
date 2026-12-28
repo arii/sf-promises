@@ -210,8 +210,8 @@ class TestDemoVisualizations(unittest.TestCase):
         # Independent re-derivation of the phase rules from the export:
         # made <- promise_made_date/promised_date; due <- deadline_date/
         # due_date; delivered <- completion_date, else for kept outcomes the
-        # earliest kept-advocate evidence date; reversed <- the kept_then_
-        # reversed verdict-history date (kept_then_reversed records only).
+        # earliest kept-advocate evidence date; reversed <- reversed_date, else
+        # the kept_then_reversed verdict-history date (those records only).
         phases = []
         made = self._date_key(p.get("promise_made_date")) or self._date_key(p.get("promised_date"))
         if made:
@@ -227,7 +227,10 @@ class TestDemoVisualizations(unittest.TestCase):
             delivered = dates[0] if dates else None
         if delivered:
             phases.append(("delivered", delivered))
-        if verdict == "kept_then_reversed":
+        recorded = self._date_key(p.get("reversed_date"))
+        if verdict == "kept_then_reversed" and recorded:
+            phases.append(("reversed", recorded))
+        elif verdict == "kept_then_reversed":
             history = p.get("verdict_history") or []
             for entry in reversed(history):
                 if (entry.get("verdict") or "").lower() == "kept_then_reversed":
@@ -279,20 +282,14 @@ class TestDemoVisualizations(unittest.TestCase):
     def test_p83_outcome_phases_fixture(self):
         # Unit check of the derivation function against the corpus fixture:
         # P83 is made -> due -> delivered -> reversed, its reversal date being
-        # the kept_then_reversed verdict-history entry the drawer also shows.
+        # the day the store closed, not the day the audit recorded it.
         js = run_pure_fn("outcomePhases", "promises.find(x => x.promise_id === 'P83')")
-        p83 = next(p for p in self.promises if p["promise_id"] == "P83")
-        reversal = next(
-            self._date_key(e.get("decided_at")) for e in reversed(p83["verdict_history"])
-            if (e.get("verdict") or "").lower() == "kept_then_reversed"
-        )
         self.assertEqual(js, [
             {"phase": "made", "date": "2022-02-17"},
             {"phase": "due", "date": "2022-03-10"},
             {"phase": "delivered", "date": "2022-03-10"},
-            {"phase": "reversed", "date": reversal},
+            {"phase": "reversed", "date": "2023-04-10"},
         ])
-        self.assertEqual(reversal, "2026-11-14")
 
     def test_p83_leads_timeline_with_reversed_phase(self):
         js = run_pure_fn("phaseTimelines")

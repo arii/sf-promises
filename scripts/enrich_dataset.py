@@ -1625,6 +1625,14 @@ SOURCE_META_DEFAULT = {
     "fact_check_status": "verified"
 }
 
+# Sources the Wayback Machine holds no capture of (#147). They export no
+# archive link rather than one that opens an empty result page.
+NO_WAYBACK_CAPTURE = {
+    "P01", "P06", "P09", "P16", "P22", "P25", "P26",
+    "P29", "P35", "P37", "P41", "P82", "P86",
+}
+
+
 def get_source_metadata(p):
     url = p.get("source_url", "")
     tier = p.get("source_tier", "Official")
@@ -1652,6 +1660,8 @@ def get_source_metadata(p):
         d_auth = 7
         
     archived_url = f"https://web.archive.org/web/*/{url}" if url else f"urn:sha256:{h}"
+    if p.get("promise_id") in NO_WAYBACK_CAPTURE:
+        archived_url = None
     return {
         "source_credibility_score": c_score,
         "source_type_standardized": s_type,
