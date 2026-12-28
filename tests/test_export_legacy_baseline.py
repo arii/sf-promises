@@ -250,6 +250,22 @@ def test_p02_p41_images_match_exporter_map_and_are_not_the_dead_hotlinks():
         assert not any(part in record["image_url"] for part in dead)
 
 
+def test_corrected_dates_and_outcomes_match_exporter_maps():
+    # #158: "Said" dates and outcomes that contradicted their cited source.
+    # The exporter maps and the committed snapshot must agree, so the next
+    # export cannot restore the old values from the database.
+    repo = Path(__file__).resolve().parents[1]
+    exporter = _load_exporter_module()
+    live = json.loads((repo / "docs" / "data.json").read_text())
+    records = {item["promise_id"]: item for item in live["promises"]}
+    for pid, said in exporter.PROMISED_DATE_CORRECTIONS.items():
+        assert records[pid]["promised_date"] == records[pid]["promise_made_date"] == said
+    assert live["p02"]["promised_date"] == records["P02"]["promised_date"] == "2025-04-24"
+    for pid, outcome in exporter.PROMISE_FACTUAL_OUTCOMES.items():
+        if pid in records:
+            assert records[pid]["factual_outcome"] == outcome, pid
+
+
 def test_staged_footer_matches_staged_metadata(tmp_path):
     root = tmp_path / "ws"
     root.mkdir()

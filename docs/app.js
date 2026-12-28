@@ -98,6 +98,7 @@
     const v = (verdict || '').toLowerCase().replace(/[\s-]+/g, '_');
     if (v === 'in_progress') return 'In progress';
     if (v === 'kept') return 'Kept';
+    if (v === 'delayed_or_partial') return 'Delivered late / partial';
     if (v === 'kept_then_reversed') return 'Later closed / reversed';
     if (v === 'broken') return 'Broken';
     if (v === 'undecided') return 'Undecided';

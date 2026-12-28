@@ -458,15 +458,15 @@ PROMISE_TITLES = {
     "P40": "PG&E Fleet Vehicle Electrification by 2030",
     "P57": "Comcast Gigabit Fiber-to-the-Home Network",
     "P03": "Permitting Reform & Small Business Overhaul",
-    "P58": "AT&T Public Market Street Wi-Fi Expansion",
+    "P58": "AT&T GigaPower Fiber Expansion",
     "P62": "Visa Mission Rock HQ 1,500 Staff Occupancy",
-    "P65": "Central Subway Contract Completion (May 2018)",
+    "P65": "Central Subway Contract Completion (February 2018)",
     "P85": "Central Subway Chinatown & North Beach Study"
 }
 
 # Concrete factual civic outcomes for all 54 published promises
 PROMISE_FACTUAL_OUTCOMES = {
-    "P02": "Opened 24/7 crisis stabilization center at 822 Geary St on April 28, 2025; admitted 344 clients in first 90 days.",
+    "P02": "Opened 24/7 crisis stabilization center at 822 Geary St on April 28, 2025; admitted 344 people in its first five months.",
     "P05": "Numeric 1,500-bed shelter target was not achieved; opened ~500 temporary beds before strategy was abandoned in July 2025.",
     "SFO-01": "Runway 28L reopened June 21, 2024, beating the July 1, 2024 deadline by 10 days after completing the $51M taxiway realignment.",
     "SFO-02": "Harvey Milk Terminal 1 final phase completed July 1, 2024, delivering all 25 gates and post-security concourse connections under $2.4B program.",
@@ -478,12 +478,12 @@ PROMISE_FACTUAL_OUTCOMES = {
     "SFO-03": "Active commercial SAF intake delivered through SFO hydrant pipeline system; airline net-zero fleet target ongoing through 2050.",
     "SFO-04": "Relocated full SFO flight operations and opened the 11,000-square-foot Terminal 1 lounge on July 24, 2024.",
     "P01": "Issued fentanyl state of emergency declaration on inauguration day (Jan 8, 2025); Board of Supervisors enacted emergency powers.",
-    "P59": "Zoox launched commercial robotaxi service in San Francisco in November 2025, deploying purpose-built bidirectional autonomous vehicles.",
-    "P43": "Waymo secured CPUC driverless commercial deployment permit and launched 24/7 autonomous ride-hailing in SF on March 30, 2022.",
+    "P59": "Zoox opened free robotaxi rides in SoMa, the Mission and the Design District on November 18, 2025, to people invited from its waitlist; it was not yet a commercial service.",
+    "P43": "Waymo began fully autonomous rides in San Francisco for its own employees in March 2022, with no safety driver.",
     "P41": "Tutor Perini missed the 2018 substantial completion milestone; Central Subway revenue passenger service delayed to January 2023.",
     "P10": "Mission Rock Phase 1 delivered 537 residential units (over 40% affordable); remaining project phases actively under construction.",
     "P18": "Board of Supervisors adopted state-certified 82,200-home Housing Element; zoning remapped, multi-year construction underway through 2031.",
-    "P06": "Vision Zero target to eliminate all traffic fatalities by 2024 was missed; SF recorded 39 fatal traffic crashes in 2024.",
+    "P06": "Vision Zero target to eliminate all traffic deaths by 2024 was missed; 43 people died in 39 fatal collisions on San Francisco streets in 2024.",
     "P08": "City pledged to acquire or renovate 1,000 SRO units; acquired fewer than 300 units before capital funds were exhausted.",
     "P22": "Opened 200-bed Embarcadero Navigation Center at Seawall Lot 330 in December 2019; operated through scheduled transitional lease.",
     "P17": "Mayor Lurie pledged to hire 425 net new SFPD officers over three years; police academy classes active, target horizon through Jan 2028.",
@@ -496,7 +496,7 @@ PROMISE_FACTUAL_OUTCOMES = {
     "P30": "Delivered over 1,500 permanent supportive housing units through state Homekey funding and direct municipal building acquisitions.",
     "P36": "CleanPowerSF successfully enrolled citywide residential and commercial electric accounts into 100% greenhouse-gas-free supply.",
     "P09": "PG&E launched 10,000-mile system undergrounding initiative; completed ~1,200 miles with active work continuing through 2030.",
-    "P61": "SFPUC Water System Improvement Program missed the December 2015 completion date; final seismic pipeline retrofits finished in 2020.",
+    "P61": "The water system program missed its December 2015 completion date; local projects finished in June 2020, and regional projects are now forecast to finish in June 2032.",
     "P66": "Golden State Warriors delivered 18,064-seat Chase Center arena on schedule; hosted grand opening celebration on September 6, 2019.",
     "P64": "Treasure Island Phase 1 completed infrastructure and opened ~1,000 homes; remaining 7,000 homes in progressive multi-year buildout.",
     "P84": "Pier 70 restored historic Building 12 and public waterfront parks; commercial and residential parcel phases paused due to financing.",
@@ -504,7 +504,7 @@ PROMISE_FACTUAL_OUTCOMES = {
     "P07": "California 3.5M housing goal missed; statewide residential permitting averaged under 115,000 homes annually between 2017 and 2025.",
     "P13": "San Francisco 10-Year Plan to End Chronic Homelessness ended in 2014 with chronic homelessness counts remaining elevated citywide.",
     "P15": "Pledged 5,000 permanent supportive housing units by 2020; city recorded approximately 3,100 units delivered across the 10-year term.",
-    "P16": "Mayoral pledge to open 1,000 net new shelter beds passed deadline with fewer than 600 net new beds added to the system.",
+    "P16": "The deadline was missed; the City had opened 880 of the 1,000 promised shelter beds by March 2021.",
     "P19": "Healthy San Francisco universal healthcare access program launched in 2007; enrolled more than 150,000 uninsured residents.",
     "P20": "Ed Lee pledged not to run for full-term Mayor as interim appointee; reversed pledge in August 2011, ran for and won 4-year term.",
     "P23": "Established downtown and Union Square hospitality recovery grant funds and expanded uniform foot patrols across retail corridors.",
@@ -512,13 +512,13 @@ PROMISE_FACTUAL_OUTCOMES = {
     "P35": "Board of Supervisors enacted Mental Health SF legislation, creating the Office of Coordinated Care and 24/7 crisis mobile response.",
     "P37": "City expanded street crisis response teams, but documentation verifying the specific 2,000-placement milestone was not recorded.",
     "P38": "PG&E installed smart line sensors and switches, reducing 2020 PSPS wildfire shutoff customer outages by greater than 50%.",
-    "P39": "PG&E installed under 4,000 of the 7,500 targeted public EV charging ports prior to the 2020 program deadline.",
+    "P39": "PG&E had installed 4,180 of the up to 7,500 forecast EV charging ports by the end of 2020; the program ended at 4,827.",
     "P40": "PG&E initiated fleet EV conversions across utility trucks and vans; vehicle procurement actively continuing toward 2030 target.",
     "P57": "Comcast deployed DOCSIS 3.1 gigabit coax upgrades citywide rather than the promised fiber-to-the-home residential network.",
     "P03": "Mayor Lurie signed executive directive streamlining small business permitting and fee waivers within first 100 days.",
-    "P58": "AT&T installed Market Street public Wi-Fi access points; end-of-2016 records verifying the tripling of citywide locations were not documented.",
+    "P58": "AT&T planned to triple the Bay Area locations offered its GigaPower fiber internet by the end of 2016; no end-of-2016 count was found to check that against.",
     "P62": "Visa altered corporate real estate strategy during post-pandemic shifts, canceling planned 1,500-employee relocation to Mission Rock.",
-    "P65": "SFMTA contract substantial completion target of May 2018 was missed due to utility conflicts; station completion pushed to 2022.",
+    "P65": "The February 2018 substantial completion date was missed; the Central Subway's soft opening came on November 19, 2022.",
     "P85": "SFMTA secured federal grants and initiated Chinatown-to-North Beach Central Subway extension study, targeted through May 2028."
 }
 
@@ -588,6 +588,18 @@ GEOGRAPHIC_SCOPES = {
     "P37": "citywide_centroid",
     "P43": "citywide_centroid",
     "P59": "citywide_centroid"
+}
+
+# "Said" dates corrected against each record's own cited source. The database
+# row still holds the old value, so the export applies these on top of it.
+PROMISED_DATE_CORRECTIONS = {
+    "P02": "2025-04-24",  # sf.gov release dated April 24, 2025 carries the quote
+    "P03": "2025-05-20",  # sf.gov release dated May 20, 2025: "today also introduced"
+    "P05": "2024-05",     # Mission Local: said at a May 2024 candidate event
+    "P06": "2014",        # SFMTA report gives only the year
+    "P23": "2025-02-06",  # sf.gov release dated February 6, 2025
+    "P28": "2023-04-14",  # sf.gov release dated April 14, 2023
+    "P38": "2020-06-04",  # PG&E release dated June 4, 2020
 }
 
 PROMISE_IMAGES = {
@@ -1330,6 +1342,9 @@ def export(*, allow_existing_fk_violations=False):
             p["document_title"] = f"{p.get('entity', 'City')} Commitment"
             p["title"] = p["document_title"]
 
+        if pid in PROMISED_DATE_CORRECTIONS:
+            p["promised_date"] = PROMISED_DATE_CORRECTIONS[pid]
+
         # Photographic source archives & media
         if pid in PROMISE_IMAGES:
             p["media_image_url"] = PROMISE_IMAGES[pid]["image_url"]
@@ -1398,7 +1413,7 @@ def export(*, allow_existing_fk_violations=False):
         "entity_type": "politicians",
         "category": "Civic Governance",
         "neighborhood": "Tenderloin (822 Geary St)",
-        "promised_date": "2025-01-07",
+        "promised_date": PROMISED_DATE_CORRECTIONS["P02"],
         "due_date": None,
         "opened_date": "2025-04-28",
         "page_number": None,
