@@ -398,7 +398,7 @@
       rows.push({
         promiseId: String(p.promise_id || ''),
         displayNo: Number.isFinite(Number(p.display_no)) ? Number(p.display_no) : null,
-        label: String(p.document_title || p.title || `${p.entity || 'Unknown'} commitment`),
+        label: String(p.title || p.document_title || `${p.entity || 'Unknown'} commitment`),
         historyChanged: history.length > 1,
         reversed: phases.some(ph => ph.phase === 'reversed'),
         phases: phases.map(ph => ({
@@ -566,7 +566,7 @@
     const checks = p.checks || [];
     const passedChecks = checks.filter(c => c.passed).length;
     const verdict = String(p.verdict || 'undecided').toUpperCase();
-    const title = p.document_title || p.title || `${p.entity} Commitment`;
+    const title = p.title || p.document_title || `${p.entity} Commitment`;
     const quote = cleanQuoteText(p.promise_text || '');
     const hash = String(p.source_hash || '');
     const relTotal = (rel.score != null) ? `${rel.score}/8` : 'recorded in the export';
@@ -2178,7 +2178,7 @@
             ${g.items.slice(0, 3).map(item => `
               <button type="button" class="btn-entity-promise-link" data-promise-id="${escapeHtml(item.promise_id)}">
                 <span class="font-mono">${escapeHtml(item.promise_id)}</span>
-                <span>${escapeHtml((item.document_title || item.title || item.promise_text || '').slice(0, 48))}…</span>
+                <span>${escapeHtml((item.title || item.document_title || item.promise_text || '').slice(0, 48))}…</span>
               </button>
             `).join('')}
           </div>
@@ -2713,7 +2713,7 @@
     if (titleEl) {
       // Titles come from the export (PROMISE_TITLES is baked per record);
       // the entity-name fallback is the exporter's own default shape.
-      let t = p.document_title || p.title || '';
+      let t = p.title || p.document_title || '';
       if (!t || t.toLowerCase() === `${p.entity.toLowerCase()} commitment`) {
         t = `${p.entity} Commitment`;
       }
