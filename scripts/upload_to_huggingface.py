@@ -701,7 +701,7 @@ If you use this dataset in civic-tech research, public policy analysis, or AI go
 ## Fields & Data Dictionary
 
 ### Core Promise Data
-- `promise_id` *(string)*: Unique identifier (e.g., `P01`, `P02`, `SFO-01`)
+- `promise_id` *(string)*: Unique identifier (e.g., `P01`, `P02`, `R3-702dcfdd28-1`)
 - `impact_rank` *(integer)*: Civic impact & public debate rank (#1 to #@ROWS@)
 - `promise_text` *(string)*: Clean promise statement
 - `verbatim_quote` *(string)*: Exact quotation from official primary source document

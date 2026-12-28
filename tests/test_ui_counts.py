@@ -27,9 +27,9 @@ class TestUICounts(unittest.TestCase):
             self.verdict_counts[v] = self.verdict_counts.get(v, 0) + 1
 
     def test_data_length_matches_contract(self):
-        """Contract: 54 legacy commitments plus the v2 records, and 13 quarantined items."""
+        """Contract: 50 legacy commitments plus the v2 records, and 13 quarantined items."""
         v2 = sum(1 for p in self.promises if p.get("pipeline") == "v2")
-        self.assertEqual(self.total_promises - v2, 54, f"Expected 54 legacy promises, got {self.total_promises - v2}")
+        self.assertEqual(self.total_promises - v2, 50, f"Expected 50 legacy promises, got {self.total_promises - v2}")
         self.assertEqual(v2, self.data["database_status"]["v2_merge"]["added"])
         self.assertEqual(self.total_quarantined, 13, f"Expected 13 quarantined items, got {self.total_quarantined}")
         self.assertEqual(
@@ -110,10 +110,10 @@ class TestUICounts(unittest.TestCase):
             self.assertNotIn(phrase, self.html, f"Found stale hardcoded phrase '{phrase}' in docs/index.html")
 
     def test_featured_stories_contract(self):
-        """Featured stories must contain exactly 6 stories matching expected IDs."""
+        """Featured stories must contain exactly 5 stories matching expected IDs."""
         story_cards = re.findall(r'class="story-card"[^>]*data-story-pid="([^"]+)"', self.html)
-        expected_ids = ["P02", "SFO-01", "P05", "P06", "P37", "P10"]
-        self.assertEqual(len(story_cards), 6, f"Expected 6 story cards, found {len(story_cards)}")
+        expected_ids = ["P02", "P05", "P06", "P37", "P10"]
+        self.assertEqual(len(story_cards), 5, f"Expected 5 story cards, found {len(story_cards)}")
         self.assertEqual(story_cards, expected_ids, f"Story cards IDs mismatch: {story_cards}")
 
     def test_master_dataset_schema_and_types(self):
@@ -133,7 +133,7 @@ class TestUICounts(unittest.TestCase):
             "neighborhood", "impact_score", "notes"
         ]
         self.assertEqual(reader.fieldnames, expected_columns, "Master CSV columns mismatch")
-        self.assertEqual(len(rows), 54, f"Expected 54 rows in master CSV, got {len(rows)}")
+        self.assertEqual(len(rows), 50, f"Expected 50 rows in master CSV, got {len(rows)}")
 
         for r in rows:
             self.assertTrue(r["promise_id"])

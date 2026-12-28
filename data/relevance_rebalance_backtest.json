@@ -19,22 +19,22 @@
   },
   "per_style": {
     "capital_project": {
-      "n": 64,
-      "pass_before": 60,
-      "pass_after": 60,
-      "pass_rate_before": 0.9375,
-      "pass_rate_after": 0.9375,
-      "mean_total_before": 7.25,
-      "mean_total_after": 7.234
+      "n": 61,
+      "pass_before": 57,
+      "pass_after": 57,
+      "pass_rate_before": 0.9344,
+      "pass_rate_after": 0.9344,
+      "mean_total_before": 7.213,
+      "mean_total_after": 7.197
     },
     "service_program": {
-      "n": 168,
-      "pass_before": 153,
-      "pass_after": 153,
-      "pass_rate_before": 0.9107,
-      "pass_rate_after": 0.9107,
-      "mean_total_before": 7.179,
-      "mean_total_after": 7.238
+      "n": 167,
+      "pass_before": 152,
+      "pass_after": 152,
+      "pass_rate_before": 0.9102,
+      "pass_rate_after": 0.9102,
+      "mean_total_before": 7.174,
+      "mean_total_after": 7.234
     }
   },
   "flips_up": [],

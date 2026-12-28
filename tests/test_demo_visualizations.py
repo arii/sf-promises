@@ -105,7 +105,7 @@ class TestDemoVisualizations(unittest.TestCase):
     def test_verdict_counts_reconcile_with_totals(self):
         counts = self.py_verdicts()
         self.assertEqual(sum(counts.values()), len(self.promises))
-        # The benchmark below is the 54 legacy records; v2 records are checked
+        # The benchmark below is the 50 legacy records; v2 records are checked
         # separately so they cannot silently shift it.
         legacy = Counter(
             p["verdict"] for p in self.promises if p.get("pipeline") != "v2")
@@ -114,8 +114,8 @@ class TestDemoVisualizations(unittest.TestCase):
         counts = legacy
         # README's last-known benchmark numbers; P83 moved to
         # kept_then_reversed in the E1b reopen.
-        self.assertEqual(counts.get("kept"), 24)
-        self.assertEqual(counts.get("in_progress"), 10)
+        self.assertEqual(counts.get("kept"), 21)
+        self.assertEqual(counts.get("in_progress"), 9)
         self.assertEqual(counts.get("broken"), 17)
         self.assertEqual(counts.get("undecided"), 2)
         self.assertEqual(counts.get("kept_then_reversed"), 1)

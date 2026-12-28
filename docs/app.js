@@ -31,7 +31,7 @@
   // walkthrough showcases are the pipeline demo records, with every stage
   // string derived from the record's own fields.
   let SCENARIOS = {};
-  const SCENARIO_SHOWCASE_IDS = ['P02', 'P05', 'SFO-01', 'P06'];
+  const SCENARIO_SHOWCASE_IDS = ['P02', 'P05', 'P06'];
 
   function formatPrecisionDate(dateStr, precision) {
     if (!dateStr || String(dateStr).trim() === '' || dateStr === 'None' || dateStr === '—' || dateStr === 'not recorded') {

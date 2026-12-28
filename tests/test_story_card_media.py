@@ -93,7 +93,7 @@ class TestStoryCardMedia(unittest.TestCase):
     def setUp(self):
         self.assertTrue(DATA_JSON.exists(), "docs/data.json must exist")
         self.pids = static_card_pids()
-        self.assertGreaterEqual(len(self.pids), 6, "index.html carries the featured story cards")
+        self.assertGreaterEqual(len(self.pids), 5, "index.html carries the featured story cards")
         self.out = run_harness(self.pids)
         self.by_card = {c["pid"]: c for c in self.out["perCard"]}
 

@@ -19,9 +19,9 @@ def test_core_dataset_counts():
     quarantined = data["quarantined"]
     legacy = [p for p in promises if p.get("pipeline") != "v2"]
     v2 = [p for p in promises if p.get("pipeline") == "v2"]
-    # 54 legacy records plus the v2-pipeline records merged by src/site_merge.py.
-    assert len(legacy) == 54
-    assert len(promises) == 54 + len(v2)
+    # 50 legacy records plus the v2-pipeline records merged by src/site_merge.py.
+    assert len(legacy) == 50
+    assert len(promises) == 50 + len(v2)
     assert data["database_status"]["v2_merge"]["added"] == len(v2)
     # 13 quarantined rows: 12 planted test cases plus the DB-derived P68 row.
     assert len(quarantined) == 13
@@ -77,7 +77,7 @@ def test_fix3_verification_exceptions_exposed():
     data = _load_data()
     promises = data["promises"]
     # v2 records run their own checks at merge time and must all be recorded;
-    # the legacy invariants below are pinned on the 54 legacy records.
+    # the legacy invariants below are pinned on the 50 legacy records.
     for p in promises:
         assert isinstance(p.get("all_checks_passed"), bool), p["promise_id"]
     assert all(p["all_checks_passed"] for p in promises if p.get("pipeline") == "v2")
@@ -89,7 +89,7 @@ def test_fix3_verification_exceptions_exposed():
     # by human review, and P17/P37/P58 carry no verification rows in the DB
     # at all (their recorded failures date to an older DB generation not
     # present in the current one).
-    assert len(passing) == 51
+    assert len(passing) == 47
     assert len(failing) == 3
     assert {p["promise_id"] for p in failing} == {"P82", "P61", "P57"}
     assert sum(p.get("failed_check_count", 0) for p in promises) == 3
@@ -130,7 +130,7 @@ def test_fix5_canonical_entity_classification():
         assert isinstance(cnt, int) and cnt >= 1
         assert p.get("entity_sample_warning") == (cnt < 3)
 
-    assert len(legacy_entities) == 31
+    assert len(legacy_entities) == 28
     assert legacy_entities <= canonical_entities
 
 
@@ -147,14 +147,14 @@ def test_fix6_geographic_scope_and_p64_treasure_island():
         assert scope in allowed_scopes
         assert p.get("is_centroid") == (scope != "exact_address")
         if p.get("pipeline") == "v2":
-            continue  # the pinned 12/42 split covers the 54 legacy records
+            continue  # the pinned 9/41 split covers the 50 legacy records
         if p["is_centroid"]:
             centroid_count += 1
         else:
             exact_count += 1
 
-    assert exact_count == 12
-    assert centroid_count == 42
+    assert exact_count == 9
+    assert centroid_count == 41
 
     p64 = by_id["P64"]
     assert "Treasure Island" in p64["neighborhood_canonical"]

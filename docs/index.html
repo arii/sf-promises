@@ -4,18 +4,18 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#0f1a26">
-  <meta name="description" content="A sourced record of 171 San Francisco public commitments, each checked against primary sources and marked kept, in progress, broken or undecided.">
+  <meta name="description" content="A sourced record of 167 San Francisco public commitments, each checked against primary sources and marked kept, in progress, broken or undecided.">
   <link rel="canonical" href="https://arii.github.io/sf-promises/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="SF Promises">
   <meta property="og:url" content="https://arii.github.io/sf-promises/">
   <meta property="og:title" content="SF Promises: Sourced Record of San Francisco Public Commitments">
-  <meta property="og:description" content="A sourced record of 171 San Francisco public commitments, each checked against primary sources and marked kept, in progress, broken or undecided.">
+  <meta property="og:description" content="A sourced record of 167 San Francisco public commitments, each checked against primary sources and marked kept, in progress, broken or undecided.">
   <meta property="og:image" content="https://arii.github.io/assets/research/sf-promises/verdict-board.webp">
-  <meta property="og:image:alt" content="SF Promises verdict board: outcome distribution of 171 verified promises">
+  <meta property="og:image:alt" content="SF Promises verdict board: outcome distribution of 167 verified promises">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="SF Promises: Sourced Record of San Francisco Public Commitments">
-  <meta name="twitter:description" content="A sourced record of 171 San Francisco public commitments, each checked against primary sources and marked kept, in progress, broken or undecided.">
+  <meta name="twitter:description" content="A sourced record of 167 San Francisco public commitments, each checked against primary sources and marked kept, in progress, broken or undecided.">
   <meta name="twitter:image" content="https://arii.github.io/assets/research/sf-promises/verdict-board.webp">
   <title>SF Promises — Sourced Record of San Francisco Public Commitments</title>
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
@@ -31,14 +31,14 @@
       "@id": "https://arii.github.io/sf-promises/#website",
       "url": "https://arii.github.io/sf-promises/",
       "name": "SF Promises",
-      "description": "A sourced record of 171 San Francisco public commitments, each checked against primary sources and marked kept, in progress, broken or undecided.",
+      "description": "A sourced record of 167 San Francisco public commitments, each checked against primary sources and marked kept, in progress, broken or undecided.",
       "inLanguage": "en"
     },
     {
       "@type": "Dataset",
       "@id": "https://arii.github.io/sf-promises/#dataset",
       "name": "SF Promises: sourced record of San Francisco public commitments",
-      "description": "A sourced record of 171 San Francisco public commitments, each checked against primary sources and marked kept, in progress, broken or undecided.",
+      "description": "A sourced record of 167 San Francisco public commitments, each checked against primary sources and marked kept, in progress, broken or undecided.",
       "url": "https://arii.github.io/sf-promises/",
       "isPartOf": {
         "@id": "https://arii.github.io/sf-promises/#website"
@@ -54,7 +54,7 @@
   ]
 }
   </script>
-  <link rel="stylesheet" href="styles.css?v=1ea32467">
+  <link rel="stylesheet" href="styles.css?v=49faaa6c">
   <link rel="stylesheet" href="display-consistency.css?v=ui-consistency">
 </head>
 <body>
@@ -127,27 +127,27 @@
       <section class="verdict-bar-section" id="status-bar" aria-label="Outcome Distribution">
         <div class="stacked-bar-header">
           <span class="bar-header-title">Outcome Distribution</span>
-          <span class="bar-header-count" id="outcome-dist-verified">171 PUBLISHED</span>
+          <span class="bar-header-count" id="outcome-dist-verified">167 PUBLISHED</span>
         </div>
         <div class="proportional-stacked-bar interactive-bar" id="hero-stacked-bar" role="group" aria-label="Outcome breakdown: tap a segment to filter promises">
-          <button type="button" class="bar-segment seg-kept" id="bar-seg-kept" data-verdict="kept" style="width: 15.8%;" title="Filter Kept (27)" aria-label="Filter Kept (27)"></button>
+          <button type="button" class="bar-segment seg-kept" id="bar-seg-kept" data-verdict="kept" style="width: 14.4%;" title="Filter Kept (24)" aria-label="Filter Kept (24)"></button>
           <button type="button" class="bar-segment seg-delayed" id="bar-seg-delayed" data-verdict="delayed_or_partial" style="width: 1.8%;" title="Filter Delivered late / partial (3)" aria-label="Filter Delivered late / partial (3)"></button>
-          <button type="button" class="bar-segment seg-progress" id="bar-seg-progress" data-verdict="in_progress" style="width: 41.5%;" title="Filter In progress (71)" aria-label="Filter In progress (71)"></button>
-          <button type="button" class="bar-segment seg-broken" id="bar-seg-broken" data-verdict="broken" style="width: 10.5%;" title="Filter Broken (18)" aria-label="Filter Broken (18)"></button>
-          <button type="button" class="bar-segment seg-undecided" id="bar-seg-undecided" data-verdict="undecided" style="width: 29.8%;" title="Filter Undecided (51)" aria-label="Filter Undecided (51)"></button>
+          <button type="button" class="bar-segment seg-progress" id="bar-seg-progress" data-verdict="in_progress" style="width: 41.9%;" title="Filter In progress (70)" aria-label="Filter In progress (70)"></button>
+          <button type="button" class="bar-segment seg-broken" id="bar-seg-broken" data-verdict="broken" style="width: 10.8%;" title="Filter Broken (18)" aria-label="Filter Broken (18)"></button>
+          <button type="button" class="bar-segment seg-undecided" id="bar-seg-undecided" data-verdict="undecided" style="width: 30.5%;" title="Filter Undecided (51)" aria-label="Filter Undecided (51)"></button>
           <button type="button" class="bar-segment seg-reversed" id="bar-seg-reversed" data-verdict="kept_then_reversed" style="width: 0.6%;" title="Filter Later closed / reversed (1)" aria-label="Filter Later closed / reversed (1)"></button>
         </div>
         <div class="stacked-legend-grid">
-          <button type="button" class="legend-btn" data-verdict="kept"><span class="legend-swatch seg-kept"></span> <span id="legend-text-kept">27 Kept (16%)</span></button>
+          <button type="button" class="legend-btn" data-verdict="kept"><span class="legend-swatch seg-kept"></span> <span id="legend-text-kept">24 Kept (14%)</span></button>
           <button type="button" class="legend-btn" data-verdict="delayed_or_partial"><span class="legend-swatch seg-delayed"></span> <span id="legend-text-delayed">3 Delivered late / partial (2%)</span></button>
-          <button type="button" class="legend-btn" data-verdict="in_progress"><span class="legend-swatch seg-progress"></span> <span id="legend-text-progress">71 In progress (42%)</span></button>
+          <button type="button" class="legend-btn" data-verdict="in_progress"><span class="legend-swatch seg-progress"></span> <span id="legend-text-progress">70 In progress (42%)</span></button>
           <button type="button" class="legend-btn" data-verdict="broken"><span class="legend-swatch seg-broken"></span> <span id="legend-text-broken">18 Broken (11%)</span></button>
-          <button type="button" class="legend-btn" data-verdict="undecided"><span class="legend-swatch seg-undecided"></span> <span id="legend-text-undecided">51 Undecided (30%)</span></button>
+          <button type="button" class="legend-btn" data-verdict="undecided"><span class="legend-swatch seg-undecided"></span> <span id="legend-text-undecided">51 Undecided (31%)</span></button>
           <button type="button" class="legend-btn" data-verdict="kept_then_reversed"><span class="legend-swatch seg-reversed"></span> <span id="legend-text-reversed">1 Later closed / reversed (1%)</span></button>
         </div>
         <details class="verdict-legend" id="verdict-legend">
           <summary>How to read the verdicts</summary>
-          <p class="hero-scope" id="hero-scope"><strong>What counts as a promise:</strong> a specific, attributable public statement that commits a named person or organization to a concrete action or outcome. Vague aspirations and opinions are excluded. This site tracks 171 such commitments (as of November 25, 2026) across City Hall, SFO Airport, transit, and sports.</p>
+          <p class="hero-scope" id="hero-scope"><strong>What counts as a promise:</strong> a specific, attributable public statement that commits a named person or organization to a concrete action or outcome. Vague aspirations and opinions are excluded. This site tracks 167 such commitments (as of November 25, 2026) across City Hall, SFO Airport, transit, and sports.</p>
           <dl class="verdict-legend-list">
             <dt>Kept</dt><dd>The documented outcome matches what was promised.</dd>
             <dt>Broken</dt><dd>Sources show the commitment was not delivered, or was abandoned or missed its deadline.</dd>
@@ -158,9 +158,9 @@
           <p class="verdict-legend-note">A verdict describes the outcome as of its date. The history of when a promise was made and checked is shown separately in each record, so a past verdict is never rewritten silently.</p>
         </details>
         <div class="tally-hero-line font-mono" id="tally-hero-line" style="display: none;">
-          <strong id="tally-total">171</strong>
-          <strong id="tally-kept">27</strong>
-          <strong id="tally-progress">71</strong>
+          <strong id="tally-total">167</strong>
+          <strong id="tally-kept">24</strong>
+          <strong id="tally-progress">70</strong>
           <strong id="tally-broken">18</strong>
           <strong id="tally-undecided">51</strong>
         </div>
@@ -172,7 +172,7 @@
       <section class="stories-section" id="stories" aria-label="Featured Stories">
         <div class="section-heading-group">
           <h2>Featured stories</h2>
-          <p class="section-lead">Six key commitments across City Hall, SFO Airport, transit, and public safety.</p>
+          <p class="section-lead">Five key commitments across City Hall, housing, transit, and public safety.</p>
         </div>
         <div class="featured-stories-grid" id="featured-stories-container">
           <div class="story-card" data-story-pid="P02">
@@ -192,27 +192,6 @@
                 <span class="story-evidence-count">evidence: 4 for, 0 against</span>
               </div>
               <button type="button" class="btn-story-evidence" data-pid="P02" aria-label="Inspect verification for 24/7 Crisis Stabilization Center">
-                Inspect &rarr;
-              </button>
-            </div>
-          </div>
-          <div class="story-card" data-story-pid="SFO-01">
-            <div class="story-card-top">
-              <span class="story-entity font-mono">SFO AIRPORT</span>
-              <span class="verdict-chip kept">KEPT</span>
-            </div>
-            <h3 class="story-title">Runway 28L Safety Realignment &amp; Reopening</h3>
-            <p class="story-promise-quote font-serif">&ldquo;SFO announced today that Runway 28L will reopen ahead of schedule on Friday, June 21, 2024. The runway had been closed since January 16, 2024 for a ma…&rdquo;</p>
-            <div class="story-dates-row font-mono">Said 2024-06 &middot; Due 2024-07-01</div>
-            <div class="story-outcome-box">
-              <div class="story-outcome-kicker font-mono">WHAT HAPPENED</div>
-              <p class="story-outcome-text">Runway 28L reopened June 21, 2024, beating the July 1, 2024 deadline by 10 days after completing the $75M taxiway reconstruction.</p>
-            </div>
-            <div class="story-card-bottom">
-              <div class="story-provenance-info font-mono">
-                <span class="story-evidence-count">evidence: 4 for, 0 against</span>
-              </div>
-              <button type="button" class="btn-story-evidence" data-pid="SFO-01" aria-label="Inspect verification for Runway 28L Safety Realignment &amp; Reopening">
                 Inspect &rarr;
               </button>
             </div>
@@ -323,13 +302,13 @@
       <section class="explore-section table-section" id="explore" aria-label="Explore all promises">
         <div class="section-heading-group">
           <h2>Explore all promises</h2>
-          <p class="section-lead">Search and filter the 171 published commitments, or switch to the rejected and test records that never reached the registry.</p>
+          <p class="section-lead">Search and filter the 167 published commitments, or switch to the rejected and test records that never reached the registry.</p>
         </div>
 
         <div class="tabs-container">
           <div class="tab-buttons-group" role="tablist" aria-label="Commitments view options">
             <button type="button" class="tab-nav-btn active" id="tab-btn-promises" role="tab" aria-selected="true" aria-controls="promises-panel">
-              Commitment Registry <span class="tab-badge font-mono" id="tab-count-promises">171</span>
+              Commitment Registry <span class="tab-badge font-mono" id="tab-count-promises">167</span>
             </button>
             <button type="button" class="tab-nav-btn" id="tab-btn-quarantine" role="tab" aria-selected="false" aria-controls="quarantine-panel" tabindex="-1">
               Rejected &amp; Test Records <span class="tab-badge font-mono" id="tab-count-quarantine">13</span>
@@ -353,10 +332,10 @@
           </div>
 
           <div class="segmented-verdict-control" id="segmented-verdict-control" role="group" aria-label="Filter by verdict">
-            <button type="button" class="btn-seg-verdict active" data-verdict="all" aria-pressed="true">All (171)</button>
-            <button type="button" class="btn-seg-verdict" data-verdict="kept" aria-pressed="false">Kept (27)</button>
+            <button type="button" class="btn-seg-verdict active" data-verdict="all" aria-pressed="true">All (167)</button>
+            <button type="button" class="btn-seg-verdict" data-verdict="kept" aria-pressed="false">Kept (24)</button>
             <button type="button" class="btn-seg-verdict" data-verdict="delayed_or_partial" aria-pressed="false">Delivered late / partial (3)</button>
-            <button type="button" class="btn-seg-verdict" data-verdict="in_progress" aria-pressed="false">In progress (71)</button>
+            <button type="button" class="btn-seg-verdict" data-verdict="in_progress" aria-pressed="false">In progress (70)</button>
             <button type="button" class="btn-seg-verdict" data-verdict="broken" aria-pressed="false">Broken (18)</button>
             <button type="button" class="btn-seg-verdict" data-verdict="undecided" aria-pressed="false">Undecided (51)</button>
             <button type="button" class="btn-seg-verdict" data-verdict="kept_then_reversed" aria-pressed="false">Later closed / reversed (1)</button>
@@ -376,7 +355,6 @@
               <label for="filter-category" class="font-mono">CATEGORY</label>
               <select id="filter-category" class="filter-select">
                 <option value="all">All Categories</option>
-                <option value="Airport &amp; Airlines">Airport &amp; Airlines (4)</option>
                 <option value="Transit &amp; Streets">Transit &amp; Streets (8)</option>
                 <option value="Housing &amp; Neighborhoods">Housing &amp; Neighborhoods (13)</option>
                 <option value="Civic Governance">Civic Governance (15)</option>
@@ -430,7 +408,7 @@
             <div class="filter-group">
               <label for="filter-audit-flag" class="font-mono">AUDIT &amp; EVIDENCE FLAG</label>
               <select id="filter-audit-flag" class="filter-select">
-                <option value="all">All Commitments (171)</option>
+                <option value="all">All Commitments (167)</option>
                 <option value="exceptions">Verification Exceptions Only (7)</option>
                 <option value="contradictions">Contradictory Evidence Only (21)</option>
                 <option value="exact_pin">Exact Street Address Pins Only (12)</option>
@@ -453,7 +431,7 @@
 
         <!-- Status Line -->
         <div class="explore-status-line" id="table-showing-status">
-          <span id="table-showing-text">Showing <strong id="table-showing-count">10</strong> of <span id="table-total-count">171</span> commitments</span>
+          <span id="table-showing-text">Showing <strong id="table-showing-count">10</strong> of <span id="table-total-count">167</span> commitments</span>
           <span class="status-sep" aria-hidden="true">&middot;</span>
           <span id="table-sort-text">Sorted by most significant</span>
           <span class="status-sep" aria-hidden="true">&middot;</span>
@@ -557,59 +535,7 @@
                   <span class="table-card-action">Inspect &rarr;</span>
                 </td>
               </tr>
-              <tr class="promise-row" id="promise-SFO-01" data-promise-id="SFO-01" tabindex="0" role="button" aria-label="Inspect #03 San Francisco International Airport: SFO announced today that Runway 28L will reopen ahead of schedule on Friday, June 21, 2024. The runway had been closed since January 16, 2024 for a ma…">
-                <td class="table-entity-cell">
-                  <div class="entity-headline-row">
-                    <span class="table-entity-name">San Francisco International Airport</span>
-                  </div>
-                  <div class="entity-geo-tag font-mono">SFO (Airfield &amp; Runways)</div>
-                </td>
-                <td class="table-quote-cell">
-                  <div class="table-promise-block">
-                    <blockquote class="table-quote-text font-serif">&ldquo;SFO announced today that Runway 28L will reopen ahead of schedule on Friday, June 21, 2024. The runway had been closed since January 16, 2024 for a ma…&rdquo;</blockquote>
-                  </div>
-                  <div class="table-outcome-block">
-                    <span class="table-outcome-kicker font-mono">WHAT HAPPENED:</span>
-                    <span class="table-outcome-text">Runway 28L reopened June 21, 2024, beating the July 1, 2024 deadline by 10 days after completing the $75M taxiway reconstruction.</span>
-                  </div>
-                </td>
-                <td class="table-verdict-cell">
-                  <span class="verdict-chip kept">Kept</span>
-                </td>
-                <td class="table-timeline-cell font-mono">
-                  <div class="timeline-row"><span class="timeline-label">Said:</span> <span class="timeline-val">2024-06</span></div>
-                  <div class="timeline-row"><span class="timeline-label">Due:</span> <span class="timeline-val">2024-07-01</span></div>
-                  <div class="timeline-row"><span class="timeline-label">Done:</span> <span class="timeline-val">2024-06-21</span></div>
-                  <span class="table-card-action">Inspect &rarr;</span>
-                </td>
-              </tr>
-              <tr class="promise-row" id="promise-SFO-02" data-promise-id="SFO-02" tabindex="0" role="button" aria-label="Inspect #04 San Francisco International Airport: San Francisco International Airport celebrated the completion of the $2.4 billion Harvey Milk Terminal 1, unveiling the final phase featuring a new No…">
-                <td class="table-entity-cell">
-                  <div class="entity-headline-row">
-                    <span class="table-entity-name">San Francisco International Airport</span>
-                  </div>
-                  <div class="entity-geo-tag font-mono">SFO (Harvey Milk Terminal 1)</div>
-                </td>
-                <td class="table-quote-cell">
-                  <div class="table-promise-block">
-                    <blockquote class="table-quote-text font-serif">&ldquo;San Francisco International Airport celebrated the completion of the $2.4 billion Harvey Milk Terminal 1, unveiling the final phase featuring a new No…&rdquo;</blockquote>
-                  </div>
-                  <div class="table-outcome-block">
-                    <span class="table-outcome-kicker font-mono">WHAT HAPPENED:</span>
-                    <span class="table-outcome-text">Harvey Milk Terminal 1's final phase opened with a ribbon cutting on June 17, 2024, completing the terminal that first opened in July 2019.</span>
-                  </div>
-                </td>
-                <td class="table-verdict-cell">
-                  <span class="verdict-chip kept">Kept</span>
-                </td>
-                <td class="table-timeline-cell font-mono">
-                  <div class="timeline-row"><span class="timeline-label">Said:</span> <span class="timeline-val">2019-07-23</span></div>
-                  <div class="timeline-row"><span class="timeline-label">Due:</span> <span class="timeline-val">2024-07-01</span></div>
-                  <div class="timeline-row"><span class="timeline-label">Done:</span> <span class="timeline-val">2024-06-17</span></div>
-                  <span class="table-card-action">Inspect &rarr;</span>
-                </td>
-              </tr>
-              <tr class="promise-row" id="promise-P21" data-promise-id="P21" tabindex="0" role="button" aria-label="Inspect #05 London Breed: to permanently ban automobile traffic on a portion of the western half of J.F.K. Drive">
+              <tr class="promise-row" id="promise-P21" data-promise-id="P21" tabindex="0" role="button" aria-label="Inspect #03 London Breed: to permanently ban automobile traffic on a portion of the western half of J.F.K. Drive">
                 <td class="table-entity-cell">
                   <div class="entity-headline-row">
                     <span class="table-entity-name">London Breed</span>
@@ -638,7 +564,7 @@
                   <span class="table-card-action">Inspect &rarr;</span>
                 </td>
               </tr>
-              <tr class="promise-row" id="promise-P04" data-promise-id="P04" tabindex="0" role="button" aria-label="Inspect #06 Golden State Valkyries: The Valkyries have sold out all 44 regular-season games at Chase Center over their first two seasons, to lead the WNBA in attendance.">
+              <tr class="promise-row" id="promise-P04" data-promise-id="P04" tabindex="0" role="button" aria-label="Inspect #04 Golden State Valkyries: The Valkyries have sold out all 44 regular-season games at Chase Center over their first two seasons, to lead the WNBA in attendance.">
                 <td class="table-entity-cell">
                   <div class="entity-headline-row">
                     <span class="table-entity-name">Golden State Valkyries</span>
@@ -664,7 +590,7 @@
                   <span class="table-card-action">Inspect &rarr;</span>
                 </td>
               </tr>
-              <tr class="promise-row" id="promise-P82" data-promise-id="P82" tabindex="0" role="button" aria-label="Inspect #07 Joe Lacob: I’m telling you right now, we will win a WNBA championship in the first five years of this franchise.">
+              <tr class="promise-row" id="promise-P82" data-promise-id="P82" tabindex="0" role="button" aria-label="Inspect #05 Joe Lacob: I’m telling you right now, we will win a WNBA championship in the first five years of this franchise.">
                 <td class="table-entity-cell">
                   <div class="entity-headline-row">
                     <span class="table-entity-name">Joe Lacob</span>
@@ -693,7 +619,7 @@
                   <span class="table-card-action">Inspect &rarr;</span>
                 </td>
               </tr>
-              <tr class="promise-row" id="promise-P83" data-promise-id="P83" tabindex="0" role="button" aria-label="Inspect #08 Whole Foods Market: Whole Foods Market will open its new 64,737-square-foot San Francisco flagship store at Trinity Place (1185 Market Street) in San Francisco’s Mid-Mark…">
+              <tr class="promise-row" id="promise-P83" data-promise-id="P83" tabindex="0" role="button" aria-label="Inspect #06 Whole Foods Market: Whole Foods Market will open its new 64,737-square-foot San Francisco flagship store at Trinity Place (1185 Market Street) in San Francisco’s Mid-Mark…">
                 <td class="table-entity-cell">
                   <div class="entity-headline-row">
                     <span class="table-entity-name">Whole Foods Market</span>
@@ -719,7 +645,7 @@
                   <span class="table-card-action">Inspect &rarr;</span>
                 </td>
               </tr>
-              <tr class="promise-row" id="promise-P11" data-promise-id="P11" tabindex="0" role="button" aria-label="Inspect #09 Mickey Hart: We never said we'll never play again, but we'll never tour again.">
+              <tr class="promise-row" id="promise-P11" data-promise-id="P11" tabindex="0" role="button" aria-label="Inspect #07 Mickey Hart: We never said we'll never play again, but we'll never tour again.">
                 <td class="table-entity-cell">
                   <div class="entity-headline-row">
                     <span class="table-entity-name">Mickey Hart</span>
@@ -748,65 +674,7 @@
                   <span class="table-card-action">Inspect &rarr;</span>
                 </td>
               </tr>
-              <tr class="promise-row" id="promise-SFO-03" data-promise-id="SFO-03" tabindex="0" role="button" aria-label="Inspect #10 United Airlines: United Airlines has expanded its commitment to fly 100% green by 2050 without relying on voluntary carbon offsets, taking delivery of Neste MY Sustain…">
-                <td class="table-entity-cell">
-                  <div class="entity-headline-row">
-                    <span class="table-entity-name">United Airlines</span>
-                  </div>
-                  <div class="entity-sub-row font-mono">
-                    <span class="table-role-tag">Major SFO Hub Airline</span>
-                  </div>
-                  <div class="entity-geo-tag font-mono">SFO (Terminal 3 &amp; Fuel Infrastructure)</div>
-                </td>
-                <td class="table-quote-cell">
-                  <div class="table-promise-block">
-                    <blockquote class="table-quote-text font-serif">&ldquo;United Airlines has expanded its commitment to fly 100% green by 2050 without relying on voluntary carbon offsets, taking delivery of Neste MY Sustain…&rdquo;</blockquote>
-                  </div>
-                  <div class="table-outcome-block">
-                    <span class="table-outcome-kicker font-mono">WHAT HAPPENED:</span>
-                    <span class="table-outcome-text">Active commercial SAF intake delivered through SFO hydrant pipeline system; airline net-zero fleet target ongoing through 2050.</span>
-                  </div>
-                </td>
-                <td class="table-verdict-cell">
-                  <span class="verdict-chip in_progress">In Progress</span>
-                </td>
-                <td class="table-timeline-cell font-mono">
-                  <div class="timeline-row"><span class="timeline-label">Said:</span> <span class="timeline-val">2020-12-10</span></div>
-                  <div class="timeline-row"><span class="timeline-label">Due:</span> <span class="timeline-val">2050</span></div>
-                  <div class="timeline-row"><span class="timeline-label">Done:</span> <span class="timeline-val">2024-08-01</span></div>
-                  <span class="table-card-action">Inspect &rarr;</span>
-                </td>
-              </tr>
-              <tr class="promise-row paged-row hidden-page-row" id="promise-SFO-04" data-promise-id="SFO-04" tabindex="0" role="button" aria-label="Inspect #11 Alaska Airlines: Alaska Airlines officially commenced flight operations from Harvey Milk Terminal 1 at SFO, welcoming guests to a brand-new 11,000-square-foot lounge f…">
-                <td class="table-entity-cell">
-                  <div class="entity-headline-row">
-                    <span class="table-entity-name">Alaska Airlines</span>
-                  </div>
-                  <div class="entity-sub-row font-mono">
-                    <span class="table-role-tag">SFO Hub Airline</span>
-                  </div>
-                  <div class="entity-geo-tag font-mono">SFO (Harvey Milk Terminal 1 Concourse B)</div>
-                </td>
-                <td class="table-quote-cell">
-                  <div class="table-promise-block">
-                    <blockquote class="table-quote-text font-serif">&ldquo;Alaska Airlines officially commenced flight operations from Harvey Milk Terminal 1 at SFO, welcoming guests to a brand-new 11,000-square-foot lounge f…&rdquo;</blockquote>
-                  </div>
-                  <div class="table-outcome-block">
-                    <span class="table-outcome-kicker font-mono">WHAT HAPPENED:</span>
-                    <span class="table-outcome-text">Alaska moved its SFO flights to Harvey Milk Terminal 1 on June 19, 2024, and opened its 11,000-square-foot lounge there on July 24, 2024.</span>
-                  </div>
-                </td>
-                <td class="table-verdict-cell">
-                  <span class="verdict-chip kept">Kept</span>
-                </td>
-                <td class="table-timeline-cell font-mono">
-                  <div class="timeline-row"><span class="timeline-label">Said:</span> <span class="timeline-val">2023-04-18</span></div>
-                  <div class="timeline-row"><span class="timeline-label">Due:</span> <span class="timeline-val">2024-07-24</span></div>
-                  <div class="timeline-row"><span class="timeline-label">Done:</span> <span class="timeline-val">2024-07-24</span></div>
-                  <span class="table-card-action">Inspect &rarr;</span>
-                </td>
-              </tr>
-              <tr class="promise-row paged-row hidden-page-row" id="promise-P01" data-promise-id="P01" tabindex="0" role="button" aria-label="Inspect #12 Daniel Lurie: The measure, dubbed the Fentanyl State of Emergency Ordinance, marks Lurie’s first big step in fulfilling a campaign promise">
+              <tr class="promise-row" id="promise-P01" data-promise-id="P01" tabindex="0" role="button" aria-label="Inspect #08 Daniel Lurie: The measure, dubbed the Fentanyl State of Emergency Ordinance, marks Lurie’s first big step in fulfilling a campaign promise">
                 <td class="table-entity-cell">
                   <div class="entity-headline-row">
                     <span class="table-entity-name">Daniel Lurie</span>
@@ -835,7 +703,7 @@
                   <span class="table-card-action">Inspect &rarr;</span>
                 </td>
               </tr>
-              <tr class="promise-row paged-row hidden-page-row" id="promise-P59" data-promise-id="P59" tabindex="0" role="button" aria-label="Inspect #13 Zoox: Once given access, riders will be able to use the Zoox app to hail a ride within its service area, which covers the SoMa, Mission, and Design District…">
+              <tr class="promise-row" id="promise-P59" data-promise-id="P59" tabindex="0" role="button" aria-label="Inspect #09 Zoox: Once given access, riders will be able to use the Zoox app to hail a ride within its service area, which covers the SoMa, Mission, and Design District…">
                 <td class="table-entity-cell">
                   <div class="entity-headline-row">
                     <span class="table-entity-name">Zoox</span>
@@ -861,7 +729,7 @@
                   <span class="table-card-action">Inspect &rarr;</span>
                 </td>
               </tr>
-              <tr class="promise-row paged-row hidden-page-row" id="promise-P43" data-promise-id="P43" tabindex="0" role="button" aria-label="Inspect #14 Waymo: Since sharing that we were ready to take the next step and begin testing fully autonomous operations in the city, we’ve begun fully autonomous rides w…">
+              <tr class="promise-row" id="promise-P43" data-promise-id="P43" tabindex="0" role="button" aria-label="Inspect #10 Waymo: Since sharing that we were ready to take the next step and begin testing fully autonomous operations in the city, we’ve begun fully autonomous rides w…">
                 <td class="table-entity-cell">
                   <div class="entity-headline-row">
                     <span class="table-entity-name">Waymo</span>
@@ -887,7 +755,7 @@
                   <span class="table-card-action">Inspect &rarr;</span>
                 </td>
               </tr>
-              <tr class="promise-row paged-row hidden-page-row" id="promise-P41" data-promise-id="P41" tabindex="0" role="button" aria-label="Inspect #15 Tutor Perini Corporation: In May 2013, the SFMTA contracted with Tutor Perini Corporation (Contractor) to construct the Central Subway Stations, Surface, Trackway and Systems u…">
+              <tr class="promise-row paged-row hidden-page-row" id="promise-P41" data-promise-id="P41" tabindex="0" role="button" aria-label="Inspect #11 Tutor Perini Corporation: In May 2013, the SFMTA contracted with Tutor Perini Corporation (Contractor) to construct the Central Subway Stations, Surface, Trackway and Systems u…">
                 <td class="table-entity-cell">
                   <div class="entity-headline-row">
                     <span class="table-entity-name">Tutor Perini Corporation</span>
@@ -913,7 +781,7 @@
                   <span class="table-card-action">Inspect &rarr;</span>
                 </td>
               </tr>
-              <tr class="promise-row paged-row hidden-page-row" id="promise-P10" data-promise-id="P10" tabindex="0" role="button" aria-label="Inspect #16 San Francisco Giants: Also, 40% of the project’s residential portion is below-market-rate units, mostly targeting middle-income families.">
+              <tr class="promise-row paged-row hidden-page-row" id="promise-P10" data-promise-id="P10" tabindex="0" role="button" aria-label="Inspect #12 San Francisco Giants: Also, 40% of the project’s residential portion is below-market-rate units, mostly targeting middle-income families.">
                 <td class="table-entity-cell">
                   <div class="entity-headline-row">
                     <span class="table-entity-name">San Francisco Giants</span>
@@ -939,7 +807,7 @@
                   <span class="table-card-action">Inspect &rarr;</span>
                 </td>
               </tr>
-              <tr class="promise-row paged-row hidden-page-row" id="promise-P18" data-promise-id="P18" tabindex="0" role="button" aria-label="Inspect #17 London Breed: San Francisco’s requirement is 82,200 homes by 2031.">
+              <tr class="promise-row paged-row hidden-page-row" id="promise-P18" data-promise-id="P18" tabindex="0" role="button" aria-label="Inspect #13 London Breed: San Francisco’s requirement is 82,200 homes by 2031.">
                 <td class="table-entity-cell">
                   <div class="entity-headline-row">
                     <span class="table-entity-name">London Breed</span>
@@ -968,7 +836,7 @@
                   <span class="table-card-action">Inspect &rarr;</span>
                 </td>
               </tr>
-              <tr class="promise-row paged-row hidden-page-row" id="promise-P06" data-promise-id="P06" tabindex="0" role="button" aria-label="Inspect #18 City and County of San Francisco: In 2014, San Francisco became the third city in the country to adopt Vision Zero with the goal of zero traffic deaths.">
+              <tr class="promise-row paged-row hidden-page-row" id="promise-P06" data-promise-id="P06" tabindex="0" role="button" aria-label="Inspect #14 City and County of San Francisco: In 2014, San Francisco became the third city in the country to adopt Vision Zero with the goal of zero traffic deaths.">
                 <td class="table-entity-cell">
                   <div class="entity-headline-row">
                     <span class="table-entity-name">City and County of San Francisco</span>
@@ -994,7 +862,7 @@
                   <span class="table-card-action">Inspect &rarr;</span>
                 </td>
               </tr>
-              <tr class="promise-row paged-row hidden-page-row" id="promise-P08" data-promise-id="P08" tabindex="0" role="button" aria-label="Inspect #19 London Breed: When Mayor London Breed announced $5 million last year for repairs to San Francisco’s crumbling housing stock for homeless people, the requests floode…">
+              <tr class="promise-row paged-row hidden-page-row" id="promise-P08" data-promise-id="P08" tabindex="0" role="button" aria-label="Inspect #15 London Breed: When Mayor London Breed announced $5 million last year for repairs to San Francisco’s crumbling housing stock for homeless people, the requests floode…">
                 <td class="table-entity-cell">
                   <div class="entity-headline-row">
                     <span class="table-entity-name">London Breed</span>
@@ -1023,7 +891,7 @@
                   <span class="table-card-action">Inspect &rarr;</span>
                 </td>
               </tr>
-              <tr class="promise-row paged-row hidden-page-row" id="promise-P22" data-promise-id="P22" tabindex="0" role="button" aria-label="Inspect #20 London Breed: Embarcadero Navigation Center (12/30/19) opened with 200 beds (despite a lawsuit from neighbors that delayed the site’s opening until the end of 2019)…">
+              <tr class="promise-row paged-row hidden-page-row" id="promise-P22" data-promise-id="P22" tabindex="0" role="button" aria-label="Inspect #16 London Breed: Embarcadero Navigation Center (12/30/19) opened with 200 beds (despite a lawsuit from neighbors that delayed the site’s opening until the end of 2019)…">
                 <td class="table-entity-cell">
                   <div class="entity-headline-row">
                     <span class="table-entity-name">London Breed</span>
@@ -1052,7 +920,7 @@
                   <span class="table-card-action">Inspect &rarr;</span>
                 </td>
               </tr>
-              <tr class="promise-row paged-row hidden-page-row" id="promise-P17" data-promise-id="P17" tabindex="0" role="button" aria-label="Inspect #21 Daniel Lurie: Lurie promised to hire 425 new San Francisco Police Department officers during the first three years of his administration, prevent local city departm…">
+              <tr class="promise-row paged-row hidden-page-row" id="promise-P17" data-promise-id="P17" tabindex="0" role="button" aria-label="Inspect #17 Daniel Lurie: Lurie promised to hire 425 new San Francisco Police Department officers during the first three years of his administration, prevent local city departm…">
                 <td class="table-entity-cell">
                   <div class="entity-headline-row">
                     <span class="table-entity-name">Daniel Lurie</span>
@@ -1081,7 +949,7 @@
                   <span class="table-card-action">Inspect &rarr;</span>
                 </td>
               </tr>
-              <tr class="promise-row paged-row hidden-page-row" id="promise-P25" data-promise-id="P25" tabindex="0" role="button" aria-label="Inspect #22 San Francisco Board of Supervisors: Though that legislation required that the hall close on December 31st, 2021, there has been no movement from the Board towards that closure.">
+              <tr class="promise-row paged-row hidden-page-row" id="promise-P25" data-promise-id="P25" tabindex="0" role="button" aria-label="Inspect #18 San Francisco Board of Supervisors: Though that legislation required that the hall close on December 31st, 2021, there has been no movement from the Board towards that closure.">
                 <td class="table-entity-cell">
                   <div class="entity-headline-row">
                     <span class="table-entity-name">San Francisco Board of Supervisors</span>
@@ -1107,7 +975,7 @@
                   <span class="table-card-action">Inspect &rarr;</span>
                 </td>
               </tr>
-              <tr class="promise-row paged-row hidden-page-row" id="promise-P12" data-promise-id="P12" tabindex="0" role="button" aria-label="Inspect #23 SFMTA: The SFMTA allows Lime and Spin to operate scooter share services in San Francisco through June 30, 2026.">
+              <tr class="promise-row paged-row hidden-page-row" id="promise-P12" data-promise-id="P12" tabindex="0" role="button" aria-label="Inspect #19 SFMTA: The SFMTA allows Lime and Spin to operate scooter share services in San Francisco through June 30, 2026.">
                 <td class="table-entity-cell">
                   <div class="entity-headline-row">
                     <span class="table-entity-name">SFMTA</span>
@@ -1136,7 +1004,7 @@
                   <span class="table-card-action">Inspect &rarr;</span>
                 </td>
               </tr>
-              <tr class="promise-row paged-row hidden-page-row" id="promise-P26" data-promise-id="P26" tabindex="0" role="button" aria-label="Inspect #24 Dean Preston: In the first year alone, it is expected that 4,500 new units will return on the market— more than our annual goals— with no increase in taxes, no cons…">
+              <tr class="promise-row paged-row hidden-page-row" id="promise-P26" data-promise-id="P26" tabindex="0" role="button" aria-label="Inspect #20 Dean Preston: In the first year alone, it is expected that 4,500 new units will return on the market— more than our annual goals— with no increase in taxes, no cons…">
                 <td class="table-entity-cell">
                   <div class="entity-headline-row">
                     <span class="table-entity-name">Dean Preston</span>
@@ -1162,7 +1030,7 @@
                   <span class="table-card-action">Inspect &rarr;</span>
                 </td>
               </tr>
-              <tr class="promise-row paged-row hidden-page-row" id="promise-P27" data-promise-id="P27" tabindex="0" role="button" aria-label="Inspect #25 Ed Lee: The 30-year fund would receive $20 million in its first year and increasing amounts thereafter, up to $50 million annually.">
+              <tr class="promise-row paged-row hidden-page-row" id="promise-P27" data-promise-id="P27" tabindex="0" role="button" aria-label="Inspect #21 Ed Lee: The 30-year fund would receive $20 million in its first year and increasing amounts thereafter, up to $50 million annually.">
                 <td class="table-entity-cell">
                   <div class="entity-headline-row">
                     <span class="table-entity-name">Ed Lee</span>
@@ -1188,7 +1056,7 @@
                   <span class="table-card-action">Inspect &rarr;</span>
                 </td>
               </tr>
-              <tr class="promise-row paged-row hidden-page-row" id="promise-P29" data-promise-id="P29" tabindex="0" role="button" aria-label="Inspect #26 Gavin Newsom: Care Not Cash officially launched in May 2004, reducing the amount of money homeless residents received from a maximum of $410 per month to $59.">
+              <tr class="promise-row paged-row hidden-page-row" id="promise-P29" data-promise-id="P29" tabindex="0" role="button" aria-label="Inspect #22 Gavin Newsom: Care Not Cash officially launched in May 2004, reducing the amount of money homeless residents received from a maximum of $410 per month to $59.">
                 <td class="table-entity-cell">
                   <div class="entity-headline-row">
                     <span class="table-entity-name">Gavin Newsom</span>
@@ -1217,7 +1085,7 @@
                   <span class="table-card-action">Inspect &rarr;</span>
                 </td>
               </tr>
-              <tr class="promise-row paged-row hidden-page-row" id="promise-P31" data-promise-id="P31" tabindex="0" role="button" aria-label="Inspect #27 Daniel Lurie: By adopting the Family Zoning Plan in December 2025, San Francisco met its state law obligations to approve a compliant rezoning plan by January 31, 2…">
+              <tr class="promise-row paged-row hidden-page-row" id="promise-P31" data-promise-id="P31" tabindex="0" role="button" aria-label="Inspect #23 Daniel Lurie: By adopting the Family Zoning Plan in December 2025, San Francisco met its state law obligations to approve a compliant rezoning plan by January 31, 2…">
                 <td class="table-entity-cell">
                   <div class="entity-headline-row">
                     <span class="table-entity-name">Daniel Lurie</span>
@@ -1246,7 +1114,7 @@
                   <span class="table-card-action">Inspect &rarr;</span>
                 </td>
               </tr>
-              <tr class="promise-row paged-row hidden-page-row" id="promise-P30" data-promise-id="P30" tabindex="0" role="button" aria-label="Inspect #28 London Breed: Under the Mayor’s Homelessness Recovery Plan, the City set a goal of buying or leasing 1,500 new units of PSH over the course of two years.">
+              <tr class="promise-row paged-row hidden-page-row" id="promise-P30" data-promise-id="P30" tabindex="0" role="button" aria-label="Inspect #24 London Breed: Under the Mayor’s Homelessness Recovery Plan, the City set a goal of buying or leasing 1,500 new units of PSH over the course of two years.">
                 <td class="table-entity-cell">
                   <div class="entity-headline-row">
                     <span class="table-entity-name">London Breed</span>
@@ -1275,7 +1143,7 @@
                   <span class="table-card-action">Inspect &rarr;</span>
                 </td>
               </tr>
-              <tr class="promise-row paged-row hidden-page-row" id="promise-P36" data-promise-id="P36" tabindex="0" role="button" aria-label="Inspect #29 CleanPowerSF: Additionally, CleanPowerSF has conservatively committed to increasing the renewable percentage of its basic Green service, from 35 percent at program …">
+              <tr class="promise-row paged-row hidden-page-row" id="promise-P36" data-promise-id="P36" tabindex="0" role="button" aria-label="Inspect #25 CleanPowerSF: Additionally, CleanPowerSF has conservatively committed to increasing the renewable percentage of its basic Green service, from 35 percent at program …">
                 <td class="table-entity-cell">
                   <div class="entity-headline-row">
                     <span class="table-entity-name">CleanPowerSF</span>
@@ -1301,7 +1169,7 @@
                   <span class="table-card-action">Inspect &rarr;</span>
                 </td>
               </tr>
-              <tr class="promise-row paged-row hidden-page-row" id="promise-P09" data-promise-id="P09" tabindex="0" role="button" aria-label="Inspect #30 Patti Poppe: As of this week, Pacific Gas and Electric Company (PG&amp;E) has constructed and energized more than 600 miles of underground powerlines since its ambitio…">
+              <tr class="promise-row paged-row hidden-page-row" id="promise-P09" data-promise-id="P09" tabindex="0" role="button" aria-label="Inspect #26 Patti Poppe: As of this week, Pacific Gas and Electric Company (PG&amp;E) has constructed and energized more than 600 miles of underground powerlines since its ambitio…">
                 <td class="table-entity-cell">
                   <div class="entity-headline-row">
                     <span class="table-entity-name">Patti Poppe</span>
@@ -1330,7 +1198,7 @@
                   <span class="table-card-action">Inspect &rarr;</span>
                 </td>
               </tr>
-              <tr class="promise-row paged-row hidden-page-row" id="promise-P61" data-promise-id="P61" tabindex="0" role="button" aria-label="Inspect #31 San Francisco Public Utilities Commission (SFPUC): On July 28, 2009, the Commission approved a revised WSIP schedule and budget of $4,586 million with an overall targeted program completion date of Dec…">
+              <tr class="promise-row paged-row hidden-page-row" id="promise-P61" data-promise-id="P61" tabindex="0" role="button" aria-label="Inspect #27 San Francisco Public Utilities Commission (SFPUC): On July 28, 2009, the Commission approved a revised WSIP schedule and budget of $4,586 million with an overall targeted program completion date of Dec…">
                 <td class="table-entity-cell">
                   <div class="entity-headline-row">
                     <span class="table-entity-name">San Francisco Public Utilities Commission (SFPUC)</span>
@@ -1356,7 +1224,7 @@
                   <span class="table-card-action">Inspect &rarr;</span>
                 </td>
               </tr>
-              <tr class="promise-row paged-row hidden-page-row" id="promise-P66" data-promise-id="P66" tabindex="0" role="button" aria-label="Inspect #32 Golden State Warriors: Chase Center, which will have a capacity of 18,064, is due to open with a Metallica concert on September 6 before the Warriors play their first pre-se…">
+              <tr class="promise-row paged-row hidden-page-row" id="promise-P66" data-promise-id="P66" tabindex="0" role="button" aria-label="Inspect #28 Golden State Warriors: Chase Center, which will have a capacity of 18,064, is due to open with a Metallica concert on September 6 before the Warriors play their first pre-se…">
                 <td class="table-entity-cell">
                   <div class="entity-headline-row">
                     <span class="table-entity-name">Golden State Warriors</span>
@@ -1382,7 +1250,7 @@
                   <span class="table-card-action">Inspect &rarr;</span>
                 </td>
               </tr>
-              <tr class="promise-row paged-row hidden-page-row" id="promise-P64" data-promise-id="P64" tabindex="0" role="button" aria-label="Inspect #33 Treasure Island Development Authority: the Project is anticipated to include (1) up to 8,000 new residential units">
+              <tr class="promise-row paged-row hidden-page-row" id="promise-P64" data-promise-id="P64" tabindex="0" role="button" aria-label="Inspect #29 Treasure Island Development Authority: the Project is anticipated to include (1) up to 8,000 new residential units">
                 <td class="table-entity-cell">
                   <div class="entity-headline-row">
                     <span class="table-entity-name">Treasure Island Development Authority</span>
@@ -1408,7 +1276,7 @@
                   <span class="table-card-action">Inspect &rarr;</span>
                 </td>
               </tr>
-              <tr class="promise-row paged-row hidden-page-row" id="promise-P84" data-promise-id="P84" tabindex="0" role="button" aria-label="Inspect #34 Forest City Realty Trust Inc.: After about a decade of planning, developer Forest City Realty Trust Inc. (NYSE: FCE.A) finally scored approval for its massive Pier 70 overhaul that …">
+              <tr class="promise-row paged-row hidden-page-row" id="promise-P84" data-promise-id="P84" tabindex="0" role="button" aria-label="Inspect #30 Forest City Realty Trust Inc.: After about a decade of planning, developer Forest City Realty Trust Inc. (NYSE: FCE.A) finally scored approval for its massive Pier 70 overhaul that …">
                 <td class="table-entity-cell">
                   <div class="entity-headline-row">
                     <span class="table-entity-name">Forest City Realty Trust Inc.</span>
@@ -1434,7 +1302,7 @@
                   <span class="table-card-action">Inspect &rarr;</span>
                 </td>
               </tr>
-              <tr class="promise-row paged-row hidden-page-row" id="promise-P86" data-promise-id="P86" tabindex="0" role="button" aria-label="Inspect #35 Associate Capital: The plan calls for more than 2,600 homes.">
+              <tr class="promise-row paged-row hidden-page-row" id="promise-P86" data-promise-id="P86" tabindex="0" role="button" aria-label="Inspect #31 Associate Capital: The plan calls for more than 2,600 homes.">
                 <td class="table-entity-cell">
                   <div class="entity-headline-row">
                     <span class="table-entity-name">Associate Capital</span>
@@ -1460,7 +1328,7 @@
                   <span class="table-card-action">Inspect &rarr;</span>
                 </td>
               </tr>
-              <tr class="promise-row paged-row hidden-page-row" id="promise-P07" data-promise-id="P07" tabindex="0" role="button" aria-label="Inspect #36 Gavin Newsom: build 3.5M homes by 2025">
+              <tr class="promise-row paged-row hidden-page-row" id="promise-P07" data-promise-id="P07" tabindex="0" role="button" aria-label="Inspect #32 Gavin Newsom: build 3.5M homes by 2025">
                 <td class="table-entity-cell">
                   <div class="entity-headline-row">
                     <span class="table-entity-name">Gavin Newsom</span>
@@ -1489,7 +1357,7 @@
                   <span class="table-card-action">Inspect &rarr;</span>
                 </td>
               </tr>
-              <tr class="promise-row paged-row hidden-page-row" id="promise-P13" data-promise-id="P13" tabindex="0" role="button" aria-label="Inspect #37 Gavin Newsom: In his first year as mayor, he introduced an ambitious 10-year plan to end chronic homelessness by creating 3,000 housing units with supportive servic…">
+              <tr class="promise-row paged-row hidden-page-row" id="promise-P13" data-promise-id="P13" tabindex="0" role="button" aria-label="Inspect #33 Gavin Newsom: In his first year as mayor, he introduced an ambitious 10-year plan to end chronic homelessness by creating 3,000 housing units with supportive servic…">
                 <td class="table-entity-cell">
                   <div class="entity-headline-row">
                     <span class="table-entity-name">Gavin Newsom</span>
@@ -1518,7 +1386,7 @@
                   <span class="table-card-action">Inspect &rarr;</span>
                 </td>
               </tr>
-              <tr class="promise-row paged-row hidden-page-row" id="promise-P15" data-promise-id="P15" tabindex="0" role="button" aria-label="Inspect #38 Ed Lee: The late Mayor Ed Lee pledged in 2014 to add 5,000 new units to the housing stock every year, for a total of 30,000 units by 2020.">
+              <tr class="promise-row paged-row hidden-page-row" id="promise-P15" data-promise-id="P15" tabindex="0" role="button" aria-label="Inspect #34 Ed Lee: The late Mayor Ed Lee pledged in 2014 to add 5,000 new units to the housing stock every year, for a total of 30,000 units by 2020.">
                 <td class="table-entity-cell">
                   <div class="entity-headline-row">
                     <span class="table-entity-name">Ed Lee</span>
@@ -1544,7 +1412,7 @@
                   <span class="table-card-action">Inspect &rarr;</span>
                 </td>
               </tr>
-              <tr class="promise-row paged-row hidden-page-row" id="promise-P16" data-promise-id="P16" tabindex="0" role="button" aria-label="Inspect #39 London Breed: In October 2018, Mayor London Breed announced a commitment to open at least 1,000 additional shelter beds, including Navigation Center beds, by the en…">
+              <tr class="promise-row paged-row hidden-page-row" id="promise-P16" data-promise-id="P16" tabindex="0" role="button" aria-label="Inspect #35 London Breed: In October 2018, Mayor London Breed announced a commitment to open at least 1,000 additional shelter beds, including Navigation Center beds, by the en…">
                 <td class="table-entity-cell">
                   <div class="entity-headline-row">
                     <span class="table-entity-name">London Breed</span>
@@ -1573,7 +1441,7 @@
                   <span class="table-card-action">Inspect &rarr;</span>
                 </td>
               </tr>
-              <tr class="promise-row paged-row hidden-page-row" id="promise-P19" data-promise-id="P19" tabindex="0" role="button" aria-label="Inspect #40 Gavin Newsom: In his budget proposal for fiscal year 2007–2008, Newsom announced his intention to provide universal health care for all city residents, based on lon…">
+              <tr class="promise-row paged-row hidden-page-row" id="promise-P19" data-promise-id="P19" tabindex="0" role="button" aria-label="Inspect #36 Gavin Newsom: In his budget proposal for fiscal year 2007–2008, Newsom announced his intention to provide universal health care for all city residents, based on lon…">
                 <td class="table-entity-cell">
                   <div class="entity-headline-row">
                     <span class="table-entity-name">Gavin Newsom</span>
@@ -1602,7 +1470,7 @@
                   <span class="table-card-action">Inspect &rarr;</span>
                 </td>
               </tr>
-              <tr class="promise-row paged-row hidden-page-row" id="promise-P20" data-promise-id="P20" tabindex="0" role="button" aria-label="Inspect #41 Ed Lee: At the time, Lee promised not to seek election if appointed, a statement that helped to gain support for his appointment.">
+              <tr class="promise-row paged-row hidden-page-row" id="promise-P20" data-promise-id="P20" tabindex="0" role="button" aria-label="Inspect #37 Ed Lee: At the time, Lee promised not to seek election if appointed, a statement that helped to gain support for his appointment.">
                 <td class="table-entity-cell">
                   <div class="entity-headline-row">
                     <span class="table-entity-name">Ed Lee</span>
@@ -1628,7 +1496,7 @@
                   <span class="table-card-action">Inspect &rarr;</span>
                 </td>
               </tr>
-              <tr class="promise-row paged-row hidden-page-row" id="promise-P23" data-promise-id="P23" tabindex="0" role="button" aria-label="Inspect #42 Daniel Lurie: The Hospitality Task Force will break down siloes to increase the police presence across the areas that drive our city’s economy – not just during lar…">
+              <tr class="promise-row paged-row hidden-page-row" id="promise-P23" data-promise-id="P23" tabindex="0" role="button" aria-label="Inspect #38 Daniel Lurie: The Hospitality Task Force will break down siloes to increase the police presence across the areas that drive our city’s economy – not just during lar…">
                 <td class="table-entity-cell">
                   <div class="entity-headline-row">
                     <span class="table-entity-name">Daniel Lurie</span>
@@ -1657,7 +1525,7 @@
                   <span class="table-card-action">Inspect &rarr;</span>
                 </td>
               </tr>
-              <tr class="promise-row paged-row hidden-page-row" id="promise-P28" data-promise-id="P28" tabindex="0" role="button" aria-label="Inspect #43 London Breed: Over the past two years, SFDPH has opened 250 additional residential care and treatment beds.">
+              <tr class="promise-row paged-row hidden-page-row" id="promise-P28" data-promise-id="P28" tabindex="0" role="button" aria-label="Inspect #39 London Breed: Over the past two years, SFDPH has opened 250 additional residential care and treatment beds.">
                 <td class="table-entity-cell">
                   <div class="entity-headline-row">
                     <span class="table-entity-name">London Breed</span>
@@ -1686,7 +1554,7 @@
                   <span class="table-card-action">Inspect &rarr;</span>
                 </td>
               </tr>
-              <tr class="promise-row paged-row hidden-page-row" id="promise-P35" data-promise-id="P35" tabindex="0" role="button" aria-label="Inspect #44 London Breed: This program is improving behavioral health services for people living in San Francisco with serious mental health issues and/or substance use disorde…">
+              <tr class="promise-row paged-row hidden-page-row" id="promise-P35" data-promise-id="P35" tabindex="0" role="button" aria-label="Inspect #40 London Breed: This program is improving behavioral health services for people living in San Francisco with serious mental health issues and/or substance use disorde…">
                 <td class="table-entity-cell">
                   <div class="entity-headline-row">
                     <span class="table-entity-name">London Breed</span>
@@ -1715,7 +1583,7 @@
                   <span class="table-card-action">Inspect &rarr;</span>
                 </td>
               </tr>
-              <tr class="promise-row paged-row hidden-page-row" id="promise-P37" data-promise-id="P37" tabindex="0" role="button" aria-label="Inspect #45 London Breed: Mayor Breed also announced the next steps in her efforts to help people living unsheltered on the City’s streets, with an initiative to create at leas…">
+              <tr class="promise-row paged-row hidden-page-row" id="promise-P37" data-promise-id="P37" tabindex="0" role="button" aria-label="Inspect #41 London Breed: Mayor Breed also announced the next steps in her efforts to help people living unsheltered on the City’s streets, with an initiative to create at leas…">
                 <td class="table-entity-cell">
                   <div class="entity-headline-row">
                     <span class="table-entity-name">London Breed</span>
@@ -1744,7 +1612,7 @@
                   <span class="table-card-action">Inspect &rarr;</span>
                 </td>
               </tr>
-              <tr class="promise-row paged-row hidden-page-row" id="promise-P38" data-promise-id="P38" tabindex="0" role="button" aria-label="Inspect #46 PG&amp;E: Here’s how PG&amp;E is working to make PSPS events smaller in size, shorter in length and smarter for customers.">
+              <tr class="promise-row paged-row hidden-page-row" id="promise-P38" data-promise-id="P38" tabindex="0" role="button" aria-label="Inspect #42 PG&amp;E: Here’s how PG&amp;E is working to make PSPS events smaller in size, shorter in length and smarter for customers.">
                 <td class="table-entity-cell">
                   <div class="entity-headline-row">
                     <span class="table-entity-name">PG&amp;E</span>
@@ -1770,7 +1638,7 @@
                   <span class="table-card-action">Inspect &rarr;</span>
                 </td>
               </tr>
-              <tr class="promise-row paged-row hidden-page-row" id="promise-P39" data-promise-id="P39" tabindex="0" role="button" aria-label="Inspect #47 PG&amp;E: The program forecasted to install up to 7,500 charging ports over a three-year period focusing on two key market segments: workplaces and multi-unit d…">
+              <tr class="promise-row paged-row hidden-page-row" id="promise-P39" data-promise-id="P39" tabindex="0" role="button" aria-label="Inspect #43 PG&amp;E: The program forecasted to install up to 7,500 charging ports over a three-year period focusing on two key market segments: workplaces and multi-unit d…">
                 <td class="table-entity-cell">
                   <div class="entity-headline-row">
                     <span class="table-entity-name">PG&amp;E</span>
@@ -1796,7 +1664,7 @@
                   <span class="table-card-action">Inspect &rarr;</span>
                 </td>
               </tr>
-              <tr class="promise-row paged-row hidden-page-row" id="promise-P40" data-promise-id="P40" tabindex="0" role="button" aria-label="Inspect #48 PG&amp;E: In addition, PG&amp;E is announcing today its own commitment to further electrify its vehicle fleet by 2030, including 100% of its light-duty fleet, 10% o…">
+              <tr class="promise-row paged-row hidden-page-row" id="promise-P40" data-promise-id="P40" tabindex="0" role="button" aria-label="Inspect #44 PG&amp;E: In addition, PG&amp;E is announcing today its own commitment to further electrify its vehicle fleet by 2030, including 100% of its light-duty fleet, 10% o…">
                 <td class="table-entity-cell">
                   <div class="entity-headline-row">
                     <span class="table-entity-name">PG&amp;E</span>
@@ -1822,7 +1690,7 @@
                   <span class="table-card-action">Inspect &rarr;</span>
                 </td>
               </tr>
-              <tr class="promise-row paged-row hidden-page-row" id="promise-P57" data-promise-id="P57" tabindex="0" role="button" aria-label="Inspect #49 Comcast: By early 2017, Comcast will have its gigabit internet service available in 15 cities/metropolitan areas.">
+              <tr class="promise-row paged-row hidden-page-row" id="promise-P57" data-promise-id="P57" tabindex="0" role="button" aria-label="Inspect #45 Comcast: By early 2017, Comcast will have its gigabit internet service available in 15 cities/metropolitan areas.">
                 <td class="table-entity-cell">
                   <div class="entity-headline-row">
                     <span class="table-entity-name">Comcast</span>
@@ -1848,7 +1716,7 @@
                   <span class="table-card-action">Inspect &rarr;</span>
                 </td>
               </tr>
-              <tr class="promise-row paged-row hidden-page-row" id="promise-P03" data-promise-id="P03" tabindex="0" role="button" aria-label="Inspect #50 Daniel Lurie: Mayor Lurie today also introduced a legislative package with six ordinances proposing structural changes to help businesses and property owners to sec…">
+              <tr class="promise-row paged-row hidden-page-row" id="promise-P03" data-promise-id="P03" tabindex="0" role="button" aria-label="Inspect #46 Daniel Lurie: Mayor Lurie today also introduced a legislative package with six ordinances proposing structural changes to help businesses and property owners to sec…">
                 <td class="table-entity-cell">
                   <div class="entity-headline-row">
                     <span class="table-entity-name">Daniel Lurie</span>
@@ -1877,7 +1745,7 @@
                   <span class="table-card-action">Inspect &rarr;</span>
                 </td>
               </tr>
-              <tr class="promise-row paged-row hidden-page-row" id="promise-P58" data-promise-id="P58" tabindex="0" role="button" aria-label="Inspect #51 Leland Kim (AT&amp;T spokesman): AT&amp;T plans to triple that amount by the end of the year">
+              <tr class="promise-row paged-row hidden-page-row" id="promise-P58" data-promise-id="P58" tabindex="0" role="button" aria-label="Inspect #47 Leland Kim (AT&amp;T spokesman): AT&amp;T plans to triple that amount by the end of the year">
                 <td class="table-entity-cell">
                   <div class="entity-headline-row">
                     <span class="table-entity-name">Leland Kim (AT&amp;T spokesman)</span>
@@ -1903,7 +1771,7 @@
                   <span class="table-card-action">Inspect &rarr;</span>
                 </td>
               </tr>
-              <tr class="promise-row paged-row hidden-page-row" id="promise-P62" data-promise-id="P62" tabindex="0" role="button" aria-label="Inspect #52 Visa: will hold 1,500 employees when it is expected to open in 2024.">
+              <tr class="promise-row paged-row hidden-page-row" id="promise-P62" data-promise-id="P62" tabindex="0" role="button" aria-label="Inspect #48 Visa: will hold 1,500 employees when it is expected to open in 2024.">
                 <td class="table-entity-cell">
                   <div class="entity-headline-row">
                     <span class="table-entity-name">Visa</span>
@@ -1929,7 +1797,7 @@
                   <span class="table-card-action">Inspect &rarr;</span>
                 </td>
               </tr>
-              <tr class="promise-row paged-row hidden-page-row" id="promise-P65" data-promise-id="P65" tabindex="0" role="button" aria-label="Inspect #53 SFMTA: Substantial completion of the contract was originally scheduled for February 10, 2018">
+              <tr class="promise-row paged-row hidden-page-row" id="promise-P65" data-promise-id="P65" tabindex="0" role="button" aria-label="Inspect #49 SFMTA: Substantial completion of the contract was originally scheduled for February 10, 2018">
                 <td class="table-entity-cell">
                   <div class="entity-headline-row">
                     <span class="table-entity-name">SFMTA</span>
@@ -1958,7 +1826,7 @@
                   <span class="table-card-action">Inspect &rarr;</span>
                 </td>
               </tr>
-              <tr class="promise-row paged-row hidden-page-row" id="promise-P85" data-promise-id="P85" tabindex="0" role="button" aria-label="Inspect #54 Transportation Authority Board: At the June 9 Transportation Authority Board meeting, our board approved $230,700 in Prop L transportation sales tax funds for the Central Subway Nort…">
+              <tr class="promise-row paged-row hidden-page-row" id="promise-P85" data-promise-id="P85" tabindex="0" role="button" aria-label="Inspect #50 Transportation Authority Board: At the June 9 Transportation Authority Board meeting, our board approved $230,700 in Prop L transportation sales tax funds for the Central Subway Nort…">
                 <td class="table-entity-cell">
                   <div class="entity-headline-row">
                     <span class="table-entity-name">Transportation Authority Board</span>
@@ -1984,7 +1852,7 @@
                   <span class="table-card-action">Inspect &rarr;</span>
                 </td>
               </tr>
-              <tr class="promise-row paged-row hidden-page-row" id="promise-DISC-20261122-022" data-promise-id="DISC-20261122-022" tabindex="0" role="button" aria-label="Inspect #55 Port of San Francisco: Installation is expected to be completed around Nov. 21, with the barriers remaining in place through April 2027.">
+              <tr class="promise-row paged-row hidden-page-row" id="promise-DISC-20261122-022" data-promise-id="DISC-20261122-022" tabindex="0" role="button" aria-label="Inspect #51 Port of San Francisco: Installation is expected to be completed around Nov. 21, with the barriers remaining in place through April 2027.">
                 <td class="table-entity-cell">
                   <div class="entity-headline-row">
                     <span class="table-entity-name">Port of San Francisco</span>
@@ -2010,7 +1878,7 @@
                   <span class="table-card-action">Inspect &rarr;</span>
                 </td>
               </tr>
-              <tr class="promise-row paged-row hidden-page-row" id="promise-DISC-20261122-013" data-promise-id="DISC-20261122-013" tabindex="0" role="button" aria-label="Inspect #56 Swords to Plowshares: Construction is slated to begin in early 2027.">
+              <tr class="promise-row paged-row hidden-page-row" id="promise-DISC-20261122-013" data-promise-id="DISC-20261122-013" tabindex="0" role="button" aria-label="Inspect #52 Swords to Plowshares: Construction is slated to begin in early 2027.">
                 <td class="table-entity-cell">
                   <div class="entity-headline-row">
                     <span class="table-entity-name">Swords to Plowshares</span>
@@ -2036,7 +1904,7 @@
                   <span class="table-card-action">Inspect &rarr;</span>
                 </td>
               </tr>
-              <tr class="promise-row paged-row hidden-page-row" id="promise-DISC-20261122-009" data-promise-id="DISC-20261122-009" tabindex="0" role="button" aria-label="Inspect #57 Recreation and Park Department: The project is expected to break ground in late 2026 and be completed in 2028.">
+              <tr class="promise-row paged-row hidden-page-row" id="promise-DISC-20261122-009" data-promise-id="DISC-20261122-009" tabindex="0" role="button" aria-label="Inspect #53 Recreation and Park Department: The project is expected to break ground in late 2026 and be completed in 2028.">
                 <td class="table-entity-cell">
                   <div class="entity-headline-row">
                     <span class="table-entity-name">Recreation and Park Department</span>
@@ -2062,7 +1930,7 @@
                   <span class="table-card-action">Inspect &rarr;</span>
                 </td>
               </tr>
-              <tr class="promise-row paged-row hidden-page-row" id="promise-DISC-20261122-004" data-promise-id="DISC-20261122-004" tabindex="0" role="button" aria-label="Inspect #58 San Francisco Public Utilities Commission: San Francisco has a long term goal of capturing 1 billion gallons of stormwater each year by 2050 and is on track to meet that target.">
+              <tr class="promise-row paged-row hidden-page-row" id="promise-DISC-20261122-004" data-promise-id="DISC-20261122-004" tabindex="0" role="button" aria-label="Inspect #54 San Francisco Public Utilities Commission: San Francisco has a long term goal of capturing 1 billion gallons of stormwater each year by 2050 and is on track to meet that target.">
                 <td class="table-entity-cell">
                   <div class="entity-headline-row">
                     <span class="table-entity-name">San Francisco Public Utilities Commission</span>
@@ -2088,7 +1956,7 @@
                   <span class="table-card-action">Inspect &rarr;</span>
                 </td>
               </tr>
-              <tr class="promise-row paged-row hidden-page-row" id="promise-DISC-20261122-018" data-promise-id="DISC-20261122-018" tabindex="0" role="button" aria-label="Inspect #59 San Francisco Unified School District: SFUSD expects to announce the permanent location in January 2027, with the school expected to move to its permanent campus in Fall 2028.">
+              <tr class="promise-row paged-row hidden-page-row" id="promise-DISC-20261122-018" data-promise-id="DISC-20261122-018" tabindex="0" role="button" aria-label="Inspect #55 San Francisco Unified School District: SFUSD expects to announce the permanent location in January 2027, with the school expected to move to its permanent campus in Fall 2028.">
                 <td class="table-entity-cell">
                   <div class="entity-headline-row">
                     <span class="table-entity-name">San Francisco Unified School District</span>
@@ -2114,7 +1982,7 @@
                   <span class="table-card-action">Inspect &rarr;</span>
                 </td>
               </tr>
-              <tr class="promise-row paged-row hidden-page-row" id="promise-DISC-20261122-026" data-promise-id="DISC-20261122-026" tabindex="0" role="button" aria-label="Inspect #60 Office of the Mayor: Beginning in Fiscal Year 2028–29, a dedicated assessment will generate $2.5 million annually for programming and maintenance at Embarcadero Plaza, sup…">
+              <tr class="promise-row paged-row hidden-page-row" id="promise-DISC-20261122-026" data-promise-id="DISC-20261122-026" tabindex="0" role="button" aria-label="Inspect #56 Office of the Mayor: Beginning in Fiscal Year 2028–29, a dedicated assessment will generate $2.5 million annually for programming and maintenance at Embarcadero Plaza, sup…">
                 <td class="table-entity-cell">
                   <div class="entity-headline-row">
                     <span class="table-entity-name">Office of the Mayor</span>
@@ -2140,7 +2008,7 @@
                   <span class="table-card-action">Inspect &rarr;</span>
                 </td>
               </tr>
-              <tr class="promise-row paged-row hidden-page-row" id="promise-DISC-20261112-010" data-promise-id="DISC-20261112-010" tabindex="0" role="button" aria-label="Inspect #61 Department of Homelessness and Supportive Housing: Between July 2023 and June 2028, the goal is to add 1,075 new shelter beds.">
+              <tr class="promise-row paged-row hidden-page-row" id="promise-DISC-20261112-010" data-promise-id="DISC-20261112-010" tabindex="0" role="button" aria-label="Inspect #57 Department of Homelessness and Supportive Housing: Between July 2023 and June 2028, the goal is to add 1,075 new shelter beds.">
                 <td class="table-entity-cell">
                   <div class="entity-headline-row">
                     <span class="table-entity-name">Department of Homelessness and Supportive Housing</span>
@@ -2166,7 +2034,7 @@
                   <span class="table-card-action">Inspect &rarr;</span>
                 </td>
               </tr>
-              <tr class="promise-row paged-row hidden-page-row" id="promise-ARTS-02" data-promise-id="ARTS-02" tabindex="0" role="button" aria-label="Inspect #62 Another Planet Entertainment: A grand reopening for the theater is scheduled for 2023.">
+              <tr class="promise-row paged-row hidden-page-row" id="promise-ARTS-02" data-promise-id="ARTS-02" tabindex="0" role="button" aria-label="Inspect #58 Another Planet Entertainment: A grand reopening for the theater is scheduled for 2023.">
                 <td class="table-entity-cell">
                   <div class="entity-headline-row">
                     <span class="table-entity-name">Another Planet Entertainment</span>
@@ -2192,7 +2060,7 @@
                   <span class="table-card-action">Inspect &rarr;</span>
                 </td>
               </tr>
-              <tr class="promise-row paged-row hidden-page-row" id="promise-LEADER-01" data-promise-id="LEADER-01" tabindex="0" role="button" aria-label="Inspect #63 Salesforce: SAN FRANCISCO (CBS SF) — The CEO of Salesforce.com visited a San Francisco school on Monday to highlight a $2.7 million donation by his company to the…">
+              <tr class="promise-row paged-row hidden-page-row" id="promise-LEADER-01" data-promise-id="LEADER-01" tabindex="0" role="button" aria-label="Inspect #59 Salesforce: SAN FRANCISCO (CBS SF) — The CEO of Salesforce.com visited a San Francisco school on Monday to highlight a $2.7 million donation by his company to the…">
                 <td class="table-entity-cell">
                   <div class="entity-headline-row">
                     <span class="table-entity-name">Salesforce</span>
@@ -2218,7 +2086,7 @@
                   <span class="table-card-action">Inspect &rarr;</span>
                 </td>
               </tr>
-              <tr class="promise-row paged-row hidden-page-row" id="promise-DISC-20261122-010" data-promise-id="DISC-20261122-010" tabindex="0" role="button" aria-label="Inspect #64 San Francisco Recreation and Park Department: Construction is expected to begin in late 2027, with the renovated park opening in 2029.">
+              <tr class="promise-row paged-row hidden-page-row" id="promise-DISC-20261122-010" data-promise-id="DISC-20261122-010" tabindex="0" role="button" aria-label="Inspect #60 San Francisco Recreation and Park Department: Construction is expected to begin in late 2027, with the renovated park opening in 2029.">
                 <td class="table-entity-cell">
                   <div class="entity-headline-row">
                     <span class="table-entity-name">San Francisco Recreation and Park Department</span>
@@ -2244,7 +2112,7 @@
                   <span class="table-card-action">Inspect &rarr;</span>
                 </td>
               </tr>
-              <tr class="promise-row paged-row hidden-page-row" id="promise-DISC-20261122-005" data-promise-id="DISC-20261122-005" tabindex="0" role="button" aria-label="Inspect #65 San Francisco Public Utilities Commission: Both Seacliff 1 &amp; 2 pump station facilities are approaching completed construction status, with both locations anticipated to be finished with the sew…">
+              <tr class="promise-row paged-row hidden-page-row" id="promise-DISC-20261122-005" data-promise-id="DISC-20261122-005" tabindex="0" role="button" aria-label="Inspect #61 San Francisco Public Utilities Commission: Both Seacliff 1 &amp; 2 pump station facilities are approaching completed construction status, with both locations anticipated to be finished with the sew…">
                 <td class="table-entity-cell">
                   <div class="entity-headline-row">
                     <span class="table-entity-name">San Francisco Public Utilities Commission</span>
@@ -2270,7 +2138,7 @@
                   <span class="table-card-action">Inspect &rarr;</span>
                 </td>
               </tr>
-              <tr class="promise-row paged-row hidden-page-row" id="promise-DISC-20261122-019" data-promise-id="DISC-20261122-019" tabindex="0" role="button" aria-label="Inspect #66 San Francisco Department of Homelessness and Supportive Housing: Between now and May 2029, the San Francisco Department of Homelessness and Supportive Housing (HSH) will run a competitive process to re-award its ful…">
+              <tr class="promise-row paged-row hidden-page-row" id="promise-DISC-20261122-019" data-promise-id="DISC-20261122-019" tabindex="0" role="button" aria-label="Inspect #62 San Francisco Department of Homelessness and Supportive Housing: Between now and May 2029, the San Francisco Department of Homelessness and Supportive Housing (HSH) will run a competitive process to re-award its ful…">
                 <td class="table-entity-cell">
                   <div class="entity-headline-row">
                     <span class="table-entity-name">San Francisco Department of Homelessness and Supportive Housing</span>
@@ -2296,7 +2164,7 @@
                   <span class="table-card-action">Inspect &rarr;</span>
                 </td>
               </tr>
-              <tr class="promise-row paged-row hidden-page-row" id="promise-DISC-20261122-014" data-promise-id="DISC-20261122-014" tabindex="0" role="button" aria-label="Inspect #67 San Francisco Public Works: Construction is anticipated to start by fall 2026, with substantial completion expected in 2027.">
+              <tr class="promise-row paged-row hidden-page-row" id="promise-DISC-20261122-014" data-promise-id="DISC-20261122-014" tabindex="0" role="button" aria-label="Inspect #63 San Francisco Public Works: Construction is anticipated to start by fall 2026, with substantial completion expected in 2027.">
                 <td class="table-entity-cell">
                   <div class="entity-headline-row">
                     <span class="table-entity-name">San Francisco Public Works</span>
@@ -2322,7 +2190,7 @@
                   <span class="table-card-action">Inspect &rarr;</span>
                 </td>
               </tr>
-              <tr class="promise-row paged-row hidden-page-row" id="promise-DISC-20261122-023" data-promise-id="DISC-20261122-023" tabindex="0" role="button" aria-label="Inspect #68 San Francisco Public Utilities Commission: A Notice to Proceed (NTP) is planned for early 2027.">
+              <tr class="promise-row paged-row hidden-page-row" id="promise-DISC-20261122-023" data-promise-id="DISC-20261122-023" tabindex="0" role="button" aria-label="Inspect #64 San Francisco Public Utilities Commission: A Notice to Proceed (NTP) is planned for early 2027.">
                 <td class="table-entity-cell">
                   <div class="entity-headline-row">
                     <span class="table-entity-name">San Francisco Public Utilities Commission</span>
@@ -2348,7 +2216,7 @@
                   <span class="table-card-action">Inspect &rarr;</span>
                 </td>
               </tr>
-              <tr class="promise-row paged-row hidden-page-row" id="promise-DISC-20261122-001" data-promise-id="DISC-20261122-001" tabindex="0" role="button" aria-label="Inspect #69 San Francisco Public Utilities Commission: Project completion is anticipated in 2028.">
+              <tr class="promise-row paged-row hidden-page-row" id="promise-DISC-20261122-001" data-promise-id="DISC-20261122-001" tabindex="0" role="button" aria-label="Inspect #65 San Francisco Public Utilities Commission: Project completion is anticipated in 2028.">
                 <td class="table-entity-cell">
                   <div class="entity-headline-row">
                     <span class="table-entity-name">San Francisco Public Utilities Commission</span>
@@ -2374,7 +2242,7 @@
                   <span class="table-card-action">Inspect &rarr;</span>
                 </td>
               </tr>
-              <tr class="promise-row paged-row hidden-page-row" id="promise-BIKE-01" data-promise-id="BIKE-01" tabindex="0" role="button" aria-label="Inspect #70 San Francisco Municipal Transportation Agency: Breed is tasking The City’s transit agency to build out 20 miles of protected bike lanes in just two years.">
+              <tr class="promise-row paged-row hidden-page-row" id="promise-BIKE-01" data-promise-id="BIKE-01" tabindex="0" role="button" aria-label="Inspect #66 San Francisco Municipal Transportation Agency: Breed is tasking The City’s transit agency to build out 20 miles of protected bike lanes in just two years.">
                 <td class="table-entity-cell">
                   <div class="entity-headline-row">
                     <span class="table-entity-name">San Francisco Municipal Transportation Agency</span>
@@ -2400,7 +2268,7 @@
                   <span class="table-card-action">Inspect &rarr;</span>
                 </td>
               </tr>
-              <tr class="promise-row paged-row hidden-page-row" id="promise-SEISMIC-02" data-promise-id="SEISMIC-02" tabindex="0" role="button" aria-label="Inspect #71 Port of San Francisco: Work planned through 2026 will reduce seismic risk, potentially beginning around the Ferry Building, where some of the oldest sections of the wall are…">
+              <tr class="promise-row paged-row hidden-page-row" id="promise-SEISMIC-02" data-promise-id="SEISMIC-02" tabindex="0" role="button" aria-label="Inspect #67 Port of San Francisco: Work planned through 2026 will reduce seismic risk, potentially beginning around the Ferry Building, where some of the oldest sections of the wall are…">
                 <td class="table-entity-cell">
                   <div class="entity-headline-row">
                     <span class="table-entity-name">Port of San Francisco</span>
@@ -2426,7 +2294,7 @@
                   <span class="table-card-action">Inspect &rarr;</span>
                 </td>
               </tr>
-              <tr class="promise-row paged-row hidden-page-row" id="promise-DISC-20261122-020" data-promise-id="DISC-20261122-020" tabindex="0" role="button" aria-label="Inspect #72 SFMTA: The SFMTA will aim to begin testing the new system on two buses by March of next year.">
+              <tr class="promise-row paged-row hidden-page-row" id="promise-DISC-20261122-020" data-promise-id="DISC-20261122-020" tabindex="0" role="button" aria-label="Inspect #68 SFMTA: The SFMTA will aim to begin testing the new system on two buses by March of next year.">
                 <td class="table-entity-cell">
                   <div class="entity-headline-row">
                     <span class="table-entity-name">SFMTA</span>
@@ -2452,7 +2320,7 @@
                   <span class="table-card-action">Inspect &rarr;</span>
                 </td>
               </tr>
-              <tr class="promise-row paged-row hidden-page-row" id="promise-DISC-20261122-007" data-promise-id="DISC-20261122-007" tabindex="0" role="button" aria-label="Inspect #73 San Francisco Municipal Transportation Agency: Starting January 30, 2027, riders will see changes across the system: more frequent service on busy routes, easier rides downtown, more room on crowde…">
+              <tr class="promise-row paged-row hidden-page-row" id="promise-DISC-20261122-007" data-promise-id="DISC-20261122-007" tabindex="0" role="button" aria-label="Inspect #69 San Francisco Municipal Transportation Agency: Starting January 30, 2027, riders will see changes across the system: more frequent service on busy routes, easier rides downtown, more room on crowde…">
                 <td class="table-entity-cell">
                   <div class="entity-headline-row">
                     <span class="table-entity-name">San Francisco Municipal Transportation Agency</span>
@@ -2478,7 +2346,7 @@
                   <span class="table-card-action">Inspect &rarr;</span>
                 </td>
               </tr>
-              <tr class="promise-row paged-row hidden-page-row" id="promise-DISC-20261122-011" data-promise-id="DISC-20261122-011" tabindex="0" role="button" aria-label="Inspect #74 San Francisco Arts Commission: Artwork is scheduled for installation in spring 2027 with full project completion that summer.">
+              <tr class="promise-row paged-row hidden-page-row" id="promise-DISC-20261122-011" data-promise-id="DISC-20261122-011" tabindex="0" role="button" aria-label="Inspect #70 San Francisco Arts Commission: Artwork is scheduled for installation in spring 2027 with full project completion that summer.">
                 <td class="table-entity-cell">
                   <div class="entity-headline-row">
                     <span class="table-entity-name">San Francisco Arts Commission</span>
@@ -2504,7 +2372,7 @@
                   <span class="table-card-action">Inspect &rarr;</span>
                 </td>
               </tr>
-              <tr class="promise-row paged-row hidden-page-row" id="promise-BIKE-02" data-promise-id="BIKE-02" tabindex="0" role="button" aria-label="Inspect #75 San Francisco Municipal Transportation Agency: The 12-month pilot program will see two-way bike lane traffic running down the middle of the road with cars on the sides.">
+              <tr class="promise-row paged-row hidden-page-row" id="promise-BIKE-02" data-promise-id="BIKE-02" tabindex="0" role="button" aria-label="Inspect #71 San Francisco Municipal Transportation Agency: The 12-month pilot program will see two-way bike lane traffic running down the middle of the road with cars on the sides.">
                 <td class="table-entity-cell">
                   <div class="entity-headline-row">
                     <span class="table-entity-name">San Francisco Municipal Transportation Agency</span>
@@ -2530,7 +2398,7 @@
                   <span class="table-card-action">Inspect &rarr;</span>
                 </td>
               </tr>
-              <tr class="promise-row paged-row hidden-page-row" id="promise-CLIMATE-01" data-promise-id="CLIMATE-01" tabindex="0" role="button" aria-label="Inspect #76 San Francisco Board of Supervisors: The Building Official shall not issue permits for construction of any new Mixed-Fuel Buildings that submitted antheir initial application on or after …">
+              <tr class="promise-row paged-row hidden-page-row" id="promise-CLIMATE-01" data-promise-id="CLIMATE-01" tabindex="0" role="button" aria-label="Inspect #72 San Francisco Board of Supervisors: The Building Official shall not issue permits for construction of any new Mixed-Fuel Buildings that submitted antheir initial application on or after …">
                 <td class="table-entity-cell">
                   <div class="entity-headline-row">
                     <span class="table-entity-name">San Francisco Board of Supervisors</span>
@@ -2556,7 +2424,7 @@
                   <span class="table-card-action">Inspect &rarr;</span>
                 </td>
               </tr>
-              <tr class="promise-row paged-row hidden-page-row" id="promise-DISC-20261122-008" data-promise-id="DISC-20261122-008" tabindex="0" role="button" aria-label="Inspect #77 Mercy Housing: Mercy Housing is leading development of the six-story, 68,000-square-foot building at Trade Winds Avenue and Macky Road, which is expected to be compl…">
+              <tr class="promise-row paged-row hidden-page-row" id="promise-DISC-20261122-008" data-promise-id="DISC-20261122-008" tabindex="0" role="button" aria-label="Inspect #73 Mercy Housing: Mercy Housing is leading development of the six-story, 68,000-square-foot building at Trade Winds Avenue and Macky Road, which is expected to be compl…">
                 <td class="table-entity-cell">
                   <div class="entity-headline-row">
                     <span class="table-entity-name">Mercy Housing</span>
@@ -2582,7 +2450,7 @@
                   <span class="table-card-action">Inspect &rarr;</span>
                 </td>
               </tr>
-              <tr class="promise-row paged-row hidden-page-row" id="promise-DISC-20261122-012" data-promise-id="DISC-20261122-012" tabindex="0" role="button" aria-label="Inspect #78 Office of the Mayor / MOHCD (Freedom West 2.0): Groundbreaking on the senior homes is anticipated in the first half of 2027, with the new co-op to follow.">
+              <tr class="promise-row paged-row hidden-page-row" id="promise-DISC-20261122-012" data-promise-id="DISC-20261122-012" tabindex="0" role="button" aria-label="Inspect #74 Office of the Mayor / MOHCD (Freedom West 2.0): Groundbreaking on the senior homes is anticipated in the first half of 2027, with the new co-op to follow.">
                 <td class="table-entity-cell">
                   <div class="entity-headline-row">
                     <span class="table-entity-name">Office of the Mayor / MOHCD (Freedom West 2.0)</span>
@@ -2608,7 +2476,7 @@
                   <span class="table-card-action">Inspect &rarr;</span>
                 </td>
               </tr>
-              <tr class="promise-row paged-row hidden-page-row" id="promise-DISC-20261122-003" data-promise-id="DISC-20261122-003" tabindex="0" role="button" aria-label="Inspect #79 San Francisco Public Utilities Commission: Design is expected to begin in 2026, with construction planned to start in March 2028.">
+              <tr class="promise-row paged-row hidden-page-row" id="promise-DISC-20261122-003" data-promise-id="DISC-20261122-003" tabindex="0" role="button" aria-label="Inspect #75 San Francisco Public Utilities Commission: Design is expected to begin in 2026, with construction planned to start in March 2028.">
                 <td class="table-entity-cell">
                   <div class="entity-headline-row">
                     <span class="table-entity-name">San Francisco Public Utilities Commission</span>
@@ -2634,7 +2502,7 @@
                   <span class="table-card-action">Inspect &rarr;</span>
                 </td>
               </tr>
-              <tr class="promise-row paged-row hidden-page-row" id="promise-DISC-20261122-017" data-promise-id="DISC-20261122-017" tabindex="0" role="button" aria-label="Inspect #80 San Francisco Unified School District: The new school is scheduled to open in Fall 2027 at the temporary location before growing into a full TK–8 program.">
+              <tr class="promise-row paged-row hidden-page-row" id="promise-DISC-20261122-017" data-promise-id="DISC-20261122-017" tabindex="0" role="button" aria-label="Inspect #76 San Francisco Unified School District: The new school is scheduled to open in Fall 2027 at the temporary location before growing into a full TK–8 program.">
                 <td class="table-entity-cell">
                   <div class="entity-headline-row">
                     <span class="table-entity-name">San Francisco Unified School District</span>
@@ -2660,7 +2528,7 @@
                   <span class="table-card-action">Inspect &rarr;</span>
                 </td>
               </tr>
-              <tr class="promise-row paged-row hidden-page-row" id="promise-DISC-20261122-021" data-promise-id="DISC-20261122-021" tabindex="0" role="button" aria-label="Inspect #81 Port of San Francisco: Following robust public engagement and review of public, City agency, resource agency and USACE comments, the Port and USACE continue working to compl…">
+              <tr class="promise-row paged-row hidden-page-row" id="promise-DISC-20261122-021" data-promise-id="DISC-20261122-021" tabindex="0" role="button" aria-label="Inspect #77 Port of San Francisco: Following robust public engagement and review of public, City agency, resource agency and USACE comments, the Port and USACE continue working to compl…">
                 <td class="table-entity-cell">
                   <div class="entity-headline-row">
                     <span class="table-entity-name">Port of San Francisco</span>
@@ -2686,7 +2554,7 @@
                   <span class="table-card-action">Inspect &rarr;</span>
                 </td>
               </tr>
-              <tr class="promise-row paged-row hidden-page-row" id="promise-DISC-20261122-025" data-promise-id="DISC-20261122-025" tabindex="0" role="button" aria-label="Inspect #82 San Francisco Public Utilities Commission: We anticipate construction to start in late 2027.">
+              <tr class="promise-row paged-row hidden-page-row" id="promise-DISC-20261122-025" data-promise-id="DISC-20261122-025" tabindex="0" role="button" aria-label="Inspect #78 San Francisco Public Utilities Commission: We anticipate construction to start in late 2027.">
                 <td class="table-entity-cell">
                   <div class="entity-headline-row">
                     <span class="table-entity-name">San Francisco Public Utilities Commission</span>
@@ -2712,7 +2580,7 @@
                   <span class="table-card-action">Inspect &rarr;</span>
                 </td>
               </tr>
-              <tr class="promise-row paged-row hidden-page-row" id="promise-ARTS-01" data-promise-id="ARTS-01" tabindex="0" role="button" aria-label="Inspect #83 Another Planet Entertainment: Another Planet Entertainment has committed to bringing free outdoor concerts to Downtown San Francisco’s historic plazas, including Civic Center Plaza…">
+              <tr class="promise-row paged-row hidden-page-row" id="promise-ARTS-01" data-promise-id="ARTS-01" tabindex="0" role="button" aria-label="Inspect #79 Another Planet Entertainment: Another Planet Entertainment has committed to bringing free outdoor concerts to Downtown San Francisco’s historic plazas, including Civic Center Plaza…">
                 <td class="table-entity-cell">
                   <div class="entity-headline-row">
                     <span class="table-entity-name">Another Planet Entertainment</span>
@@ -2738,7 +2606,7 @@
                   <span class="table-card-action">Inspect &rarr;</span>
                 </td>
               </tr>
-              <tr class="promise-row paged-row hidden-page-row" id="promise-R3-80df2c5c6d-1" data-promise-id="R3-80df2c5c6d-1" tabindex="0" role="button" aria-label="Inspect #84 San Francisco Arts Commission: He also announced that the strategic planning process will resume with community engagement and is expected to be completed by spring 2027.">
+              <tr class="promise-row paged-row hidden-page-row" id="promise-R3-80df2c5c6d-1" data-promise-id="R3-80df2c5c6d-1" tabindex="0" role="button" aria-label="Inspect #80 San Francisco Arts Commission: He also announced that the strategic planning process will resume with community engagement and is expected to be completed by spring 2027.">
                 <td class="table-entity-cell">
                   <div class="entity-headline-row">
                     <span class="table-entity-name">San Francisco Arts Commission</span>
@@ -2764,7 +2632,7 @@
                   <span class="table-card-action">Inspect &rarr;</span>
                 </td>
               </tr>
-              <tr class="promise-row paged-row hidden-page-row" id="promise-R3-a58ebf362c-2" data-promise-id="R3-a58ebf362c-2" tabindex="0" role="button" aria-label="Inspect #85 San Francisco Department of Public Health: As a result, one behavioral health clinic, Southeast Mission Geriatrics, will close on Aug. 28, 2026.">
+              <tr class="promise-row paged-row hidden-page-row" id="promise-R3-a58ebf362c-2" data-promise-id="R3-a58ebf362c-2" tabindex="0" role="button" aria-label="Inspect #81 San Francisco Department of Public Health: As a result, one behavioral health clinic, Southeast Mission Geriatrics, will close on Aug. 28, 2026.">
                 <td class="table-entity-cell">
                   <div class="entity-headline-row">
                     <span class="table-entity-name">San Francisco Department of Public Health</span>
@@ -2790,7 +2658,7 @@
                   <span class="table-card-action">Inspect &rarr;</span>
                 </td>
               </tr>
-              <tr class="promise-row paged-row hidden-page-row" id="promise-R3-05dabc4d47-1" data-promise-id="R3-05dabc4d47-1" tabindex="0" role="button" aria-label="Inspect #86 San Francisco Department of Public Health: Renovations expected to begin in early 2027 and be complete by late 2028">
+              <tr class="promise-row paged-row hidden-page-row" id="promise-R3-05dabc4d47-1" data-promise-id="R3-05dabc4d47-1" tabindex="0" role="button" aria-label="Inspect #82 San Francisco Department of Public Health: Renovations expected to begin in early 2027 and be complete by late 2028">
                 <td class="table-entity-cell">
                   <div class="entity-headline-row">
                     <span class="table-entity-name">San Francisco Department of Public Health</span>
@@ -2816,7 +2684,7 @@
                   <span class="table-card-action">Inspect &rarr;</span>
                 </td>
               </tr>
-              <tr class="promise-row paged-row hidden-page-row" id="promise-R3-0f5abc086d-1" data-promise-id="R3-0f5abc086d-1" tabindex="0" role="button" aria-label="Inspect #87 San Francisco Planning Department: San Francisco has a target of facilitating 32,800 additional homes affordable at lower incomes by 2031.">
+              <tr class="promise-row paged-row hidden-page-row" id="promise-R3-0f5abc086d-1" data-promise-id="R3-0f5abc086d-1" tabindex="0" role="button" aria-label="Inspect #83 San Francisco Planning Department: San Francisco has a target of facilitating 32,800 additional homes affordable at lower incomes by 2031.">
                 <td class="table-entity-cell">
                   <div class="entity-headline-row">
                     <span class="table-entity-name">San Francisco Planning Department</span>
@@ -2842,7 +2710,7 @@
                   <span class="table-card-action">Inspect &rarr;</span>
                 </td>
               </tr>
-              <tr class="promise-row paged-row hidden-page-row" id="promise-R3-702dcfdd28-1" data-promise-id="R3-702dcfdd28-1" tabindex="0" role="button" aria-label="Inspect #88 San Francisco International Airport: The AirTrain station currently serving Terminal 3 will close until the new facility opens in 2027.">
+              <tr class="promise-row paged-row hidden-page-row" id="promise-R3-702dcfdd28-1" data-promise-id="R3-702dcfdd28-1" tabindex="0" role="button" aria-label="Inspect #84 San Francisco International Airport: The AirTrain station currently serving Terminal 3 will close until the new facility opens in 2027.">
                 <td class="table-entity-cell">
                   <div class="entity-headline-row">
                     <span class="table-entity-name">San Francisco International Airport</span>
@@ -2871,7 +2739,7 @@
                   <span class="table-card-action">Inspect &rarr;</span>
                 </td>
               </tr>
-              <tr class="promise-row paged-row hidden-page-row" id="promise-R3-18c0bf60c9-1" data-promise-id="R3-18c0bf60c9-1" tabindex="0" role="button" aria-label="Inspect #89 San Francisco Municipal Transportation Agency: SFMTA, Port of San Francisco, and San Francisco Department of Public Works are working on concurrent 65% level design, environmental review, and publi…">
+              <tr class="promise-row paged-row hidden-page-row" id="promise-R3-18c0bf60c9-1" data-promise-id="R3-18c0bf60c9-1" tabindex="0" role="button" aria-label="Inspect #85 San Francisco Municipal Transportation Agency: SFMTA, Port of San Francisco, and San Francisco Department of Public Works are working on concurrent 65% level design, environmental review, and publi…">
                 <td class="table-entity-cell">
                   <div class="entity-headline-row">
                     <span class="table-entity-name">San Francisco Municipal Transportation Agency</span>
@@ -2897,7 +2765,7 @@
                   <span class="table-card-action">Inspect &rarr;</span>
                 </td>
               </tr>
-              <tr class="promise-row paged-row hidden-page-row" id="promise-R3-840e04bcff-2" data-promise-id="R3-840e04bcff-2" tabindex="0" role="button" aria-label="Inspect #90 San Francisco Department of Homelessness and Supportive Housing: Starting in FY25-26, DSP will complete a shelter expansion project that will add an additional 61 beds bringing the total shelter capacity to 152 beds…">
+              <tr class="promise-row paged-row hidden-page-row" id="promise-R3-840e04bcff-2" data-promise-id="R3-840e04bcff-2" tabindex="0" role="button" aria-label="Inspect #86 San Francisco Department of Homelessness and Supportive Housing: Starting in FY25-26, DSP will complete a shelter expansion project that will add an additional 61 beds bringing the total shelter capacity to 152 beds…">
                 <td class="table-entity-cell">
                   <div class="entity-headline-row">
                     <span class="table-entity-name">San Francisco Department of Homelessness and Supportive Housing</span>
@@ -2923,7 +2791,7 @@
                   <span class="table-card-action">Inspect &rarr;</span>
                 </td>
               </tr>
-              <tr class="promise-row paged-row hidden-page-row" id="promise-R3-b98644b031-1" data-promise-id="R3-b98644b031-1" tabindex="0" role="button" aria-label="Inspect #91 San Francisco Municipal Transportation Agency: In advance of street changes anticipated to be installed in Spring 2025, light-touch pedestrian safety treatments on Beach Street between Jones Street…">
+              <tr class="promise-row paged-row hidden-page-row" id="promise-R3-b98644b031-1" data-promise-id="R3-b98644b031-1" tabindex="0" role="button" aria-label="Inspect #87 San Francisco Municipal Transportation Agency: In advance of street changes anticipated to be installed in Spring 2025, light-touch pedestrian safety treatments on Beach Street between Jones Street…">
                 <td class="table-entity-cell">
                   <div class="entity-headline-row">
                     <span class="table-entity-name">San Francisco Municipal Transportation Agency</span>
@@ -2949,7 +2817,7 @@
                   <span class="table-card-action">Inspect &rarr;</span>
                 </td>
               </tr>
-              <tr class="promise-row paged-row hidden-page-row" id="promise-R3-c545693b2e-1" data-promise-id="R3-c545693b2e-1" tabindex="0" role="button" aria-label="Inspect #92 San Francisco Arts Commission: The project will be installed for a period of one year commencing on July 1, 2023 through July 1, 2024.">
+              <tr class="promise-row paged-row hidden-page-row" id="promise-R3-c545693b2e-1" data-promise-id="R3-c545693b2e-1" tabindex="0" role="button" aria-label="Inspect #88 San Francisco Arts Commission: The project will be installed for a period of one year commencing on July 1, 2023 through July 1, 2024.">
                 <td class="table-entity-cell">
                   <div class="entity-headline-row">
                     <span class="table-entity-name">San Francisco Arts Commission</span>
@@ -2975,7 +2843,7 @@
                   <span class="table-card-action">Inspect &rarr;</span>
                 </td>
               </tr>
-              <tr class="promise-row paged-row hidden-page-row" id="promise-R3-c11d3c5e88-1" data-promise-id="R3-c11d3c5e88-1" tabindex="0" role="button" aria-label="Inspect #93 San Francisco Department of Public Health: San Francisco will participate in the first cohort of counties implementing CARE Court, beginning October 2023.">
+              <tr class="promise-row paged-row hidden-page-row" id="promise-R3-c11d3c5e88-1" data-promise-id="R3-c11d3c5e88-1" tabindex="0" role="button" aria-label="Inspect #89 San Francisco Department of Public Health: San Francisco will participate in the first cohort of counties implementing CARE Court, beginning October 2023.">
                 <td class="table-entity-cell">
                   <div class="entity-headline-row">
                     <span class="table-entity-name">San Francisco Department of Public Health</span>
@@ -3001,7 +2869,7 @@
                   <span class="table-card-action">Inspect &rarr;</span>
                 </td>
               </tr>
-              <tr class="promise-row paged-row hidden-page-row" id="promise-R3-5886a3fafd-3" data-promise-id="R3-5886a3fafd-3" tabindex="0" role="button" aria-label="Inspect #94 San Francisco Municipal Transportation Agency: This assessment will help fulfill the Vision Zero Action Strategy commitment to complete Quick-Build improvements on the full High Injury Network by t…">
+              <tr class="promise-row paged-row hidden-page-row" id="promise-R3-5886a3fafd-3" data-promise-id="R3-5886a3fafd-3" tabindex="0" role="button" aria-label="Inspect #90 San Francisco Municipal Transportation Agency: This assessment will help fulfill the Vision Zero Action Strategy commitment to complete Quick-Build improvements on the full High Injury Network by t…">
                 <td class="table-entity-cell">
                   <div class="entity-headline-row">
                     <span class="table-entity-name">San Francisco Municipal Transportation Agency</span>
@@ -3027,7 +2895,7 @@
                   <span class="table-card-action">Inspect &rarr;</span>
                 </td>
               </tr>
-              <tr class="promise-row paged-row hidden-page-row" id="promise-R3-ec2da7dadc-1" data-promise-id="R3-ec2da7dadc-1" tabindex="0" role="button" aria-label="Inspect #95 San Francisco Municipal Transportation Agency: Western Addition Community Safe Streets Project will begin in Summer 2023 and include traffic signal upgrades and speed management improvements">
+              <tr class="promise-row paged-row hidden-page-row" id="promise-R3-ec2da7dadc-1" data-promise-id="R3-ec2da7dadc-1" tabindex="0" role="button" aria-label="Inspect #91 San Francisco Municipal Transportation Agency: Western Addition Community Safe Streets Project will begin in Summer 2023 and include traffic signal upgrades and speed management improvements">
                 <td class="table-entity-cell">
                   <div class="entity-headline-row">
                     <span class="table-entity-name">San Francisco Municipal Transportation Agency</span>
@@ -3053,7 +2921,7 @@
                   <span class="table-card-action">Inspect &rarr;</span>
                 </td>
               </tr>
-              <tr class="promise-row paged-row hidden-page-row" id="promise-R3-fb147f1532-1" data-promise-id="R3-fb147f1532-1" tabindex="0" role="button" aria-label="Inspect #96 San Francisco Public Utilities Commission: 17th and Folsom neighborhood: The project is expected to begin construction in mid-2023, with completion estimated by 2027.">
+              <tr class="promise-row paged-row hidden-page-row" id="promise-R3-fb147f1532-1" data-promise-id="R3-fb147f1532-1" tabindex="0" role="button" aria-label="Inspect #92 San Francisco Public Utilities Commission: 17th and Folsom neighborhood: The project is expected to begin construction in mid-2023, with completion estimated by 2027.">
                 <td class="table-entity-cell">
                   <div class="entity-headline-row">
                     <span class="table-entity-name">San Francisco Public Utilities Commission</span>
@@ -3079,7 +2947,7 @@
                   <span class="table-card-action">Inspect &rarr;</span>
                 </td>
               </tr>
-              <tr class="promise-row paged-row hidden-page-row" id="promise-R3-6f487b20c4-1" data-promise-id="R3-6f487b20c4-1" tabindex="0" role="button" aria-label="Inspect #97 Mayor's Office of Housing and Community Development: Once the final of five construction and development phases is completed in 2035, nearly 1,700 units will be built at the Potrero HOPE SF site.">
+              <tr class="promise-row paged-row hidden-page-row" id="promise-R3-6f487b20c4-1" data-promise-id="R3-6f487b20c4-1" tabindex="0" role="button" aria-label="Inspect #93 Mayor's Office of Housing and Community Development: Once the final of five construction and development phases is completed in 2035, nearly 1,700 units will be built at the Potrero HOPE SF site.">
                 <td class="table-entity-cell">
                   <div class="entity-headline-row">
                     <span class="table-entity-name">Mayor's Office of Housing and Community Development</span>
@@ -3105,7 +2973,7 @@
                   <span class="table-card-action">Inspect &rarr;</span>
                 </td>
               </tr>
-              <tr class="promise-row paged-row hidden-page-row" id="promise-R3-4108de94ac-2" data-promise-id="R3-4108de94ac-2" tabindex="0" role="button" aria-label="Inspect #98 Mayor's Office of Housing and Community Development: Phases 5 and 6 will start predevelopment in 2022.">
+              <tr class="promise-row paged-row hidden-page-row" id="promise-R3-4108de94ac-2" data-promise-id="R3-4108de94ac-2" tabindex="0" role="button" aria-label="Inspect #94 Mayor's Office of Housing and Community Development: Phases 5 and 6 will start predevelopment in 2022.">
                 <td class="table-entity-cell">
                   <div class="entity-headline-row">
                     <span class="table-entity-name">Mayor's Office of Housing and Community Development</span>
@@ -3131,7 +2999,7 @@
                   <span class="table-card-action">Inspect &rarr;</span>
                 </td>
               </tr>
-              <tr class="promise-row paged-row hidden-page-row" id="promise-R3-019959b057-2" data-promise-id="R3-019959b057-2" tabindex="0" role="button" aria-label="Inspect #99 San Francisco Arts Commission: 2025 - 2027 Renovation: AAACC will be renovated from 2025-2027.">
+              <tr class="promise-row paged-row hidden-page-row" id="promise-R3-019959b057-2" data-promise-id="R3-019959b057-2" tabindex="0" role="button" aria-label="Inspect #95 San Francisco Arts Commission: 2025 - 2027 Renovation: AAACC will be renovated from 2025-2027.">
                 <td class="table-entity-cell">
                   <div class="entity-headline-row">
                     <span class="table-entity-name">San Francisco Arts Commission</span>
@@ -3157,7 +3025,7 @@
                   <span class="table-card-action">Inspect &rarr;</span>
                 </td>
               </tr>
-              <tr class="promise-row paged-row hidden-page-row" id="promise-R3-44523cd7c6-1" data-promise-id="R3-44523cd7c6-1" tabindex="0" role="button" aria-label="Inspect #100 Treasure Island Development Authority: Construction of the TIRI Project will require Treasure Island Road to remain closed to public traffic and the Forest Road Detour to remain in place un…">
+              <tr class="promise-row paged-row hidden-page-row" id="promise-R3-44523cd7c6-1" data-promise-id="R3-44523cd7c6-1" tabindex="0" role="button" aria-label="Inspect #96 Treasure Island Development Authority: Construction of the TIRI Project will require Treasure Island Road to remain closed to public traffic and the Forest Road Detour to remain in place un…">
                 <td class="table-entity-cell">
                   <div class="entity-headline-row">
                     <span class="table-entity-name">Treasure Island Development Authority</span>
@@ -3183,7 +3051,7 @@
                   <span class="table-card-action">Inspect &rarr;</span>
                 </td>
               </tr>
-              <tr class="promise-row paged-row hidden-page-row" id="promise-R3-c8abb46943-1" data-promise-id="R3-c8abb46943-1" tabindex="0" role="button" aria-label="Inspect #101 San Francisco Public Utilities Commission: To pass these savings on to customers as quickly as possible and remain competitive with PG&amp;E’s recent rate and fee changes, a 20-25% generation rate …">
+              <tr class="promise-row paged-row hidden-page-row" id="promise-R3-c8abb46943-1" data-promise-id="R3-c8abb46943-1" tabindex="0" role="button" aria-label="Inspect #97 San Francisco Public Utilities Commission: To pass these savings on to customers as quickly as possible and remain competitive with PG&amp;E’s recent rate and fee changes, a 20-25% generation rate …">
                 <td class="table-entity-cell">
                   <div class="entity-headline-row">
                     <span class="table-entity-name">San Francisco Public Utilities Commission</span>
@@ -3209,7 +3077,7 @@
                   <span class="table-card-action">Inspect &rarr;</span>
                 </td>
               </tr>
-              <tr class="promise-row paged-row hidden-page-row" id="promise-R3-ab3e0d2169-1" data-promise-id="R3-ab3e0d2169-1" tabindex="0" role="button" aria-label="Inspect #102 San Francisco Arts Commission: The mural will be up for two years, January 2026 – 2028, and will be maintained by local artists, Paint the Void, and Mid-Market Foundation.">
+              <tr class="promise-row paged-row hidden-page-row" id="promise-R3-ab3e0d2169-1" data-promise-id="R3-ab3e0d2169-1" tabindex="0" role="button" aria-label="Inspect #98 San Francisco Arts Commission: The mural will be up for two years, January 2026 – 2028, and will be maintained by local artists, Paint the Void, and Mid-Market Foundation.">
                 <td class="table-entity-cell">
                   <div class="entity-headline-row">
                     <span class="table-entity-name">San Francisco Arts Commission</span>
@@ -3235,7 +3103,7 @@
                   <span class="table-card-action">Inspect &rarr;</span>
                 </td>
               </tr>
-              <tr class="promise-row paged-row hidden-page-row" id="promise-R3-d25b34d666-1" data-promise-id="R3-d25b34d666-1" tabindex="0" role="button" aria-label="Inspect #103 Bay FC: The Bay Area women’s professional soccer team, Bay FC, will soon break ground on a training facility on Treasure Island that will open in 2027.">
+              <tr class="promise-row paged-row hidden-page-row" id="promise-R3-d25b34d666-1" data-promise-id="R3-d25b34d666-1" tabindex="0" role="button" aria-label="Inspect #99 Bay FC: The Bay Area women’s professional soccer team, Bay FC, will soon break ground on a training facility on Treasure Island that will open in 2027.">
                 <td class="table-entity-cell">
                   <div class="entity-headline-row">
                     <span class="table-entity-name">Bay FC</span>
@@ -3264,7 +3132,7 @@
                   <span class="table-card-action">Inspect &rarr;</span>
                 </td>
               </tr>
-              <tr class="promise-row paged-row hidden-page-row" id="promise-R3-2143a83728-1" data-promise-id="R3-2143a83728-1" tabindex="0" role="button" aria-label="Inspect #104 Mayor's Office of Housing and Community Development: Construction is expected to be completed in early 2027.">
+              <tr class="promise-row paged-row hidden-page-row" id="promise-R3-2143a83728-1" data-promise-id="R3-2143a83728-1" tabindex="0" role="button" aria-label="Inspect #100 Mayor's Office of Housing and Community Development: Construction is expected to be completed in early 2027.">
                 <td class="table-entity-cell">
                   <div class="entity-headline-row">
                     <span class="table-entity-name">Mayor's Office of Housing and Community Development</span>
@@ -3293,7 +3161,7 @@
                   <span class="table-card-action">Inspect &rarr;</span>
                 </td>
               </tr>
-              <tr class="promise-row paged-row hidden-page-row" id="promise-R3-c5deecab19-1" data-promise-id="R3-c5deecab19-1" tabindex="0" role="button" aria-label="Inspect #105 Mayor's Office of Housing and Community Development: City’s Housing Trust Fund, which will invest $1.5 billion in affordable housing production and housing programs over the next 30 years, as well as loc…">
+              <tr class="promise-row paged-row hidden-page-row" id="promise-R3-c5deecab19-1" data-promise-id="R3-c5deecab19-1" tabindex="0" role="button" aria-label="Inspect #101 Mayor's Office of Housing and Community Development: City’s Housing Trust Fund, which will invest $1.5 billion in affordable housing production and housing programs over the next 30 years, as well as loc…">
                 <td class="table-entity-cell">
                   <div class="entity-headline-row">
                     <span class="table-entity-name">Mayor's Office of Housing and Community Development</span>
@@ -3319,7 +3187,7 @@
                   <span class="table-card-action">Inspect &rarr;</span>
                 </td>
               </tr>
-              <tr class="promise-row paged-row hidden-page-row" id="promise-R3-0ae484d1d7-2" data-promise-id="R3-0ae484d1d7-2" tabindex="0" role="button" aria-label="Inspect #106 Mayor's Office of Housing and Community Development: It is anticipated that 180 Jones will be move-in ready by late 2023.">
+              <tr class="promise-row paged-row hidden-page-row" id="promise-R3-0ae484d1d7-2" data-promise-id="R3-0ae484d1d7-2" tabindex="0" role="button" aria-label="Inspect #102 Mayor's Office of Housing and Community Development: It is anticipated that 180 Jones will be move-in ready by late 2023.">
                 <td class="table-entity-cell">
                   <div class="entity-headline-row">
                     <span class="table-entity-name">Mayor's Office of Housing and Community Development</span>
@@ -3345,7 +3213,7 @@
                   <span class="table-card-action">Inspect &rarr;</span>
                 </td>
               </tr>
-              <tr class="promise-row paged-row hidden-page-row" id="promise-R3-1ebf001f31-1" data-promise-id="R3-1ebf001f31-1" tabindex="0" role="button" aria-label="Inspect #107 Mayor's Office of Housing and Community Development: 5 Pending changes to federal tax credit regulations, which will be necessary to compete effectively for State funding resources, MOHCD projects that t…">
+              <tr class="promise-row paged-row hidden-page-row" id="promise-R3-1ebf001f31-1" data-promise-id="R3-1ebf001f31-1" tabindex="0" role="button" aria-label="Inspect #103 Mayor's Office of Housing and Community Development: 5 Pending changes to federal tax credit regulations, which will be necessary to compete effectively for State funding resources, MOHCD projects that t…">
                 <td class="table-entity-cell">
                   <div class="entity-headline-row">
                     <span class="table-entity-name">Mayor's Office of Housing and Community Development</span>
@@ -3371,7 +3239,7 @@
                   <span class="table-card-action">Inspect &rarr;</span>
                 </td>
               </tr>
-              <tr class="promise-row paged-row hidden-page-row" id="promise-R3-ef46798be2-1" data-promise-id="R3-ef46798be2-1" tabindex="0" role="button" aria-label="Inspect #108 San Francisco Planning Department: The analysis and outreach completed as part of the HAS will inform the update of the Housing Element for 2022.">
+              <tr class="promise-row paged-row hidden-page-row" id="promise-R3-ef46798be2-1" data-promise-id="R3-ef46798be2-1" tabindex="0" role="button" aria-label="Inspect #104 San Francisco Planning Department: The analysis and outreach completed as part of the HAS will inform the update of the Housing Element for 2022.">
                 <td class="table-entity-cell">
                   <div class="entity-headline-row">
                     <span class="table-entity-name">San Francisco Planning Department</span>
@@ -3397,7 +3265,7 @@
                   <span class="table-card-action">Inspect &rarr;</span>
                 </td>
               </tr>
-              <tr class="promise-row paged-row hidden-page-row" id="promise-R3-dfd61c04a2-2" data-promise-id="R3-dfd61c04a2-2" tabindex="0" role="button" aria-label="Inspect #109 Office of the Mayor: In addition to the $5 million investment in prevention funding, Mayor Breed will continue the progress being made to open over 300 new shelter beds th…">
+              <tr class="promise-row paged-row hidden-page-row" id="promise-R3-dfd61c04a2-2" data-promise-id="R3-dfd61c04a2-2" tabindex="0" role="button" aria-label="Inspect #105 Office of the Mayor: In addition to the $5 million investment in prevention funding, Mayor Breed will continue the progress being made to open over 300 new shelter beds th…">
                 <td class="table-entity-cell">
                   <div class="entity-headline-row">
                     <span class="table-entity-name">Office of the Mayor</span>
@@ -3423,7 +3291,7 @@
                   <span class="table-card-action">Inspect &rarr;</span>
                 </td>
               </tr>
-              <tr class="promise-row paged-row hidden-page-row" id="promise-R3-6054cd932b-1" data-promise-id="R3-6054cd932b-1" tabindex="0" role="button" aria-label="Inspect #110 San Francisco Municipal Transportation Agency: Transportation Sector Climate Action Strategy, which set an aggressive goal of 80 percent of travel done by sustainable modes by 2030.">
+              <tr class="promise-row paged-row hidden-page-row" id="promise-R3-6054cd932b-1" data-promise-id="R3-6054cd932b-1" tabindex="0" role="button" aria-label="Inspect #106 San Francisco Municipal Transportation Agency: Transportation Sector Climate Action Strategy, which set an aggressive goal of 80 percent of travel done by sustainable modes by 2030.">
                 <td class="table-entity-cell">
                   <div class="entity-headline-row">
                     <span class="table-entity-name">San Francisco Municipal Transportation Agency</span>
@@ -3449,7 +3317,7 @@
                   <span class="table-card-action">Inspect &rarr;</span>
                 </td>
               </tr>
-              <tr class="promise-row paged-row hidden-page-row" id="promise-R3-f1813062e0-1" data-promise-id="R3-f1813062e0-1" tabindex="0" role="button" aria-label="Inspect #111 San Francisco Municipal Transportation Agency: Construction has now begun and will run through 2030.">
+              <tr class="promise-row paged-row hidden-page-row" id="promise-R3-f1813062e0-1" data-promise-id="R3-f1813062e0-1" tabindex="0" role="button" aria-label="Inspect #107 San Francisco Municipal Transportation Agency: Construction has now begun and will run through 2030.">
                 <td class="table-entity-cell">
                   <div class="entity-headline-row">
                     <span class="table-entity-name">San Francisco Municipal Transportation Agency</span>
@@ -3475,7 +3343,7 @@
                   <span class="table-card-action">Inspect &rarr;</span>
                 </td>
               </tr>
-              <tr class="promise-row paged-row hidden-page-row" id="promise-R3-85a62ca1e1-1" data-promise-id="R3-85a62ca1e1-1" tabindex="0" role="button" aria-label="Inspect #112 Office of Economic and Workforce Development: Several grantees have already opened their doors — including Chicken Fried Palace, a Mission diner, Freshroll, a fast-casual Vietnamese restaurant in …">
+              <tr class="promise-row paged-row hidden-page-row" id="promise-R3-85a62ca1e1-1" data-promise-id="R3-85a62ca1e1-1" tabindex="0" role="button" aria-label="Inspect #108 Office of Economic and Workforce Development: Several grantees have already opened their doors — including Chicken Fried Palace, a Mission diner, Freshroll, a fast-casual Vietnamese restaurant in …">
                 <td class="table-entity-cell">
                   <div class="entity-headline-row">
                     <span class="table-entity-name">Office of Economic and Workforce Development</span>
@@ -3501,7 +3369,7 @@
                   <span class="table-card-action">Inspect &rarr;</span>
                 </td>
               </tr>
-              <tr class="promise-row paged-row hidden-page-row" id="promise-R3-ab3e0d2169-2" data-promise-id="R3-ab3e0d2169-2" tabindex="0" role="button" aria-label="Inspect #113 San Francisco Arts Commission: Eight artworks commissioned in 2015 will come into the Civic Art Collection in 2026 at completion of transfer.">
+              <tr class="promise-row paged-row hidden-page-row" id="promise-R3-ab3e0d2169-2" data-promise-id="R3-ab3e0d2169-2" tabindex="0" role="button" aria-label="Inspect #109 San Francisco Arts Commission: Eight artworks commissioned in 2015 will come into the Civic Art Collection in 2026 at completion of transfer.">
                 <td class="table-entity-cell">
                   <div class="entity-headline-row">
                     <span class="table-entity-name">San Francisco Arts Commission</span>
@@ -3527,7 +3395,7 @@
                   <span class="table-card-action">Inspect &rarr;</span>
                 </td>
               </tr>
-              <tr class="promise-row paged-row hidden-page-row" id="promise-R3-d25b34d666-2" data-promise-id="R3-d25b34d666-2" tabindex="0" role="button" aria-label="Inspect #114 Treasure Island Development Authority: Nearly 1,000 homes are now open or under construction on Treasure Island and neighboring Yerba Buena Island with more than 1,200 market-rate and affor…">
+              <tr class="promise-row paged-row hidden-page-row" id="promise-R3-d25b34d666-2" data-promise-id="R3-d25b34d666-2" tabindex="0" role="button" aria-label="Inspect #110 Treasure Island Development Authority: Nearly 1,000 homes are now open or under construction on Treasure Island and neighboring Yerba Buena Island with more than 1,200 market-rate and affor…">
                 <td class="table-entity-cell">
                   <div class="entity-headline-row">
                     <span class="table-entity-name">Treasure Island Development Authority</span>
@@ -3553,7 +3421,7 @@
                   <span class="table-card-action">Inspect &rarr;</span>
                 </td>
               </tr>
-              <tr class="promise-row paged-row hidden-page-row" id="promise-R3-844ef99b86-1" data-promise-id="R3-844ef99b86-1" tabindex="0" role="button" aria-label="Inspect #115 Office of Economic and Workforce Development: Financing Plan, which is expected to be final in Fall 2025.">
+              <tr class="promise-row paged-row hidden-page-row" id="promise-R3-844ef99b86-1" data-promise-id="R3-844ef99b86-1" tabindex="0" role="button" aria-label="Inspect #111 Office of Economic and Workforce Development: Financing Plan, which is expected to be final in Fall 2025.">
                 <td class="table-entity-cell">
                   <div class="entity-headline-row">
                     <span class="table-entity-name">Office of Economic and Workforce Development</span>
@@ -3579,7 +3447,7 @@
                   <span class="table-card-action">Inspect &rarr;</span>
                 </td>
               </tr>
-              <tr class="promise-row paged-row hidden-page-row" id="promise-R3-5594f23205-2" data-promise-id="R3-5594f23205-2" tabindex="0" role="button" aria-label="Inspect #116 San Francisco Police Department: The department has provided a range of supportive policies (see Attachments 5-8), including a draft notice for the Management Dashboard Pilot in the S…">
+              <tr class="promise-row paged-row hidden-page-row" id="promise-R3-5594f23205-2" data-promise-id="R3-5594f23205-2" tabindex="0" role="button" aria-label="Inspect #112 San Francisco Police Department: The department has provided a range of supportive policies (see Attachments 5-8), including a draft notice for the Management Dashboard Pilot in the S…">
                 <td class="table-entity-cell">
                   <div class="entity-headline-row">
                     <span class="table-entity-name">San Francisco Police Department</span>
@@ -3605,7 +3473,7 @@
                   <span class="table-card-action">Inspect &rarr;</span>
                 </td>
               </tr>
-              <tr class="promise-row paged-row hidden-page-row" id="promise-R3-c5deecab19-2" data-promise-id="R3-c5deecab19-2" tabindex="0" role="button" aria-label="Inspect #117 Mayors Office of Housing and Community Development: An update to the Inclusionary Manual will be produced in early 2024.">
+              <tr class="promise-row paged-row hidden-page-row" id="promise-R3-c5deecab19-2" data-promise-id="R3-c5deecab19-2" tabindex="0" role="button" aria-label="Inspect #113 Mayors Office of Housing and Community Development: An update to the Inclusionary Manual will be produced in early 2024.">
                 <td class="table-entity-cell">
                   <div class="entity-headline-row">
                     <span class="table-entity-name">Mayors Office of Housing and Community Development</span>
@@ -3631,7 +3499,7 @@
                   <span class="table-card-action">Inspect &rarr;</span>
                 </td>
               </tr>
-              <tr class="promise-row paged-row hidden-page-row" id="promise-R3-25e2cc838d-1" data-promise-id="R3-25e2cc838d-1" tabindex="0" role="button" aria-label="Inspect #118 San Francisco Department of Public Health: DPH’s Office of Health Equity will be starting a youth focused career development pipeline program, and has demonstrated commitment to prioritizing fo…">
+              <tr class="promise-row paged-row hidden-page-row" id="promise-R3-25e2cc838d-1" data-promise-id="R3-25e2cc838d-1" tabindex="0" role="button" aria-label="Inspect #114 San Francisco Department of Public Health: DPH’s Office of Health Equity will be starting a youth focused career development pipeline program, and has demonstrated commitment to prioritizing fo…">
                 <td class="table-entity-cell">
                   <div class="entity-headline-row">
                     <span class="table-entity-name">San Francisco Department of Public Health</span>
@@ -3657,7 +3525,7 @@
                   <span class="table-card-action">Inspect &rarr;</span>
                 </td>
               </tr>
-              <tr class="promise-row paged-row hidden-page-row" id="promise-R3-21b44ddd33-3" data-promise-id="R3-21b44ddd33-3" tabindex="0" role="button" aria-label="Inspect #119 San Francisco Public Utilities Commission: 10035733 EFWS Studies: • Future fire water demands and seawater supply studies are expected to be completed by June 2021.">
+              <tr class="promise-row paged-row hidden-page-row" id="promise-R3-21b44ddd33-3" data-promise-id="R3-21b44ddd33-3" tabindex="0" role="button" aria-label="Inspect #115 San Francisco Public Utilities Commission: 10035733 EFWS Studies: • Future fire water demands and seawater supply studies are expected to be completed by June 2021.">
                 <td class="table-entity-cell">
                   <div class="entity-headline-row">
                     <span class="table-entity-name">San Francisco Public Utilities Commission</span>
@@ -3683,7 +3551,7 @@
                   <span class="table-card-action">Inspect &rarr;</span>
                 </td>
               </tr>
-              <tr class="promise-row paged-row hidden-page-row" id="promise-R3-60da3f8b65-1" data-promise-id="R3-60da3f8b65-1" tabindex="0" role="button" aria-label="Inspect #120 San Francisco Municipal Transportation Agency: Furthermore, the SFMTA and the Department of Public Health (DPH) will be analyzing and developing policy recommendations on limiting right turns at re…">
+              <tr class="promise-row paged-row hidden-page-row" id="promise-R3-60da3f8b65-1" data-promise-id="R3-60da3f8b65-1" tabindex="0" role="button" aria-label="Inspect #116 San Francisco Municipal Transportation Agency: Furthermore, the SFMTA and the Department of Public Health (DPH) will be analyzing and developing policy recommendations on limiting right turns at re…">
                 <td class="table-entity-cell">
                   <div class="entity-headline-row">
                     <span class="table-entity-name">San Francisco Municipal Transportation Agency</span>
@@ -3709,7 +3577,7 @@
                   <span class="table-card-action">Inspect &rarr;</span>
                 </td>
               </tr>
-              <tr class="promise-row paged-row hidden-page-row" id="promise-R3-dfd61c04a2-1" data-promise-id="R3-dfd61c04a2-1" tabindex="0" role="button" aria-label="Inspect #121 Office of the Mayor: San Francisco will also open 300 new units of supportive housing in 2019, which have already been funded, and there are over 1,000 more units in the p…">
+              <tr class="promise-row paged-row hidden-page-row" id="promise-R3-dfd61c04a2-1" data-promise-id="R3-dfd61c04a2-1" tabindex="0" role="button" aria-label="Inspect #117 Office of the Mayor: San Francisco will also open 300 new units of supportive housing in 2019, which have already been funded, and there are over 1,000 more units in the p…">
                 <td class="table-entity-cell">
                   <div class="entity-headline-row">
                     <span class="table-entity-name">Office of the Mayor</span>
@@ -3735,7 +3603,7 @@
                   <span class="table-card-action">Inspect &rarr;</span>
                 </td>
               </tr>
-              <tr class="promise-row paged-row hidden-page-row" id="promise-R3-47ed170cf3-1" data-promise-id="R3-47ed170cf3-1" tabindex="0" role="button" aria-label="Inspect #122 Mayors Office of Housing and Community Development: Once the final of five construction and development phases is completed in 2029, the Potrero Hill Master Plan will result in between 1,400 and 1,700 u…">
+              <tr class="promise-row paged-row hidden-page-row" id="promise-R3-47ed170cf3-1" data-promise-id="R3-47ed170cf3-1" tabindex="0" role="button" aria-label="Inspect #118 Mayors Office of Housing and Community Development: Once the final of five construction and development phases is completed in 2029, the Potrero Hill Master Plan will result in between 1,400 and 1,700 u…">
                 <td class="table-entity-cell">
                   <div class="entity-headline-row">
                     <span class="table-entity-name">Mayors Office of Housing and Community Development</span>
@@ -3761,7 +3629,7 @@
                   <span class="table-card-action">Inspect &rarr;</span>
                 </td>
               </tr>
-              <tr class="promise-row paged-row hidden-page-row" id="promise-R3-ac3e2561ef-1" data-promise-id="R3-ac3e2561ef-1" tabindex="0" role="button" aria-label="Inspect #123 Freedom West Senior Partners, L.P.: The construction is expected to begin in February 2027 and be completed in December 2028.">
+              <tr class="promise-row paged-row hidden-page-row" id="promise-R3-ac3e2561ef-1" data-promise-id="R3-ac3e2561ef-1" tabindex="0" role="button" aria-label="Inspect #119 Freedom West Senior Partners, L.P.: The construction is expected to begin in February 2027 and be completed in December 2028.">
                 <td class="table-entity-cell">
                   <div class="entity-headline-row">
                     <span class="table-entity-name">Freedom West Senior Partners, L.P.</span>
@@ -3787,7 +3655,7 @@
                   <span class="table-card-action">Inspect &rarr;</span>
                 </td>
               </tr>
-              <tr class="promise-row paged-row hidden-page-row" id="promise-R3-10411a4f58-1" data-promise-id="R3-10411a4f58-1" tabindex="0" role="button" aria-label="Inspect #124 San Francisco Arts Commission: He affirmed the City’s commitment to the future of the site and stated that the Arts Commission, the Mayor’s Office, and District 9 Supervisor are wor…">
+              <tr class="promise-row paged-row hidden-page-row" id="promise-R3-10411a4f58-1" data-promise-id="R3-10411a4f58-1" tabindex="0" role="button" aria-label="Inspect #120 San Francisco Arts Commission: He affirmed the City’s commitment to the future of the site and stated that the Arts Commission, the Mayor’s Office, and District 9 Supervisor are wor…">
                 <td class="table-entity-cell">
                   <div class="entity-headline-row">
                     <span class="table-entity-name">San Francisco Arts Commission</span>
@@ -3813,7 +3681,7 @@
                   <span class="table-card-action">Inspect &rarr;</span>
                 </td>
               </tr>
-              <tr class="promise-row paged-row hidden-page-row" id="promise-R3-325998c424-1" data-promise-id="R3-325998c424-1" tabindex="0" role="button" aria-label="Inspect #125 San Francisco International Airport: The project is expected to be completed in mid-2026.">
+              <tr class="promise-row paged-row hidden-page-row" id="promise-R3-325998c424-1" data-promise-id="R3-325998c424-1" tabindex="0" role="button" aria-label="Inspect #121 San Francisco International Airport: The project is expected to be completed in mid-2026.">
                 <td class="table-entity-cell">
                   <div class="entity-headline-row">
                     <span class="table-entity-name">San Francisco International Airport</span>
@@ -3839,7 +3707,7 @@
                   <span class="table-card-action">Inspect &rarr;</span>
                 </td>
               </tr>
-              <tr class="promise-row paged-row hidden-page-row" id="promise-R3-9a9122ddf3-1" data-promise-id="R3-9a9122ddf3-1" tabindex="0" role="button" aria-label="Inspect #126 San Francisco Public Utilities Commission: Contract Bid and Award Dates • Anticipated to bid Winter 2025 • Anticipated to award by early 2026.">
+              <tr class="promise-row paged-row hidden-page-row" id="promise-R3-9a9122ddf3-1" data-promise-id="R3-9a9122ddf3-1" tabindex="0" role="button" aria-label="Inspect #122 San Francisco Public Utilities Commission: Contract Bid and Award Dates • Anticipated to bid Winter 2025 • Anticipated to award by early 2026.">
                 <td class="table-entity-cell">
                   <div class="entity-headline-row">
                     <span class="table-entity-name">San Francisco Public Utilities Commission</span>
@@ -3865,7 +3733,7 @@
                   <span class="table-card-action">Inspect &rarr;</span>
                 </td>
               </tr>
-              <tr class="promise-row paged-row hidden-page-row" id="promise-R3-c975ff4e6c-1" data-promise-id="R3-c975ff4e6c-1" tabindex="0" role="button" aria-label="Inspect #127 Office of the Mayor: The Mayor will sign this measure onto the March 2024 ballot, where it would need a simple majority to pass into law.">
+              <tr class="promise-row paged-row hidden-page-row" id="promise-R3-c975ff4e6c-1" data-promise-id="R3-c975ff4e6c-1" tabindex="0" role="button" aria-label="Inspect #123 Office of the Mayor: The Mayor will sign this measure onto the March 2024 ballot, where it would need a simple majority to pass into law.">
                 <td class="table-entity-cell">
                   <div class="entity-headline-row">
                     <span class="table-entity-name">Office of the Mayor</span>
@@ -3891,7 +3759,7 @@
                   <span class="table-card-action">Inspect &rarr;</span>
                 </td>
               </tr>
-              <tr class="promise-row paged-row hidden-page-row" id="promise-R3-cba5e5617a-2" data-promise-id="R3-cba5e5617a-2" tabindex="0" role="button" aria-label="Inspect #128 Office of Community Investment and Infrastructure: Two affordable projects totaling 185 units (including a total of three manager’s units) in Hunters Point Shipyard Phase 1 are starting construction th…">
+              <tr class="promise-row paged-row hidden-page-row" id="promise-R3-cba5e5617a-2" data-promise-id="R3-cba5e5617a-2" tabindex="0" role="button" aria-label="Inspect #124 Office of Community Investment and Infrastructure: Two affordable projects totaling 185 units (including a total of three manager’s units) in Hunters Point Shipyard Phase 1 are starting construction th…">
                 <td class="table-entity-cell">
                   <div class="entity-headline-row">
                     <span class="table-entity-name">Office of Community Investment and Infrastructure</span>
@@ -3917,7 +3785,7 @@
                   <span class="table-card-action">Inspect &rarr;</span>
                 </td>
               </tr>
-              <tr class="promise-row paged-row hidden-page-row" id="promise-R3-2f06de8ced-2" data-promise-id="R3-2f06de8ced-2" tabindex="0" role="button" aria-label="Inspect #129 Department of Homelessness and Supportive Housing: By the end of FY22-23, given resources already operating or under development, San Francisco’s homelessness response system will include 12,813 perman…">
+              <tr class="promise-row paged-row hidden-page-row" id="promise-R3-2f06de8ced-2" data-promise-id="R3-2f06de8ced-2" tabindex="0" role="button" aria-label="Inspect #125 Department of Homelessness and Supportive Housing: By the end of FY22-23, given resources already operating or under development, San Francisco’s homelessness response system will include 12,813 perman…">
                 <td class="table-entity-cell">
                   <div class="entity-headline-row">
                     <span class="table-entity-name">Department of Homelessness and Supportive Housing</span>
@@ -3943,7 +3811,7 @@
                   <span class="table-card-action">Inspect &rarr;</span>
                 </td>
               </tr>
-              <tr class="promise-row paged-row hidden-page-row" id="promise-R3-ec65ab0dad-1" data-promise-id="R3-ec65ab0dad-1" tabindex="0" role="button" aria-label="Inspect #130 San Francisco Public Utilities Commission: Pending environmental review and SFPUC Commission approvals, construction is anticipated to start in 2025 with an expected duration of 3 years.">
+              <tr class="promise-row paged-row hidden-page-row" id="promise-R3-ec65ab0dad-1" data-promise-id="R3-ec65ab0dad-1" tabindex="0" role="button" aria-label="Inspect #126 San Francisco Public Utilities Commission: Pending environmental review and SFPUC Commission approvals, construction is anticipated to start in 2025 with an expected duration of 3 years.">
                 <td class="table-entity-cell">
                   <div class="entity-headline-row">
                     <span class="table-entity-name">San Francisco Public Utilities Commission</span>
@@ -3969,7 +3837,7 @@
                   <span class="table-card-action">Inspect &rarr;</span>
                 </td>
               </tr>
-              <tr class="promise-row paged-row hidden-page-row" id="promise-R3-e4551cb3e8-1" data-promise-id="R3-e4551cb3e8-1" tabindex="0" role="button" aria-label="Inspect #131 SFMTA: SFMTA has informed SFPUC that they will restart the design effort for Phase 2 in 2022.">
+              <tr class="promise-row paged-row hidden-page-row" id="promise-R3-e4551cb3e8-1" data-promise-id="R3-e4551cb3e8-1" tabindex="0" role="button" aria-label="Inspect #127 SFMTA: SFMTA has informed SFPUC that they will restart the design effort for Phase 2 in 2022.">
                 <td class="table-entity-cell">
                   <div class="entity-headline-row">
                     <span class="table-entity-name">SFMTA</span>
@@ -3995,7 +3863,7 @@
                   <span class="table-card-action">Inspect &rarr;</span>
                 </td>
               </tr>
-              <tr class="promise-row paged-row hidden-page-row" id="promise-R3-095afff3cc-1" data-promise-id="R3-095afff3cc-1" tabindex="0" role="button" aria-label="Inspect #132 San Francisco Unified School District: The Board is expected to review a draft policy in March 2027.">
+              <tr class="promise-row paged-row hidden-page-row" id="promise-R3-095afff3cc-1" data-promise-id="R3-095afff3cc-1" tabindex="0" role="button" aria-label="Inspect #128 San Francisco Unified School District: The Board is expected to review a draft policy in March 2027.">
                 <td class="table-entity-cell">
                   <div class="entity-headline-row">
                     <span class="table-entity-name">San Francisco Unified School District</span>
@@ -4021,7 +3889,7 @@
                   <span class="table-card-action">Inspect &rarr;</span>
                 </td>
               </tr>
-              <tr class="promise-row paged-row hidden-page-row" id="promise-R3-25b9a963c5-1" data-promise-id="R3-25b9a963c5-1" tabindex="0" role="button" aria-label="Inspect #133 Office of the Mayor: After successfully hosting six FIFA World Cup matches this summer, the Super Bowl in February, and NBA All-Star Weekend last year, San Francisco will …">
+              <tr class="promise-row paged-row hidden-page-row" id="promise-R3-25b9a963c5-1" data-promise-id="R3-25b9a963c5-1" tabindex="0" role="button" aria-label="Inspect #129 Office of the Mayor: After successfully hosting six FIFA World Cup matches this summer, the Super Bowl in February, and NBA All-Star Weekend last year, San Francisco will …">
                 <td class="table-entity-cell">
                   <div class="entity-headline-row">
                     <span class="table-entity-name">Office of the Mayor</span>
@@ -4047,7 +3915,7 @@
                   <span class="table-card-action">Inspect &rarr;</span>
                 </td>
               </tr>
-              <tr class="promise-row paged-row hidden-page-row" id="promise-R3-656e827202-1" data-promise-id="R3-656e827202-1" tabindex="0" role="button" aria-label="Inspect #134 San Francisco Arts Commission: It will be on view at Civic Center Plaza from September 28, 2026 through April 4, 2027.">
+              <tr class="promise-row paged-row hidden-page-row" id="promise-R3-656e827202-1" data-promise-id="R3-656e827202-1" tabindex="0" role="button" aria-label="Inspect #130 San Francisco Arts Commission: It will be on view at Civic Center Plaza from September 28, 2026 through April 4, 2027.">
                 <td class="table-entity-cell">
                   <div class="entity-headline-row">
                     <span class="table-entity-name">San Francisco Arts Commission</span>
@@ -4073,7 +3941,7 @@
                   <span class="table-card-action">Inspect &rarr;</span>
                 </td>
               </tr>
-              <tr class="promise-row paged-row hidden-page-row" id="promise-R3-886648be04-3" data-promise-id="R3-886648be04-3" tabindex="0" role="button" aria-label="Inspect #135 San Francisco Unified School District: Mission Bay Elementary is planned to grow into a full TK–5 school with Preschool by 2032.">
+              <tr class="promise-row paged-row hidden-page-row" id="promise-R3-886648be04-3" data-promise-id="R3-886648be04-3" tabindex="0" role="button" aria-label="Inspect #131 San Francisco Unified School District: Mission Bay Elementary is planned to grow into a full TK–5 school with Preschool by 2032.">
                 <td class="table-entity-cell">
                   <div class="entity-headline-row">
                     <span class="table-entity-name">San Francisco Unified School District</span>
@@ -4099,7 +3967,7 @@
                   <span class="table-card-action">Inspect &rarr;</span>
                 </td>
               </tr>
-              <tr class="promise-row paged-row hidden-page-row" id="promise-R3-967a3df5a8-2" data-promise-id="R3-967a3df5a8-2" tabindex="0" role="button" aria-label="Inspect #136 San Francisco County Transportation Authority: SFTP 2050+ will be released in 2026 and will include updated modeling and a focused look at transportation within the Housing Opportunity Areas.">
+              <tr class="promise-row paged-row hidden-page-row" id="promise-R3-967a3df5a8-2" data-promise-id="R3-967a3df5a8-2" tabindex="0" role="button" aria-label="Inspect #132 San Francisco County Transportation Authority: SFTP 2050+ will be released in 2026 and will include updated modeling and a focused look at transportation within the Housing Opportunity Areas.">
                 <td class="table-entity-cell">
                   <div class="entity-headline-row">
                     <span class="table-entity-name">San Francisco County Transportation Authority</span>
@@ -4125,7 +3993,7 @@
                   <span class="table-card-action">Inspect &rarr;</span>
                 </td>
               </tr>
-              <tr class="promise-row paged-row hidden-page-row" id="promise-R3-aeb2b2a12c-2" data-promise-id="R3-aeb2b2a12c-2" tabindex="0" role="button" aria-label="Inspect #137 Mayor's Office of Housing and Community Development: Potrero Block B is expected to welcome its first residents in fall 2024 and will be the second new affordable housing project to break ground as part …">
+              <tr class="promise-row paged-row hidden-page-row" id="promise-R3-aeb2b2a12c-2" data-promise-id="R3-aeb2b2a12c-2" tabindex="0" role="button" aria-label="Inspect #133 Mayor's Office of Housing and Community Development: Potrero Block B is expected to welcome its first residents in fall 2024 and will be the second new affordable housing project to break ground as part …">
                 <td class="table-entity-cell">
                   <div class="entity-headline-row">
                     <span class="table-entity-name">Mayor's Office of Housing and Community Development</span>
@@ -4151,7 +4019,7 @@
                   <span class="table-card-action">Inspect &rarr;</span>
                 </td>
               </tr>
-              <tr class="promise-row paged-row hidden-page-row" id="promise-R3-0ca4979ffe-1" data-promise-id="R3-0ca4979ffe-1" tabindex="0" role="button" aria-label="Inspect #138 San Francisco Unified School District: Detail design will wrap at the end of this year, and construction is expected to begin by December 2023 once necessary permits are received.">
+              <tr class="promise-row paged-row hidden-page-row" id="promise-R3-0ca4979ffe-1" data-promise-id="R3-0ca4979ffe-1" tabindex="0" role="button" aria-label="Inspect #134 San Francisco Unified School District: Detail design will wrap at the end of this year, and construction is expected to begin by December 2023 once necessary permits are received.">
                 <td class="table-entity-cell">
                   <div class="entity-headline-row">
                     <span class="table-entity-name">San Francisco Unified School District</span>
@@ -4177,7 +4045,7 @@
                   <span class="table-card-action">Inspect &rarr;</span>
                 </td>
               </tr>
-              <tr class="promise-row paged-row hidden-page-row" id="promise-R3-6054cd932b-3" data-promise-id="R3-6054cd932b-3" tabindex="0" role="button" aria-label="Inspect #139 San Francisco Municipal Transportation Agency: Starting in 2025, we will only purchase all-electric buses in an effort to meet the goal for an all- electric bus fleet by 2035.">
+              <tr class="promise-row paged-row hidden-page-row" id="promise-R3-6054cd932b-3" data-promise-id="R3-6054cd932b-3" tabindex="0" role="button" aria-label="Inspect #135 San Francisco Municipal Transportation Agency: Starting in 2025, we will only purchase all-electric buses in an effort to meet the goal for an all- electric bus fleet by 2035.">
                 <td class="table-entity-cell">
                   <div class="entity-headline-row">
                     <span class="table-entity-name">San Francisco Municipal Transportation Agency</span>
@@ -4203,7 +4071,7 @@
                   <span class="table-card-action">Inspect &rarr;</span>
                 </td>
               </tr>
-              <tr class="promise-row paged-row hidden-page-row" id="promise-R3-9ed0a111eb-1" data-promise-id="R3-9ed0a111eb-1" tabindex="0" role="button" aria-label="Inspect #140 San Francisco Public Utilities Commission: The work is expected to be completed in fall 2026.">
+              <tr class="promise-row paged-row hidden-page-row" id="promise-R3-9ed0a111eb-1" data-promise-id="R3-9ed0a111eb-1" tabindex="0" role="button" aria-label="Inspect #136 San Francisco Public Utilities Commission: The work is expected to be completed in fall 2026.">
                 <td class="table-entity-cell">
                   <div class="entity-headline-row">
                     <span class="table-entity-name">San Francisco Public Utilities Commission</span>
@@ -4229,7 +4097,7 @@
                   <span class="table-card-action">Inspect &rarr;</span>
                 </td>
               </tr>
-              <tr class="promise-row paged-row hidden-page-row" id="promise-R3-d0829b9acb-1" data-promise-id="R3-d0829b9acb-1" tabindex="0" role="button" aria-label="Inspect #141 Treasure Island Development Authority: By the end of the summer, Bay Wheels bikeshare services will be available on both islands, with new public transportation connections and enhancements…">
+              <tr class="promise-row paged-row hidden-page-row" id="promise-R3-d0829b9acb-1" data-promise-id="R3-d0829b9acb-1" tabindex="0" role="button" aria-label="Inspect #137 Treasure Island Development Authority: By the end of the summer, Bay Wheels bikeshare services will be available on both islands, with new public transportation connections and enhancements…">
                 <td class="table-entity-cell">
                   <div class="entity-headline-row">
                     <span class="table-entity-name">Treasure Island Development Authority</span>
@@ -4255,7 +4123,7 @@
                   <span class="table-card-action">Inspect &rarr;</span>
                 </td>
               </tr>
-              <tr class="promise-row paged-row hidden-page-row" id="promise-R3-101ed58d52-1" data-promise-id="R3-101ed58d52-1" tabindex="0" role="button" aria-label="Inspect #142 San Francisco Department of Public Health: A fifth behavioral health building on Treasure Island, slated to break ground in late 2026 and open in 2028 4 1660 Mission Street">
+              <tr class="promise-row paged-row hidden-page-row" id="promise-R3-101ed58d52-1" data-promise-id="R3-101ed58d52-1" tabindex="0" role="button" aria-label="Inspect #138 San Francisco Department of Public Health: A fifth behavioral health building on Treasure Island, slated to break ground in late 2026 and open in 2028 4 1660 Mission Street">
                 <td class="table-entity-cell">
                   <div class="entity-headline-row">
                     <span class="table-entity-name">San Francisco Department of Public Health</span>
@@ -4281,7 +4149,7 @@
                   <span class="table-card-action">Inspect &rarr;</span>
                 </td>
               </tr>
-              <tr class="promise-row paged-row hidden-page-row" id="promise-R3-af6a2f9785-1" data-promise-id="R3-af6a2f9785-1" tabindex="0" role="button" aria-label="Inspect #143 Office of the Mayor: Release a 2025 High Injury Network draft plan to enhance safety with tools such as providing separation, signal timing optimization, physical barriers…">
+              <tr class="promise-row paged-row hidden-page-row" id="promise-R3-af6a2f9785-1" data-promise-id="R3-af6a2f9785-1" tabindex="0" role="button" aria-label="Inspect #139 Office of the Mayor: Release a 2025 High Injury Network draft plan to enhance safety with tools such as providing separation, signal timing optimization, physical barriers…">
                 <td class="table-entity-cell">
                   <div class="entity-headline-row">
                     <span class="table-entity-name">Office of the Mayor</span>
@@ -4307,7 +4175,7 @@
                   <span class="table-card-action">Inspect &rarr;</span>
                 </td>
               </tr>
-              <tr class="promise-row paged-row hidden-page-row" id="promise-R3-392a9b448c-1" data-promise-id="R3-392a9b448c-1" tabindex="0" role="button" aria-label="Inspect #144 San Francisco Housing Authority: This ground lease will be in effect until the City accepts the infrastructure through a Board of Supervisors action, which is expected in 2024.">
+              <tr class="promise-row paged-row hidden-page-row" id="promise-R3-392a9b448c-1" data-promise-id="R3-392a9b448c-1" tabindex="0" role="button" aria-label="Inspect #140 San Francisco Housing Authority: This ground lease will be in effect until the City accepts the infrastructure through a Board of Supervisors action, which is expected in 2024.">
                 <td class="table-entity-cell">
                   <div class="entity-headline-row">
                     <span class="table-entity-name">San Francisco Housing Authority</span>
@@ -4333,7 +4201,7 @@
                   <span class="table-card-action">Inspect &rarr;</span>
                 </td>
               </tr>
-              <tr class="promise-row paged-row hidden-page-row" id="promise-R3-3ac5dc2e98-2" data-promise-id="R3-3ac5dc2e98-2" tabindex="0" role="button" aria-label="Inspect #145 San Francisco Unified School District: The next GO bond is expected to be presented to San Francisco voters in 2024.">
+              <tr class="promise-row paged-row hidden-page-row" id="promise-R3-3ac5dc2e98-2" data-promise-id="R3-3ac5dc2e98-2" tabindex="0" role="button" aria-label="Inspect #141 San Francisco Unified School District: The next GO bond is expected to be presented to San Francisco voters in 2024.">
                 <td class="table-entity-cell">
                   <div class="entity-headline-row">
                     <span class="table-entity-name">San Francisco Unified School District</span>
@@ -4359,7 +4227,7 @@
                   <span class="table-card-action">Inspect &rarr;</span>
                 </td>
               </tr>
-              <tr class="promise-row paged-row hidden-page-row" id="promise-R3-c33ab68592-1" data-promise-id="R3-c33ab68592-1" tabindex="0" role="button" aria-label="Inspect #146 Mayor's Office of Housing and Community Development: Predevelopment activity is expected to begin by the end of 2022.">
+              <tr class="promise-row paged-row hidden-page-row" id="promise-R3-c33ab68592-1" data-promise-id="R3-c33ab68592-1" tabindex="0" role="button" aria-label="Inspect #142 Mayor's Office of Housing and Community Development: Predevelopment activity is expected to begin by the end of 2022.">
                 <td class="table-entity-cell">
                   <div class="entity-headline-row">
                     <span class="table-entity-name">Mayor's Office of Housing and Community Development</span>
@@ -4385,7 +4253,7 @@
                   <span class="table-card-action">Inspect &rarr;</span>
                 </td>
               </tr>
-              <tr class="promise-row paged-row hidden-page-row" id="promise-R3-60da3f8b65-2" data-promise-id="R3-60da3f8b65-2" tabindex="0" role="button" aria-label="Inspect #147 San Francisco Municipal Transportation Agency: These pilots will be installed and evaluated at eight intersections by early 2020.">
+              <tr class="promise-row paged-row hidden-page-row" id="promise-R3-60da3f8b65-2" data-promise-id="R3-60da3f8b65-2" tabindex="0" role="button" aria-label="Inspect #143 San Francisco Municipal Transportation Agency: These pilots will be installed and evaluated at eight intersections by early 2020.">
                 <td class="table-entity-cell">
                   <div class="entity-headline-row">
                     <span class="table-entity-name">San Francisco Municipal Transportation Agency</span>
@@ -4411,7 +4279,7 @@
                   <span class="table-card-action">Inspect &rarr;</span>
                 </td>
               </tr>
-              <tr class="promise-row paged-row hidden-page-row" id="promise-R3-34451e7df8-1" data-promise-id="R3-34451e7df8-1" tabindex="0" role="button" aria-label="Inspect #148 San Francisco Planning Department: The Shoreline Plan will begin in 2026 and is anticipated to be completed by late 2028, plus local adoptions and regulatory approval by both CCC and BC…">
+              <tr class="promise-row paged-row hidden-page-row" id="promise-R3-34451e7df8-1" data-promise-id="R3-34451e7df8-1" tabindex="0" role="button" aria-label="Inspect #144 San Francisco Planning Department: The Shoreline Plan will begin in 2026 and is anticipated to be completed by late 2028, plus local adoptions and regulatory approval by both CCC and BC…">
                 <td class="table-entity-cell">
                   <div class="entity-headline-row">
                     <span class="table-entity-name">San Francisco Planning Department</span>
@@ -4437,7 +4305,7 @@
                   <span class="table-card-action">Inspect &rarr;</span>
                 </td>
               </tr>
-              <tr class="promise-row paged-row hidden-page-row" id="promise-R3-d0829b9acb-2" data-promise-id="R3-d0829b9acb-2" tabindex="0" role="button" aria-label="Inspect #149 Treasure Island Development Authority: Bristol Below Market Rate Condominium is for sale now • The Senior Housing Building will have 60 Affordable Units for rent in 2028 • IC4.3 will have 5…">
+              <tr class="promise-row paged-row hidden-page-row" id="promise-R3-d0829b9acb-2" data-promise-id="R3-d0829b9acb-2" tabindex="0" role="button" aria-label="Inspect #145 Treasure Island Development Authority: Bristol Below Market Rate Condominium is for sale now • The Senior Housing Building will have 60 Affordable Units for rent in 2028 • IC4.3 will have 5…">
                 <td class="table-entity-cell">
                   <div class="entity-headline-row">
                     <span class="table-entity-name">Treasure Island Development Authority</span>
@@ -4463,7 +4331,7 @@
                   <span class="table-card-action">Inspect &rarr;</span>
                 </td>
               </tr>
-              <tr class="promise-row paged-row hidden-page-row" id="promise-R3-e589ef7892-1" data-promise-id="R3-e589ef7892-1" tabindex="0" role="button" aria-label="Inspect #150 San Francisco Public Works: The project, which is scheduled to be completed in 2029, is expected to create more than 450 construction jobs, with local residents performing 30% of…">
+              <tr class="promise-row paged-row hidden-page-row" id="promise-R3-e589ef7892-1" data-promise-id="R3-e589ef7892-1" tabindex="0" role="button" aria-label="Inspect #146 San Francisco Public Works: The project, which is scheduled to be completed in 2029, is expected to create more than 450 construction jobs, with local residents performing 30% of…">
                 <td class="table-entity-cell">
                   <div class="entity-headline-row">
                     <span class="table-entity-name">San Francisco Public Works</span>
@@ -4489,7 +4357,7 @@
                   <span class="table-card-action">Inspect &rarr;</span>
                 </td>
               </tr>
-              <tr class="promise-row paged-row hidden-page-row" id="promise-R3-a0d6122cb1-1" data-promise-id="R3-a0d6122cb1-1" tabindex="0" role="button" aria-label="Inspect #151 Office of the Mayor: The bond is expected to be on the June 2026 ballot and is being advanced from 2028 to 2026 to address urgent seismic needs.">
+              <tr class="promise-row paged-row hidden-page-row" id="promise-R3-a0d6122cb1-1" data-promise-id="R3-a0d6122cb1-1" tabindex="0" role="button" aria-label="Inspect #147 Office of the Mayor: The bond is expected to be on the June 2026 ballot and is being advanced from 2028 to 2026 to address urgent seismic needs.">
                 <td class="table-entity-cell">
                   <div class="entity-headline-row">
                     <span class="table-entity-name">Office of the Mayor</span>
@@ -4515,7 +4383,7 @@
                   <span class="table-card-action">Inspect &rarr;</span>
                 </td>
               </tr>
-              <tr class="promise-row paged-row hidden-page-row" id="promise-R3-6358923c2f-1" data-promise-id="R3-6358923c2f-1" tabindex="0" role="button" aria-label="Inspect #152 San Francisco Fire Department: The department plans to receive 1,100 sets of non-PFAS turnout gear, one set for every frontline suppression member, by December 31, 2025.">
+              <tr class="promise-row paged-row hidden-page-row" id="promise-R3-6358923c2f-1" data-promise-id="R3-6358923c2f-1" tabindex="0" role="button" aria-label="Inspect #148 San Francisco Fire Department: The department plans to receive 1,100 sets of non-PFAS turnout gear, one set for every frontline suppression member, by December 31, 2025.">
                 <td class="table-entity-cell">
                   <div class="entity-headline-row">
                     <span class="table-entity-name">San Francisco Fire Department</span>
@@ -4541,7 +4409,7 @@
                   <span class="table-card-action">Inspect &rarr;</span>
                 </td>
               </tr>
-              <tr class="promise-row paged-row hidden-page-row" id="promise-R3-a51f7c79f2-1" data-promise-id="R3-a51f7c79f2-1" tabindex="0" role="button" aria-label="Inspect #153 San Francisco Municipal Transportation Agency: The agency is currently working on a data-driven proactive traffic calming program that delivers the greatest safety benefits and aims to have it impl…">
+              <tr class="promise-row paged-row hidden-page-row" id="promise-R3-a51f7c79f2-1" data-promise-id="R3-a51f7c79f2-1" tabindex="0" role="button" aria-label="Inspect #149 San Francisco Municipal Transportation Agency: The agency is currently working on a data-driven proactive traffic calming program that delivers the greatest safety benefits and aims to have it impl…">
                 <td class="table-entity-cell">
                   <div class="entity-headline-row">
                     <span class="table-entity-name">San Francisco Municipal Transportation Agency</span>
@@ -4567,7 +4435,7 @@
                   <span class="table-card-action">Inspect &rarr;</span>
                 </td>
               </tr>
-              <tr class="promise-row paged-row hidden-page-row" id="promise-R3-0a1dd8db5e-2" data-promise-id="R3-0a1dd8db5e-2" tabindex="0" role="button" aria-label="Inspect #154 San Francisco Arts Commission: She noted the artwork is currently scheduled to be installed in spring of 2024 with the terminal opening to the public in Summer 2024.">
+              <tr class="promise-row paged-row hidden-page-row" id="promise-R3-0a1dd8db5e-2" data-promise-id="R3-0a1dd8db5e-2" tabindex="0" role="button" aria-label="Inspect #150 San Francisco Arts Commission: She noted the artwork is currently scheduled to be installed in spring of 2024 with the terminal opening to the public in Summer 2024.">
                 <td class="table-entity-cell">
                   <div class="entity-headline-row">
                     <span class="table-entity-name">San Francisco Arts Commission</span>
@@ -4593,7 +4461,7 @@
                   <span class="table-card-action">Inspect &rarr;</span>
                 </td>
               </tr>
-              <tr class="promise-row paged-row hidden-page-row" id="promise-R3-ca50dfee8e-1" data-promise-id="R3-ca50dfee8e-1" tabindex="0" role="button" aria-label="Inspect #155 Mayor's Office of Housing and Community Development: It is anticipated that 78 Haight will be move-in ready by late 2023.">
+              <tr class="promise-row paged-row hidden-page-row" id="promise-R3-ca50dfee8e-1" data-promise-id="R3-ca50dfee8e-1" tabindex="0" role="button" aria-label="Inspect #151 Mayor's Office of Housing and Community Development: It is anticipated that 78 Haight will be move-in ready by late 2023.">
                 <td class="table-entity-cell">
                   <div class="entity-headline-row">
                     <span class="table-entity-name">Mayor's Office of Housing and Community Development</span>
@@ -4619,7 +4487,7 @@
                   <span class="table-card-action">Inspect &rarr;</span>
                 </td>
               </tr>
-              <tr class="promise-row paged-row hidden-page-row" id="promise-R3-c33ab68592-2" data-promise-id="R3-c33ab68592-2" tabindex="0" role="button" aria-label="Inspect #156 Mayor's Office of Housing and Community Development: Third issuance expenditure schedule is largely driven by $25M allocation to educator housing at 43rd &amp; Irving now expected to begin construction in th…">
+              <tr class="promise-row paged-row hidden-page-row" id="promise-R3-c33ab68592-2" data-promise-id="R3-c33ab68592-2" tabindex="0" role="button" aria-label="Inspect #152 Mayor's Office of Housing and Community Development: Third issuance expenditure schedule is largely driven by $25M allocation to educator housing at 43rd &amp; Irving now expected to begin construction in th…">
                 <td class="table-entity-cell">
                   <div class="entity-headline-row">
                     <span class="table-entity-name">Mayor's Office of Housing and Community Development</span>
@@ -4645,7 +4513,7 @@
                   <span class="table-card-action">Inspect &rarr;</span>
                 </td>
               </tr>
-              <tr class="promise-row paged-row hidden-page-row" id="promise-R3-50e2015917-1" data-promise-id="R3-50e2015917-1" tabindex="0" role="button" aria-label="Inspect #157 San Francisco International Airport: Following Board approval, the Airport’s Director of Revenue Development &amp; Management, Cheryl Nashir, expects ProperFood SFO Airport will begin its est…">
+              <tr class="promise-row paged-row hidden-page-row" id="promise-R3-50e2015917-1" data-promise-id="R3-50e2015917-1" tabindex="0" role="button" aria-label="Inspect #153 San Francisco International Airport: Following Board approval, the Airport’s Director of Revenue Development &amp; Management, Cheryl Nashir, expects ProperFood SFO Airport will begin its est…">
                 <td class="table-entity-cell">
                   <div class="entity-headline-row">
                     <span class="table-entity-name">San Francisco International Airport</span>
@@ -4671,7 +4539,7 @@
                   <span class="table-card-action">Inspect &rarr;</span>
                 </td>
               </tr>
-              <tr class="promise-row paged-row hidden-page-row" id="promise-R3-3b5fab3a63-1" data-promise-id="R3-3b5fab3a63-1" tabindex="0" role="button" aria-label="Inspect #158 Mayor's Office of Housing and Community Development: Once completed in late 2021, 1064 Mission will also house the City’s new Homeless Services Center, including the San Francisco Homeless Outreach Team,…">
+              <tr class="promise-row paged-row hidden-page-row" id="promise-R3-3b5fab3a63-1" data-promise-id="R3-3b5fab3a63-1" tabindex="0" role="button" aria-label="Inspect #154 Mayor's Office of Housing and Community Development: Once completed in late 2021, 1064 Mission will also house the City’s new Homeless Services Center, including the San Francisco Homeless Outreach Team,…">
                 <td class="table-entity-cell">
                   <div class="entity-headline-row">
                     <span class="table-entity-name">Mayor's Office of Housing and Community Development</span>
@@ -4697,7 +4565,7 @@
                   <span class="table-card-action">Inspect &rarr;</span>
                 </td>
               </tr>
-              <tr class="promise-row paged-row hidden-page-row" id="promise-R3-6054cd932b-2" data-promise-id="R3-6054cd932b-2" tabindex="0" role="button" aria-label="Inspect #159 San Francisco Municipal Transportation Agency: By the end of 2019, we will have expanded the fleet by 68 additional vehicles.">
+              <tr class="promise-row paged-row hidden-page-row" id="promise-R3-6054cd932b-2" data-promise-id="R3-6054cd932b-2" tabindex="0" role="button" aria-label="Inspect #155 San Francisco Municipal Transportation Agency: By the end of 2019, we will have expanded the fleet by 68 additional vehicles.">
                 <td class="table-entity-cell">
                   <div class="entity-headline-row">
                     <span class="table-entity-name">San Francisco Municipal Transportation Agency</span>
@@ -4723,7 +4591,7 @@
                   <span class="table-card-action">Inspect &rarr;</span>
                 </td>
               </tr>
-              <tr class="promise-row paged-row hidden-page-row" id="promise-R3-b705703118-2" data-promise-id="R3-b705703118-2" tabindex="0" role="button" aria-label="Inspect #160 Port of San Francisco:  Four Port land parcels (Parcels A, B, F, and K) will be conveyed in 75‐year ground leases to developers (see Exhibit 6 below) and the ground lease p…">
+              <tr class="promise-row paged-row hidden-page-row" id="promise-R3-b705703118-2" data-promise-id="R3-b705703118-2" tabindex="0" role="button" aria-label="Inspect #156 Port of San Francisco:  Four Port land parcels (Parcels A, B, F, and K) will be conveyed in 75‐year ground leases to developers (see Exhibit 6 below) and the ground lease p…">
                 <td class="table-entity-cell">
                   <div class="entity-headline-row">
                     <span class="table-entity-name">Port of San Francisco</span>
@@ -4749,7 +4617,7 @@
                   <span class="table-card-action">Inspect &rarr;</span>
                 </td>
               </tr>
-              <tr class="promise-row paged-row hidden-page-row" id="promise-R3-43ae667868-1" data-promise-id="R3-43ae667868-1" tabindex="0" role="button" aria-label="Inspect #161 San Francisco Unified School District: It will open for Pre-K, TK, and Kindergarten students on the first day of the new school year, August 17, 2026, and grow to a 550-student elementary s…">
+              <tr class="promise-row paged-row hidden-page-row" id="promise-R3-43ae667868-1" data-promise-id="R3-43ae667868-1" tabindex="0" role="button" aria-label="Inspect #157 San Francisco Unified School District: It will open for Pre-K, TK, and Kindergarten students on the first day of the new school year, August 17, 2026, and grow to a 550-student elementary s…">
                 <td class="table-entity-cell">
                   <div class="entity-headline-row">
                     <span class="table-entity-name">San Francisco Unified School District</span>
@@ -4775,7 +4643,7 @@
                   <span class="table-card-action">Inspect &rarr;</span>
                 </td>
               </tr>
-              <tr class="promise-row paged-row hidden-page-row" id="promise-R3-a58ebf362c-1" data-promise-id="R3-a58ebf362c-1" tabindex="0" role="button" aria-label="Inspect #162 San Francisco Department of Public Health: From 2026 to 2030, an additional 200 beds will be opened to further strengthen the continuum of care and enhance access to critical services.">
+              <tr class="promise-row paged-row hidden-page-row" id="promise-R3-a58ebf362c-1" data-promise-id="R3-a58ebf362c-1" tabindex="0" role="button" aria-label="Inspect #158 San Francisco Department of Public Health: From 2026 to 2030, an additional 200 beds will be opened to further strengthen the continuum of care and enhance access to critical services.">
                 <td class="table-entity-cell">
                   <div class="entity-headline-row">
                     <span class="table-entity-name">San Francisco Department of Public Health</span>
@@ -4801,7 +4669,7 @@
                   <span class="table-card-action">Inspect &rarr;</span>
                 </td>
               </tr>
-              <tr class="promise-row paged-row hidden-page-row" id="promise-R3-d91603e6dc-1" data-promise-id="R3-d91603e6dc-1" tabindex="0" role="button" aria-label="Inspect #163 Mayor's Office of Housing and Community Development: Construction at 2970 16th Street is expected to be completed in late 2027, with full occupancy expected by mid-2028.">
+              <tr class="promise-row paged-row hidden-page-row" id="promise-R3-d91603e6dc-1" data-promise-id="R3-d91603e6dc-1" tabindex="0" role="button" aria-label="Inspect #159 Mayor's Office of Housing and Community Development: Construction at 2970 16th Street is expected to be completed in late 2027, with full occupancy expected by mid-2028.">
                 <td class="table-entity-cell">
                   <div class="entity-headline-row">
                     <span class="table-entity-name">Mayor's Office of Housing and Community Development</span>
@@ -4827,7 +4695,7 @@
                   <span class="table-card-action">Inspect &rarr;</span>
                 </td>
               </tr>
-              <tr class="promise-row paged-row hidden-page-row" id="promise-R3-a51f7c79f2-2" data-promise-id="R3-a51f7c79f2-2" tabindex="0" role="button" aria-label="Inspect #164 SFMTA: Looking ahead, this data will be compiled into a single dashboard location by December 2025.">
+              <tr class="promise-row paged-row hidden-page-row" id="promise-R3-a51f7c79f2-2" data-promise-id="R3-a51f7c79f2-2" tabindex="0" role="button" aria-label="Inspect #160 SFMTA: Looking ahead, this data will be compiled into a single dashboard location by December 2025.">
                 <td class="table-entity-cell">
                   <div class="entity-headline-row">
                     <span class="table-entity-name">SFMTA</span>
@@ -4853,7 +4721,7 @@
                   <span class="table-card-action">Inspect &rarr;</span>
                 </td>
               </tr>
-              <tr class="promise-row paged-row hidden-page-row" id="promise-R3-4f23bff21f-1" data-promise-id="R3-4f23bff21f-1" tabindex="0" role="button" aria-label="Inspect #165 Office of the Mayor: Long-Term Hiring Goals*: Create funding to hire 220 new officers in the next two years, with an initial goal of reaching at least 1,800 sworn officers…">
+              <tr class="promise-row paged-row hidden-page-row" id="promise-R3-4f23bff21f-1" data-promise-id="R3-4f23bff21f-1" tabindex="0" role="button" aria-label="Inspect #161 Office of the Mayor: Long-Term Hiring Goals*: Create funding to hire 220 new officers in the next two years, with an initial goal of reaching at least 1,800 sworn officers…">
                 <td class="table-entity-cell">
                   <div class="entity-headline-row">
                     <span class="table-entity-name">Office of the Mayor</span>
@@ -4879,7 +4747,7 @@
                   <span class="table-card-action">Inspect &rarr;</span>
                 </td>
               </tr>
-              <tr class="promise-row paged-row hidden-page-row" id="promise-R3-66a7af5d03-2" data-promise-id="R3-66a7af5d03-2" tabindex="0" role="button" aria-label="Inspect #166 San Francisco Public Works: Seismic Hose Tower Removal at Fire Station 15: Bidding is currently anticipated to commence by mid-2023 with a target construction start date by late …">
+              <tr class="promise-row paged-row hidden-page-row" id="promise-R3-66a7af5d03-2" data-promise-id="R3-66a7af5d03-2" tabindex="0" role="button" aria-label="Inspect #162 San Francisco Public Works: Seismic Hose Tower Removal at Fire Station 15: Bidding is currently anticipated to commence by mid-2023 with a target construction start date by late …">
                 <td class="table-entity-cell">
                   <div class="entity-headline-row">
                     <span class="table-entity-name">San Francisco Public Works</span>
@@ -4905,7 +4773,7 @@
                   <span class="table-card-action">Inspect &rarr;</span>
                 </td>
               </tr>
-              <tr class="promise-row paged-row hidden-page-row" id="promise-R3-6a0e39fcfd-1" data-promise-id="R3-6a0e39fcfd-1" tabindex="0" role="button" aria-label="Inspect #167 San Francisco Unified School District: SFUSD is working with design-build team McCarthy Building Companies, Inc. and DLR Group to deliver the new school project, which is anticipated to ope…">
+              <tr class="promise-row paged-row hidden-page-row" id="promise-R3-6a0e39fcfd-1" data-promise-id="R3-6a0e39fcfd-1" tabindex="0" role="button" aria-label="Inspect #163 San Francisco Unified School District: SFUSD is working with design-build team McCarthy Building Companies, Inc. and DLR Group to deliver the new school project, which is anticipated to ope…">
                 <td class="table-entity-cell">
                   <div class="entity-headline-row">
                     <span class="table-entity-name">San Francisco Unified School District</span>
@@ -4931,7 +4799,7 @@
                   <span class="table-card-action">Inspect &rarr;</span>
                 </td>
               </tr>
-              <tr class="promise-row paged-row hidden-page-row" id="promise-R3-eace4dc256-2" data-promise-id="R3-eace4dc256-2" tabindex="0" role="button" aria-label="Inspect #168 Mayor's Office of Housing and Community Development: These shovel-ready projects are expected to begin construction in early 2023.">
+              <tr class="promise-row paged-row hidden-page-row" id="promise-R3-eace4dc256-2" data-promise-id="R3-eace4dc256-2" tabindex="0" role="button" aria-label="Inspect #164 Mayor's Office of Housing and Community Development: These shovel-ready projects are expected to begin construction in early 2023.">
                 <td class="table-entity-cell">
                   <div class="entity-headline-row">
                     <span class="table-entity-name">Mayor's Office of Housing and Community Development</span>
@@ -4957,7 +4825,7 @@
                   <span class="table-card-action">Inspect &rarr;</span>
                 </td>
               </tr>
-              <tr class="promise-row paged-row hidden-page-row" id="promise-R3-c3f8f2b9bf-1" data-promise-id="R3-c3f8f2b9bf-1" tabindex="0" role="button" aria-label="Inspect #169 San Francisco Department of Public Health: Victoria’s House is scheduled to open and begin receiving clients on August 8, 2022.">
+              <tr class="promise-row paged-row hidden-page-row" id="promise-R3-c3f8f2b9bf-1" data-promise-id="R3-c3f8f2b9bf-1" tabindex="0" role="button" aria-label="Inspect #165 San Francisco Department of Public Health: Victoria’s House is scheduled to open and begin receiving clients on August 8, 2022.">
                 <td class="table-entity-cell">
                   <div class="entity-headline-row">
                     <span class="table-entity-name">San Francisco Department of Public Health</span>
@@ -4983,7 +4851,7 @@
                   <span class="table-card-action">Inspect &rarr;</span>
                 </td>
               </tr>
-              <tr class="promise-row paged-row hidden-page-row" id="promise-R3-4108de94ac-1" data-promise-id="R3-4108de94ac-1" tabindex="0" role="button" aria-label="Inspect #170 Mayor's Office of Housing and Community Development: Potrero’s first vertical development, 1101 Connecticut (Block X), is complete and fully leased; Block B, with approximately 157 units, is in predevelo…">
+              <tr class="promise-row paged-row hidden-page-row" id="promise-R3-4108de94ac-1" data-promise-id="R3-4108de94ac-1" tabindex="0" role="button" aria-label="Inspect #166 Mayor's Office of Housing and Community Development: Potrero’s first vertical development, 1101 Connecticut (Block X), is complete and fully leased; Block B, with approximately 157 units, is in predevelo…">
                 <td class="table-entity-cell">
                   <div class="entity-headline-row">
                     <span class="table-entity-name">Mayor's Office of Housing and Community Development</span>
@@ -5009,7 +4877,7 @@
                   <span class="table-card-action">Inspect &rarr;</span>
                 </td>
               </tr>
-              <tr class="promise-row paged-row hidden-page-row" id="promise-R3-b6f198d745-2" data-promise-id="R3-b6f198d745-2" tabindex="0" role="button" aria-label="Inspect #171 Mayor's Office of Housing and Community Development: Construction is expected to start in 2023.">
+              <tr class="promise-row paged-row hidden-page-row" id="promise-R3-b6f198d745-2" data-promise-id="R3-b6f198d745-2" tabindex="0" role="button" aria-label="Inspect #167 Mayor's Office of Housing and Community Development: Construction is expected to start in 2023.">
                 <td class="table-entity-cell">
                   <div class="entity-headline-row">
                     <span class="table-entity-name">Mayor's Office of Housing and Community Development</span>
@@ -5133,7 +5001,7 @@
             Show 10 more
           </button>
           <button type="button" class="btn-pagination-tertiary" id="btn-show-all">
-            Show all 171
+            Show all 167
           </button>
         </div>
 
@@ -5410,7 +5278,7 @@
       <section class="viz-section" id="visualizations" aria-label="Coverage visualizations">
         <div class="section-heading-group">
           <h2>Coverage at a glance</h2>
-          <p class="section-lead">Every chart is computed from the exported dataset — <span id="viz-total" class="font-mono">171</span> tracked commitments — so the tallies reconcile with the explore table above. Source-type coverage shows where discovery is concentrated, and timeline gaps show where it thins.</p>
+          <p class="section-lead">Every chart is computed from the exported dataset — <span id="viz-total" class="font-mono">167</span> tracked commitments — so the tallies reconcile with the explore table above. Source-type coverage shows where discovery is concentrated, and timeline gaps show where it thins.</p>
         </div>
         <div class="viz-grid">
           <article class="viz-card">
@@ -5453,8 +5321,7 @@
           <select id="run-select" class="run-select" aria-label="Choose a commitment to inspect through the verification pipeline">
             <option value="P02" selected>#01 &middot; 24/7 Crisis Center</option>
             <option value="P05">#02 &middot; 1,500 Shelter Beds</option>
-            <option value="SFO-01">#03 &middot; Runway 28L Reopening</option>
-            <option value="P06">#18 &middot; Vision Zero</option>
+            <option value="P06">#14 &middot; Vision Zero</option>
           </select>
           <div class="pipeline-btn-group">
             <button type="button" class="btn-play-action btn-primary-contextual" id="btn-step-next" aria-label="Pause or resume walkthrough">
@@ -5553,7 +5420,7 @@
           <h2>Methodology and limitations</h2>
         </div>
         <ul class="methodology-list">
-          <li><strong>Small, curated sample.</strong> The 171 commitments were selected from sources that could be saved and hashed. They are not a census of every promise made in San Francisco, so the Kept and Broken shares should not be read as a city-wide success rate.</li>
+          <li><strong>Small, curated sample.</strong> The 167 commitments were selected from sources that could be saved and hashed. They are not a census of every promise made in San Francisco, so the Kept and Broken shares should not be read as a city-wide success rate.</li>
           <li><strong>Evidence-limited.</strong> A verdict reflects the saved sources available at the time. Missing documentation leads to Undecided, not Broken.</li>
           <li><strong>Dated.</strong> Each record shows when the promise was made and when its checks last ran. The dataset was last checked on <span id="methodology-last-checked">Nov 25, 2026</span>.</li>
         </ul>
@@ -5820,6 +5687,6 @@
   </div>
 
   <!-- Scripts -->
-  <script src="app.js?v=1ea32467"></script>
+  <script src="app.js?v=49faaa6c"></script>
 </body>
 </html>

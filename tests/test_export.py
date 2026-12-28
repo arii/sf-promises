@@ -540,7 +540,7 @@ class CandidateExportTests(unittest.TestCase):
         self.assertEqual(meta.get("sqlite_file"), "promises.db")
 
         # 11. Featured stories configuration integrity
-        featured_ids = ["P02", "SFO-01", "P05", "P06", "P37", "P10"]
+        featured_ids = ["P02", "P05", "P06", "P37", "P10"]
         p_map = {p.get("promise_id"): p for p in promises}
         q_ids = {q.get("quarantine_id") for q in data.get("quarantined", [])}
         for fid in featured_ids:
