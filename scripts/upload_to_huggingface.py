@@ -192,6 +192,8 @@ with open(os.path.join(STAGING_DIR, "promises.json"), "w", encoding="utf-8") as 
     json.dump(promises, f, indent=2)
 
 # 4. Generate data_summary.json
+VERDICT_STATES = ("kept", "delayed_or_partial", "in_progress", "broken", "undecided",
+                  "kept_then_reversed")
 verdict_counts = Counter(p.get("verdict") for p in promises)
 cat_l1_counts = Counter(p.get("category_l1") for p in promises)
 neighborhood_counts = Counter(p.get("neighborhood_canonical") for p in promises)
@@ -210,14 +212,9 @@ data_summary = {
     "total_verified_commitments": len(promises),
     "total_quarantined_records": len(quarantined),
     "verdict_distribution": {
-        "kept": verdict_counts.get("kept", 0),
-        "in_progress": verdict_counts.get("in_progress", 0),
-        "broken": verdict_counts.get("broken", 0),
-        "undecided": verdict_counts.get("undecided", 0),
-        "kept_percentage": round((verdict_counts.get("kept", 0) / len(promises)) * 100, 1),
-        "in_progress_percentage": round((verdict_counts.get("in_progress", 0) / len(promises)) * 100, 1),
-        "broken_percentage": round((verdict_counts.get("broken", 0) / len(promises)) * 100, 1),
-        "undecided_percentage": round((verdict_counts.get("undecided", 0) / len(promises)) * 100, 1)
+        **{state: verdict_counts.get(state, 0) for state in VERDICT_STATES},
+        **{f"{state}_percentage": round(verdict_counts.get(state, 0) / len(promises) * 100, 1)
+           for state in VERDICT_STATES},
     },
     "category_l1_breakdown": dict(cat_l1_counts.most_common()),
     "canonical_neighborhood_breakdown": dict(neighborhood_counts.most_common()),
@@ -621,7 +618,7 @@ Every Hugging Face Dataset Viewer configuration reads from an isolated split pat
 | Config Name | Split Path | Rows | Columns | Description |
 |---|---|---|---|---|
 | `default` / `commitments` | `data/commitments/train.csv` | @ROWS@ | @COLS@ | Primary enriched tabular ledger with precision flags, missingness semantics, geo scope/centroids, evidence counts, and check exception flags |
-| `standardized_16col` | `data/standardized_16col/train.csv` | @LEGACY@ | 16 | The first @LEGACY@ commitments in a standardized master schema (`sf_promises_master.csv`) for cross-city comparisons |
+| `standardized_16col` | `data/standardized_16col/train.csv` | @ROWS@ | 16 | All @ROWS@ commitments in a standardized master schema (`sf_promises_master.csv`) for cross-city comparisons |
 | `quarantined` | `data/quarantined/train.csv` | @QUARANTINED@ | 10 | Registry of planted tests and rejected claims stopped before publishing |
 | `intake_ledger` | `data/intake_ledger/train.csv` | @INTAKE_ROWS@ | @INTAKE_COLS@ | Outcome-blind stratified sourcing register across 10 pillars and all 11 supervisor districts |
 
@@ -841,7 +838,7 @@ if os.path.exists(intake_csv):
 
 expected_splits = {
     "data/commitments/train.csv": (len(promises), len(csv_fields)),
-    "data/standardized_16col/train.csv": (master_rows, 16),
+    "data/standardized_16col/train.csv": (len(promises), 16),
     "data/quarantined/train.csv": (len(quarantined), len(q_fields)),
     "data/intake_ledger/train.csv": (intake_rows_count, intake_cols),
 }
