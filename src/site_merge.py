@@ -416,6 +416,17 @@ def _evidence_summaries(item, contradictory):
     }
 
 
+def _outcome_bundles(item, contradictory):
+    """The record's own outcome and status quotes, filed on the side they support,
+    so the site's evidence panel is not empty when the ledger has evidence."""
+    claims = [{"quote": e["verbatim_quote"], "source_url": e["url"]}
+              for e in item["evidence"] if e["phase"] != "ORIGIN"]
+    if not claims:
+        return {}
+    return {"kept": {"claims": [] if contradictory else claims},
+            "broken": {"claims": claims if contradictory else []}}
+
+
 def _display_text(item):
     origin = item["origin"]
     quote = origin["verbatim_quote"]
@@ -577,7 +588,7 @@ def build_record(item, *, promise_id, rank, entity_count):
         "source_hash": origin["content_sha256"],
         "source_type": TIER_SOURCE_TYPE[origin["source_tier"]],
         "source_tier": _source_tier_label(origin["url"]),
-        "fetched_at": None,
+        "fetched_at": origin["ingested_at"],
         "verbatim_quote": origin["verbatim_quote"],
         "title": f"{promise['entity_name']} Commitment",
         "document_title": f"{promise['entity_name']} Commitment",
@@ -586,7 +597,7 @@ def build_record(item, *, promise_id, rank, entity_count):
             "measurable": item["relevance"]["measurable"], "sf": item["relevance"]["sf_relevant"],
             "interesting": item["relevance"]["interesting"],
         },
-        "advocate_bundles": {},
+        "advocate_bundles": _outcome_bundles(item, contradictory),
         "checks": checks,
         "all_checks_passed": not failed,
         "failed_check_count": len(failed),
