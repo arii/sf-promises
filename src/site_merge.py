@@ -204,7 +204,9 @@ def _load_promise(conn, promise, source_root, today):
         if failures:
             return None, "evidence_unverified:" + ",".join(failures)
         published = coerce_evidence_date(item["published_date"])
-        if published is None or published > today:
+        # A status page (a construction advisory, a project page) often has no date.
+        undated_status = item["phase"] == "STATUS" and item["published_date"] is None
+        if not undated_status and (published is None or published > today):
             return None, "evidence_date_invalid"
         rebased.append({**item, "_file": path.name, "_published": published,
                         "_saved_path": str(path)})
@@ -232,6 +234,20 @@ def _load_promise(conn, promise, source_root, today):
         except (ValueError, KeyError, TypeError):
             return None, "promise_date_basis_invalid"
 
+    # A reviewer records when the source gives only a year ("opens in 2027"), so
+    # the stored December 31 is a sort bound and the site shows the year instead.
+    deadline_basis = None
+    deadline_rows = [v for v in verifications if v["check_type"] == "deadline_basis"]
+    if deadline_rows:
+        try:
+            detail = json.loads(deadline_rows[-1]["reason"])
+            display = str(detail["display"]).strip()
+            if detail["precision"] != "year" or str(deadline.year) not in display:
+                raise ValueError
+            deadline_basis = {"precision": "year", "display": display}
+        except (ValueError, KeyError, TypeError, AttributeError):
+            return None, "deadline_basis_invalid"
+
     problem = _verdict_support_problem(latest["verdict"], rebased, verifications, promised, deadline)
     if problem:
         return None, problem
@@ -239,14 +255,14 @@ def _load_promise(conn, promise, source_root, today):
         "promise": promise, "verdicts": ordered, "latest": latest, "relevance": relevance,
         "evidence": rebased, "origin": origin, "basis": basis,
         "verifications": verifications, "promised": promised, "deadline": deadline,
-        "outcome_basis": outcome_basis,
+        "outcome_basis": outcome_basis, "deadline_basis": deadline_basis,
     }, None
 
 
 def _verdict_support_problem(verdict, evidence, verifications, promised, deadline):
     """Return a rejection reason unless the evidence and verifier rows support the verdict."""
     phases = {e["phase"] for e in evidence
-              if e["phase"] != "ORIGIN" and e["_published"] > promised}
+              if e["phase"] in ("DELIVERY", "SURVIVAL") and e["_published"] > promised}
     for phase in REQUIRED_PHASES.get(verdict, ()):
         if phase not in phases:
             return ("verdict_unsupported:no_contrary_evidence" if verdict == "BROKEN"
@@ -458,6 +474,7 @@ def build_record(item, *, promise_id, rank, entity_count):
     # and precision "not_applicable", display "No fixed deadline".
     open_ended = deadline is None
     outcome_basis = _outcome_basis_field(item["outcome_basis"], open_ended)
+    deadline_basis = item.get("deadline_basis") or {}
 
     history = [{"verdict": VERDICT_MAP[v["verdict"]], "decided_at": v["decided_at"],
                 "reason": v["reason"]} for v in item["verdicts"]]
@@ -532,11 +549,13 @@ def build_record(item, *, promise_id, rank, entity_count):
         "deadline_date": deadline,
         "completion_date": None,
         "promise_date_precision": "day",
-        "due_date_precision": "not_applicable" if open_ended else "day",
+        "due_date_precision": ("not_applicable" if open_ended
+                               else deadline_basis.get("precision", "day")),
         "completion_date_precision": "not_recorded",
         "promised_date_display": _format_date(promised) or "Not recorded",
         "due_date_display": ("No fixed deadline" if open_ended
-                             else _format_date(deadline) or "Not recorded"),
+                             else deadline_basis.get("display")
+                             or _format_date(deadline) or "Not recorded"),
         "due_date_status": "not_applicable" if open_ended else "present",
         "completion_date_status": (
             "not_yet_known" if verdict in ("in_progress", "undecided")
@@ -578,6 +597,7 @@ def build_record(item, *, promise_id, rank, entity_count):
             "phase": e["phase"], "source_tier": e["source_tier"], "url": e["url"],
             "published_date": e["published_date"], "source_hash": e["content_sha256"],
             "source_file_path": e["_file"], "quote": e["verbatim_quote"],
+            **({"fetched_at": e["ingested_at"]} if e["phase"] == "STATUS" else {}),
         } for e in item["evidence"]],
         "has_contradictory_evidence": contradictory,
         **_evidence_summaries(item, contradictory),

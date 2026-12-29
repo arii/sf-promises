@@ -36,7 +36,8 @@ CREATE TABLE IF NOT EXISTS promises (
 CREATE TABLE IF NOT EXISTS evidence_ledger (
     evidence_id INTEGER PRIMARY KEY,
     promise_id TEXT NOT NULL REFERENCES candidates(promise_id),
-    phase TEXT NOT NULL CHECK (phase IN ('ORIGIN', 'DELIVERY', 'SURVIVAL')),
+    -- STATUS: a reviewed progress source for a promise that is not yet due.
+    phase TEXT NOT NULL CHECK (phase IN ('ORIGIN', 'DELIVERY', 'SURVIVAL', 'STATUS')),
     source_tier TEXT NOT NULL CHECK (source_tier IN ('TIER1_GOV', 'TIER2_NEWS', 'TIER3_CANARY')),
     url TEXT NOT NULL,
     published_date TEXT,

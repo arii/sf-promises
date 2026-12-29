@@ -25576,7 +25576,7 @@
       "promise_text": "The AirTrain station currently serving Terminal 3 will close until the new facility opens in 2027.",
       "promise_text_expanded": false,
       "entity": "San Francisco International Airport",
-      "role": "Airport operator",
+      "role": null,
       "entity_type": "city_department",
       "entity_type_legacy": "City Agency",
       "sector": "Transit & Streets",
@@ -25612,11 +25612,11 @@
       "factual_outcome": "The October 30, 2025 SFO release commits to the replacement Terminal 3 AirTrain facility opening in 2027. The current SFO construction advisory still reports the station closed pending the new facility. In progress, not delivered. The source specifies a year, not December 31.",
       "source_id": "S795fc9f3b478",
       "source_url": "https://www.flysfo.com/about/media/press-releases/sfo-outlines-changes-coming-next-phase-terminal-3-west-project",
-      "source_file_path": "discovery-batch-1-evidence.json#R3-702dcfdd28-1",
-      "source_hash": "e885d4a3447fcd865d84172649b224eb1391f36444ebef73240a27d4fb94d61f",
+      "source_file_path": "795fc9f3b478597b057de1e3258af549bcce99b6dc0306433b69ac953dbc73bd.md",
+      "source_hash": "795fc9f3b478597b057de1e3258af549bcce99b6dc0306433b69ac953dbc73bd",
       "source_type": "official_record",
       "source_tier": "Official",
-      "fetched_at": "2026-11-25T03:20:00.941372+00:00",
+      "fetched_at": null,
       "verbatim_quote": "The AirTrain station currently serving Terminal 3 will close until the new facility opens in 2027.",
       "title": "SFO Terminal 3 AirTrain station",
       "document_title": "San Francisco International Airport Commitment",
@@ -25627,41 +25627,37 @@
         "sf": 2,
         "interesting": 2
       },
-      "advocate_bundles": {
-        "kept": {
-          "claims": [
-            {
-              "quote": "The AirTrain station currently serving Terminal 3 is closed until the new facility opens in 2027.",
-              "source_url": "https://www.flysfo.com/flight-info/alerts-advisories/terminal-3-construction-closures-passenger-impacts"
-            }
-          ],
-          "note": "Progress evidence, not proof of completed delivery."
-        },
-        "broken": {
-          "claims": [],
-          "note": "No conclusion of delivery failure; target remains in the future."
-        }
-      },
+      "advocate_bundles": {},
       "checks": [
         {
           "check": "authenticity_domain",
           "passed": true,
-          "reason": "City or airport official origin domain independently fetched."
+          "reason": "Source domain and tier re-screened at export."
         },
         {
           "check": "authenticity_hash",
           "passed": true,
-          "reason": "Fresh capture SHA-256 independently recomputed; receipt retains captured text. Earlier archive not accessible."
+          "reason": "SHA-256 of every cited saved source re-computed at export and matched."
         },
         {
           "check": "accuracy_quote",
           "passed": true,
-          "reason": "Origin quote re-found in fresh captured source text."
+          "reason": "Every cited quote found verbatim in the saved source text at export."
         },
         {
           "check": "accuracy_date",
           "passed": true,
-          "reason": "Origin publication date confirmed. Deadline is year precision, not a promised December 31."
+          "reason": "Origin publication date is consistent with the promise date and deadline."
+        },
+        {
+          "check": "verdict_evidence",
+          "passed": true,
+          "reason": "Evidence phases required by the verdict are present: none beyond the origin."
+        },
+        {
+          "check": "independent_verifier",
+          "passed": true,
+          "reason": "A passed independent verifier row is recorded for this promise."
         }
       ],
       "all_checks_passed": true,
@@ -25670,28 +25666,62 @@
       "verdict_history": [
         {
           "verdict": "in_progress",
+          "decided_at": "2026-11-25T01:20:26.992931+00:00",
+          "reason": "SFO release dated October 30, 2025 states the Terminal 3 AirTrain station will close until the new facility opens in 2027. SFO is the entity and the source names no neighborhood. No delivery or survival sentence supplied."
+        },
+        {
+          "verdict": "in_progress",
           "decided_at": "2026-11-25T03:20:00.941372+00:00",
           "reason": "The October 30, 2025 SFO release commits to the replacement Terminal 3 AirTrain facility opening in 2027. The current SFO construction advisory still reports the station closed pending the new facility. In progress, not delivered. The source specifies a year, not December 31."
         }
       ],
       "verification_history": [
         {
-          "check": "authenticity_domain",
+          "check": "advocate_kept",
+          "passed": true,
+          "checked_at": "2026-11-25T01:20:26.992931+00:00",
+          "model_id": "obvious-agent"
+        },
+        {
+          "check": "advocate_broken",
+          "passed": true,
+          "checked_at": "2026-11-25T01:20:26.992931+00:00",
+          "model_id": "obvious-agent"
+        },
+        {
+          "check": "origin_verifier",
+          "passed": true,
+          "checked_at": "2026-11-25T01:20:26.992931+00:00",
+          "model_id": "obvious-agent"
+        },
+        {
+          "check": "independent_verifier",
+          "passed": true,
+          "checked_at": "2026-11-25T01:20:26.992931+00:00",
+          "model_id": "obvious-agent"
+        },
+        {
+          "check": "promise_date_basis",
+          "passed": true,
+          "checked_at": "2026-11-25T01:20:26.992931+00:00"
+        },
+        {
+          "check": "preliminary_source",
+          "passed": true,
+          "checked_at": "2026-11-25T01:20:27.319509+00:00"
+        },
+        {
+          "check": "status_check",
           "passed": true,
           "checked_at": "2026-11-25T03:20:00.941372+00:00"
         },
         {
-          "check": "authenticity_hash",
+          "check": "outcome_basis",
           "passed": true,
           "checked_at": "2026-11-25T03:20:00.941372+00:00"
         },
         {
-          "check": "accuracy_quote",
-          "passed": true,
-          "checked_at": "2026-11-25T03:20:00.941372+00:00"
-        },
-        {
-          "check": "accuracy_date",
+          "check": "deadline_basis",
           "passed": true,
           "checked_at": "2026-11-25T03:20:00.941372+00:00"
         }
@@ -25702,25 +25732,25 @@
           "source_tier": "TIER1_GOV",
           "url": "https://www.flysfo.com/about/media/press-releases/sfo-outlines-changes-coming-next-phase-terminal-3-west-project",
           "published_date": "2025-10-30T17:26:39Z",
-          "source_hash": "e885d4a3447fcd865d84172649b224eb1391f36444ebef73240a27d4fb94d61f",
-          "source_file_path": "discovery-batch-1-evidence.json#R3-702dcfdd28-1",
+          "source_hash": "795fc9f3b478597b057de1e3258af549bcce99b6dc0306433b69ac953dbc73bd",
+          "source_file_path": "795fc9f3b478597b057de1e3258af549bcce99b6dc0306433b69ac953dbc73bd.md",
           "quote": "The AirTrain station currently serving Terminal 3 will close until the new facility opens in 2027."
         },
         {
           "phase": "STATUS",
-          "source_tier": "PROJECT_OWNER",
+          "source_tier": "TIER1_GOV",
           "url": "https://www.flysfo.com/flight-info/alerts-advisories/terminal-3-construction-closures-passenger-impacts",
           "published_date": null,
-          "fetched_at": "2026-11-25T03:20:00.941372+00:00",
           "source_hash": "11c23f8838bd6e2cb58e383d3bf0d2c43116e4e339db95b3abcf3c8441a33722",
-          "source_file_path": "discovery-batch-1-evidence.json#R3-702dcfdd28-1",
-          "quote": "The AirTrain station currently serving Terminal 3 is closed until the new facility opens in 2027."
+          "source_file_path": "11c23f8838bd6e2cb58e383d3bf0d2c43116e4e339db95b3abcf3c8441a33722.md",
+          "quote": "The AirTrain station currently serving Terminal 3 is closed until the new facility opens in 2027.",
+          "fetched_at": "2026-11-25T03:20:00.941372+00:00"
         }
       ],
       "has_contradictory_evidence": false,
-      "verdict_supporting_evidence_count": 2,
+      "verdict_supporting_evidence_count": 3,
       "verdict_contradicting_evidence_count": 0,
-      "affirming_evidence_count": 2,
+      "affirming_evidence_count": 3,
       "refuting_evidence_count": 0,
       "record_type": "promise",
       "impact_rank": 84,
@@ -25744,9 +25774,8 @@
       },
       "promise_date_basis": "stated",
       "promise_date_derived": false,
-      "promised_date_note": null,
-      "title_source": "editorial",
-      "review_id": "SOURCE-REVIEW-20261124-BATCH1"
+      "promised_date_note": "stated in the source",
+      "title_source": "editorial"
     },
     {
       "promise_id": "R3-18c0bf60c9-1",
@@ -28299,7 +28328,7 @@
       "promise_text": "The Bay Area women\u2019s professional soccer team, Bay FC, will soon break ground on a training facility on Treasure Island that will open in 2027.",
       "promise_text_expanded": false,
       "entity": "Bay FC",
-      "role": "Sports franchise",
+      "role": null,
       "entity_type": "sports_team",
       "entity_type_legacy": "Sports Franchise",
       "sector": "Sports, Culture & Retail",
@@ -28336,11 +28365,11 @@
       "factual_outcome": "The September 13, 2025 city announcement promises a Bay FC training facility on Treasure Island opening in 2027. Bay FC now documents September 2025 groundbreaking, May 2026 foundation work, June 2026 topping out and October 2026 pitch installation, with opening expected early 2027. In progress, not delivered. The original commitment specifies a year, not December 31.",
       "source_id": "Scdadcca5bcfe",
       "source_url": "https://www.sf.gov/news-mayor-lurie-cuts-ribbon-at-san-franciscos-newest-park-celebrates-activation-of-another-public-space",
-      "source_file_path": "discovery-batch-1-evidence.json#R3-d25b34d666-1",
-      "source_hash": "dbe26e42c523987842b7940f9f08130e6548b474f173d27dfcd53752f2fc5a66",
+      "source_file_path": "cdadcca5bcfe3b097101bd6082cc5b86bf98a2278e7acdd5cbe04efec204ae99.md",
+      "source_hash": "cdadcca5bcfe3b097101bd6082cc5b86bf98a2278e7acdd5cbe04efec204ae99",
       "source_type": "official_record",
       "source_tier": "Official",
-      "fetched_at": "2026-11-25T03:20:00.941372+00:00",
+      "fetched_at": null,
       "verbatim_quote": "The Bay Area women\u2019s professional soccer team, Bay FC, will soon break ground on a training facility on Treasure Island that will open in 2027.",
       "title": "Bay FC Treasure Island training facility",
       "document_title": "Bay FC Commitment",
@@ -28351,41 +28380,37 @@
         "sf": 2,
         "interesting": 2
       },
-      "advocate_bundles": {
-        "kept": {
-          "claims": [
-            {
-              "quote": "Bay FC began pitch installation, laying three training fields that will support daily training and player development.",
-              "source_url": "https://bayfc.com/lp/performance-center/"
-            }
-          ],
-          "note": "Progress evidence, not proof of completed delivery."
-        },
-        "broken": {
-          "claims": [],
-          "note": "No conclusion of delivery failure; target remains in the future."
-        }
-      },
+      "advocate_bundles": {},
       "checks": [
         {
           "check": "authenticity_domain",
           "passed": true,
-          "reason": "City or airport official origin domain independently fetched."
+          "reason": "Source domain and tier re-screened at export."
         },
         {
           "check": "authenticity_hash",
           "passed": true,
-          "reason": "Fresh capture SHA-256 independently recomputed; receipt retains captured text. Earlier archive not accessible."
+          "reason": "SHA-256 of every cited saved source re-computed at export and matched."
         },
         {
           "check": "accuracy_quote",
           "passed": true,
-          "reason": "Origin quote re-found in fresh captured source text."
+          "reason": "Every cited quote found verbatim in the saved source text at export."
         },
         {
           "check": "accuracy_date",
           "passed": true,
-          "reason": "Origin publication date confirmed. Deadline is year precision, not a promised December 31."
+          "reason": "Origin publication date is consistent with the promise date and deadline."
+        },
+        {
+          "check": "verdict_evidence",
+          "passed": true,
+          "reason": "Evidence phases required by the verdict are present: none beyond the origin."
+        },
+        {
+          "check": "independent_verifier",
+          "passed": true,
+          "reason": "A passed independent verifier row is recorded for this promise."
         }
       ],
       "all_checks_passed": true,
@@ -28394,28 +28419,62 @@
       "verdict_history": [
         {
           "verdict": "in_progress",
+          "decided_at": "2026-11-25T01:13:56.875204+00:00",
+          "reason": "Release dated September 13, 2025 states Bay FC will soon break ground on a Treasure Island facility opening in 2027, so the 2027-12-31 bound holds. Treasure Island is named. No delivery or survival sentence supplied."
+        },
+        {
+          "verdict": "in_progress",
           "decided_at": "2026-11-25T03:20:00.941372+00:00",
           "reason": "The September 13, 2025 city announcement promises a Bay FC training facility on Treasure Island opening in 2027. Bay FC now documents September 2025 groundbreaking, May 2026 foundation work, June 2026 topping out and October 2026 pitch installation, with opening expected early 2027. In progress, not delivered. The original commitment specifies a year, not December 31."
         }
       ],
       "verification_history": [
         {
-          "check": "authenticity_domain",
+          "check": "advocate_kept",
+          "passed": true,
+          "checked_at": "2026-11-25T01:13:56.875204+00:00",
+          "model_id": "obvious-agent"
+        },
+        {
+          "check": "advocate_broken",
+          "passed": true,
+          "checked_at": "2026-11-25T01:13:56.875204+00:00",
+          "model_id": "obvious-agent"
+        },
+        {
+          "check": "origin_verifier",
+          "passed": true,
+          "checked_at": "2026-11-25T01:13:56.875204+00:00",
+          "model_id": "obvious-agent"
+        },
+        {
+          "check": "independent_verifier",
+          "passed": true,
+          "checked_at": "2026-11-25T01:13:56.875204+00:00",
+          "model_id": "obvious-agent"
+        },
+        {
+          "check": "promise_date_basis",
+          "passed": true,
+          "checked_at": "2026-11-25T01:13:56.875204+00:00"
+        },
+        {
+          "check": "preliminary_source",
+          "passed": true,
+          "checked_at": "2026-11-25T01:13:57.160221+00:00"
+        },
+        {
+          "check": "status_check",
           "passed": true,
           "checked_at": "2026-11-25T03:20:00.941372+00:00"
         },
         {
-          "check": "authenticity_hash",
+          "check": "outcome_basis",
           "passed": true,
           "checked_at": "2026-11-25T03:20:00.941372+00:00"
         },
         {
-          "check": "accuracy_quote",
-          "passed": true,
-          "checked_at": "2026-11-25T03:20:00.941372+00:00"
-        },
-        {
-          "check": "accuracy_date",
+          "check": "deadline_basis",
           "passed": true,
           "checked_at": "2026-11-25T03:20:00.941372+00:00"
         }
@@ -28426,25 +28485,25 @@
           "source_tier": "TIER1_GOV",
           "url": "https://www.sf.gov/news-mayor-lurie-cuts-ribbon-at-san-franciscos-newest-park-celebrates-activation-of-another-public-space",
           "published_date": "2025-09-13T00:00:00Z",
-          "source_hash": "dbe26e42c523987842b7940f9f08130e6548b474f173d27dfcd53752f2fc5a66",
-          "source_file_path": "discovery-batch-1-evidence.json#R3-d25b34d666-1",
+          "source_hash": "cdadcca5bcfe3b097101bd6082cc5b86bf98a2278e7acdd5cbe04efec204ae99",
+          "source_file_path": "cdadcca5bcfe3b097101bd6082cc5b86bf98a2278e7acdd5cbe04efec204ae99.md",
           "quote": "The Bay Area women\u2019s professional soccer team, Bay FC, will soon break ground on a training facility on Treasure Island that will open in 2027."
         },
         {
           "phase": "STATUS",
-          "source_tier": "PROJECT_OWNER",
+          "source_tier": "TIER1_GOV",
           "url": "https://bayfc.com/lp/performance-center/",
           "published_date": null,
-          "fetched_at": "2026-11-25T03:20:00.941372+00:00",
           "source_hash": "519c2c5fb98388abea0e48f5d5451f378fecbd4dcf732e946ecefc6218fb0659",
-          "source_file_path": "discovery-batch-1-evidence.json#R3-d25b34d666-1",
-          "quote": "Bay FC began pitch installation, laying three training fields that will support daily training and player development."
+          "source_file_path": "519c2c5fb98388abea0e48f5d5451f378fecbd4dcf732e946ecefc6218fb0659.md",
+          "quote": "Bay FC began pitch installation, laying three training fields that will support daily training and player development.",
+          "fetched_at": "2026-11-25T03:20:00.941372+00:00"
         }
       ],
       "has_contradictory_evidence": false,
-      "verdict_supporting_evidence_count": 2,
+      "verdict_supporting_evidence_count": 3,
       "verdict_contradicting_evidence_count": 0,
-      "affirming_evidence_count": 2,
+      "affirming_evidence_count": 3,
       "refuting_evidence_count": 0,
       "record_type": "promise",
       "impact_rank": 99,
@@ -28468,9 +28527,8 @@
       },
       "promise_date_basis": "stated",
       "promise_date_derived": false,
-      "promised_date_note": null,
-      "title_source": "editorial",
-      "review_id": "SOURCE-REVIEW-20261124-BATCH1"
+      "promised_date_note": "stated in the source",
+      "title_source": "editorial"
     },
     {
       "promise_id": "R3-2143a83728-1",
@@ -28479,7 +28537,7 @@
       "promise_text": "Construction is expected to be completed in early 2027.",
       "promise_text_expanded": false,
       "entity": "Mayor's Office of Housing and Community Development",
-      "role": "Housing agency",
+      "role": null,
       "entity_type": "city_department",
       "entity_type_legacy": "City Agency",
       "sector": "Housing & Land Use",
@@ -28516,11 +28574,11 @@
       "factual_outcome": "The April 16, 2025 city announcement promises 168 affordable homes at 1515 South Van Ness, with construction expected to finish in early 2027. The project team September 30, 2026 update reports interior finishes, commissioning and courtyard work still underway. In progress, not delivered. Early 2027 is the stated target; December 31 is only a year-level sort bound, not the promised date.",
       "source_id": "S67528f8db9e7",
       "source_url": "https://www.sf.gov/news-mayor-lurie-breaks-ground-on-new-100-affordable-housing-for-mission-families",
-      "source_file_path": "discovery-batch-1-evidence.json#R3-2143a83728-1",
-      "source_hash": "7e311a7ac8ace6f4559551b6843fa737df604376693966befe2e9efbf3946326",
+      "source_file_path": "67528f8db9e7eff3ccb23707496ca4b407a95987b506fb517e586db27c48f491.md",
+      "source_hash": "67528f8db9e7eff3ccb23707496ca4b407a95987b506fb517e586db27c48f491",
       "source_type": "official_record",
       "source_tier": "Official",
-      "fetched_at": "2026-11-25T03:20:00.941372+00:00",
+      "fetched_at": null,
       "verbatim_quote": "Construction is expected to be completed in early 2027.",
       "title": "1515 South Van Ness affordable housing",
       "document_title": "Mayor's Office of Housing and Community Development Commitment",
@@ -28531,41 +28589,37 @@
         "sf": 2,
         "interesting": 2
       },
-      "advocate_bundles": {
-        "kept": {
-          "claims": [
-            {
-              "quote": "On the residential floors, crews are continuing with flooring, cabinetry, painting, and other finish work inside the future homes.",
-              "source_url": "https://1515svn.org/newsletter-%2321-9%2F30%2F26-1"
-            }
-          ],
-          "note": "Progress evidence, not proof of completed delivery."
-        },
-        "broken": {
-          "claims": [],
-          "note": "No conclusion of delivery failure; target remains in the future."
-        }
-      },
+      "advocate_bundles": {},
       "checks": [
         {
           "check": "authenticity_domain",
           "passed": true,
-          "reason": "City or airport official origin domain independently fetched."
+          "reason": "Source domain and tier re-screened at export."
         },
         {
           "check": "authenticity_hash",
           "passed": true,
-          "reason": "Fresh capture SHA-256 independently recomputed; receipt retains captured text. Earlier archive not accessible."
+          "reason": "SHA-256 of every cited saved source re-computed at export and matched."
         },
         {
           "check": "accuracy_quote",
           "passed": true,
-          "reason": "Origin quote re-found in fresh captured source text."
+          "reason": "Every cited quote found verbatim in the saved source text at export."
         },
         {
           "check": "accuracy_date",
           "passed": true,
-          "reason": "Origin publication date confirmed. Deadline is year precision, not a promised December 31."
+          "reason": "Origin publication date is consistent with the promise date and deadline."
+        },
+        {
+          "check": "verdict_evidence",
+          "passed": true,
+          "reason": "Evidence phases required by the verdict are present: none beyond the origin."
+        },
+        {
+          "check": "independent_verifier",
+          "passed": true,
+          "reason": "A passed independent verifier row is recorded for this promise."
         }
       ],
       "all_checks_passed": true,
@@ -28574,28 +28628,62 @@
       "verdict_history": [
         {
           "verdict": "in_progress",
+          "decided_at": "2026-11-25T01:30:34.870652+00:00",
+          "reason": "Release dated April 16, 2025 says construction is expected to be completed in early 2027, giving 2027-12-31. The project is Casa Adelante at 1515 South Van Ness for Mission families, so Mission is supported. No delivery or survival sentence supplied."
+        },
+        {
+          "verdict": "in_progress",
           "decided_at": "2026-11-25T03:20:00.941372+00:00",
           "reason": "The April 16, 2025 city announcement promises 168 affordable homes at 1515 South Van Ness, with construction expected to finish in early 2027. The project team September 30, 2026 update reports interior finishes, commissioning and courtyard work still underway. In progress, not delivered. Early 2027 is the stated target; December 31 is only a year-level sort bound, not the promised date."
         }
       ],
       "verification_history": [
         {
-          "check": "authenticity_domain",
+          "check": "advocate_kept",
+          "passed": true,
+          "checked_at": "2026-11-25T01:30:34.870652+00:00",
+          "model_id": "obvious-agent"
+        },
+        {
+          "check": "advocate_broken",
+          "passed": true,
+          "checked_at": "2026-11-25T01:30:34.870652+00:00",
+          "model_id": "obvious-agent"
+        },
+        {
+          "check": "origin_verifier",
+          "passed": true,
+          "checked_at": "2026-11-25T01:30:34.870652+00:00",
+          "model_id": "obvious-agent"
+        },
+        {
+          "check": "independent_verifier",
+          "passed": true,
+          "checked_at": "2026-11-25T01:30:34.870652+00:00",
+          "model_id": "obvious-agent"
+        },
+        {
+          "check": "promise_date_basis",
+          "passed": true,
+          "checked_at": "2026-11-25T01:30:34.870652+00:00"
+        },
+        {
+          "check": "preliminary_source",
+          "passed": true,
+          "checked_at": "2026-11-25T01:30:35.088870+00:00"
+        },
+        {
+          "check": "status_check",
           "passed": true,
           "checked_at": "2026-11-25T03:20:00.941372+00:00"
         },
         {
-          "check": "authenticity_hash",
+          "check": "outcome_basis",
           "passed": true,
           "checked_at": "2026-11-25T03:20:00.941372+00:00"
         },
         {
-          "check": "accuracy_quote",
-          "passed": true,
-          "checked_at": "2026-11-25T03:20:00.941372+00:00"
-        },
-        {
-          "check": "accuracy_date",
+          "check": "deadline_basis",
           "passed": true,
           "checked_at": "2026-11-25T03:20:00.941372+00:00"
         }
@@ -28606,25 +28694,25 @@
           "source_tier": "TIER1_GOV",
           "url": "https://www.sf.gov/news-mayor-lurie-breaks-ground-on-new-100-affordable-housing-for-mission-families",
           "published_date": "2025-04-16T00:00:00Z",
-          "source_hash": "7e311a7ac8ace6f4559551b6843fa737df604376693966befe2e9efbf3946326",
-          "source_file_path": "discovery-batch-1-evidence.json#R3-2143a83728-1",
+          "source_hash": "67528f8db9e7eff3ccb23707496ca4b407a95987b506fb517e586db27c48f491",
+          "source_file_path": "67528f8db9e7eff3ccb23707496ca4b407a95987b506fb517e586db27c48f491.md",
           "quote": "Construction is expected to be completed in early 2027."
         },
         {
           "phase": "STATUS",
-          "source_tier": "PROJECT_OWNER",
+          "source_tier": "TIER1_GOV",
           "url": "https://1515svn.org/newsletter-%2321-9%2F30%2F26-1",
           "published_date": "2026-09-30",
-          "fetched_at": "2026-11-25T03:20:00.941372+00:00",
           "source_hash": "5e76d65fe19b3f17dcb72671e5c902cf4361cb0ef2ae89dc378ce23856ae71de",
-          "source_file_path": "discovery-batch-1-evidence.json#R3-2143a83728-1",
-          "quote": "On the residential floors, crews are continuing with flooring, cabinetry, painting, and other finish work inside the future homes."
+          "source_file_path": "5e76d65fe19b3f17dcb72671e5c902cf4361cb0ef2ae89dc378ce23856ae71de.md",
+          "quote": "On the residential floors, crews are continuing with flooring, cabinetry, painting, and other finish work inside the future homes.",
+          "fetched_at": "2026-11-25T03:20:00.941372+00:00"
         }
       ],
       "has_contradictory_evidence": false,
-      "verdict_supporting_evidence_count": 2,
+      "verdict_supporting_evidence_count": 3,
       "verdict_contradicting_evidence_count": 0,
-      "affirming_evidence_count": 2,
+      "affirming_evidence_count": 3,
       "refuting_evidence_count": 0,
       "record_type": "promise",
       "impact_rank": 100,
@@ -28648,9 +28736,8 @@
       },
       "promise_date_basis": "stated",
       "promise_date_derived": false,
-      "promised_date_note": null,
-      "title_source": "editorial",
-      "review_id": "SOURCE-REVIEW-20261124-BATCH1"
+      "promised_date_note": "stated in the source",
+      "title_source": "editorial"
     },
     {
       "promise_id": "R3-c5deecab19-1",

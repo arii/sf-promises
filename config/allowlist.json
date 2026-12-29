@@ -1,5 +1,17 @@
 [
   {
+    "domain": "1515svn.org",
+    "source_type": "primary_source",
+    "groups": [
+      "primary"
+    ],
+    "added_reason": "First-party construction updates from the project team for Casa Adelante - 1515 South Van Ness. Needed for the reviewed status check on R3-2143a83728-1.",
+    "added_by": "status-check-review",
+    "added_at": "2026-12-28",
+    "review_status": "approved",
+    "canary": false
+  },
+  {
     "domain": "49ers.com",
     "source_type": "primary_source",
     "groups": [
