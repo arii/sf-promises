@@ -38,7 +38,7 @@ from src.evidence import (
 EXPECTED_GROUP_SIZES = {
     "checks_allowlist": 58,  # +10 SF agency sites for discovery round 3 (2026-11-24)
     "government": 9,
-    "primary": 30,  # +4 first-party sites for discovery round 3 (2026-11-24)
+    "primary": 31,  # +4 first-party sites for discovery round 3 (2026-11-24), +1 for a status check
     "news": 42,
 }
 EXPECTED_CANARY_COUNT = 11

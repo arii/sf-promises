@@ -535,3 +535,55 @@ def test_editorial_titles_and_exclusions_are_valid():
 def test_missing_editorial_file_is_empty(tmp_path):
     from src.site_merge import load_editorial
     assert load_editorial(tmp_path / "absent.json") == {"titles": {}, "exclude": {}}
+
+
+STATUS_TEXT = "Crews are pouring the library foundation this month."
+
+
+def test_undated_status_source_is_published_as_status_evidence(base, tmp_path):
+    payload, report = merged(base, tmp_path, {
+        "pid": "P901", "extra": [("STATUS", STATUS_TEXT, None)]})
+    record = payload["promises"][-1]
+    assert report["added"] and record["verdict"] == "in_progress"
+    status = record["evidence"][-1]
+    assert (status["phase"], status["quote"], status["published_date"]) == (
+        "STATUS", STATUS_TEXT, None)
+    assert status["fetched_at"] == "2024-06-01T00:00:00+00:00"
+
+
+def test_status_source_does_not_stand_in_for_delivery_evidence(base, tmp_path):
+    _, report = merged(base, tmp_path, {
+        "pid": "P901", "verdict": "KEPT", "extra": [("STATUS", STATUS_TEXT, "2024-06-01")],
+        "verifier": {"delivery": True}})
+    assert rejected_reason(report) == "verdict_unsupported:no_delivery_evidence"
+
+
+def add_deadline_basis(db_path, detail):
+    with sqlite3.connect(db_path) as db:
+        db.execute(
+            "INSERT INTO verifications (promise_id, check_type, passed, reason, checked_at) "
+            "VALUES ('P901', 'deadline_basis', 1, ?, '2024-06-01T00:00:00+00:00')",
+            (json.dumps(detail),))
+
+
+def test_year_only_deadline_is_shown_as_the_source_states_it(base, tmp_path):
+    db_path, sources = make_v2(tmp_path, [{"pid": "P901", "deadline": "2025-12-31"}])
+    add_deadline_basis(db_path, {"precision": "year", "display": "Early 2025"})
+    payload, _ = run_merge(base, db_path, sources)
+    record = payload["promises"][-1]
+    assert record["due_date"] == "2025-12-31"
+    assert (record["due_date_precision"], record["due_date_display"]) == ("year", "Early 2025")
+
+
+def test_deadline_basis_naming_another_year_is_rejected(base, tmp_path):
+    db_path, sources = make_v2(tmp_path, [{"pid": "P901", "deadline": "2025-12-31"}])
+    add_deadline_basis(db_path, {"precision": "year", "display": "2027"})
+    _, report = run_merge(base, db_path, sources)
+    assert report["rejected"][0]["reason"] == "deadline_basis_invalid"
+
+
+def test_static_page_marks_only_worked_out_dates_as_derived():
+    derived = _load_exporter_module()._date_is_derived
+    assert derived({"promise_date_derived": True, "promised_date_note": "derived: byline"})
+    assert not derived({"promise_date_derived": False, "promised_date_note": "stated in the source"})
+    assert not derived({})

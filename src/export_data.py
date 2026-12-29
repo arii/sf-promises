@@ -1579,7 +1579,7 @@ def generate_promise_row_html(p, idx=0):
     precision = p.get("promise_date_precision", "day")
     promised_raw = p.get("promised_date", "not recorded")
     promised = html_esc(format_precision_date(promised_raw, precision))
-    if p.get("promised_date_note"):
+    if _date_is_derived(p):
         promised += " (derived)"
     
     due_precision = p.get("due_date_precision", "day")
@@ -1681,7 +1681,7 @@ def generate_featured_stories_html(promises, quarantined):
                 dates_str = f"Said {html_esc(said_date)} &middot; Due {html_esc(format_precision_date(due_raw, due_precision))}"
             else:
                 dates_str = f"Said {html_esc(said_date)}"
-            if p.get("promised_date_note"):
+            if _date_is_derived(p):
                 dates_str += " (derived)"
             
             outcome_str = PROMISE_FACTUAL_OUTCOMES.get(pid, format_plain_verdict_reason(p.get("verdict_reason"), verdict))
@@ -1773,6 +1773,12 @@ def generate_quarantine_card_html(q, idx):
                   {hash_group_html}
                 </div>
               </div>'''
+
+
+def _date_is_derived(p):
+    """True when the commitment date was worked out, not stated in the source.
+    Records without the flag fall back to having a note at all."""
+    return bool(p.get("promise_date_derived", p.get("promised_date_note")))
 
 
 def pre_render_index_html(promises, quarantined, verdict_counts, commit_sha,
