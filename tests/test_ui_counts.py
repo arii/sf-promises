@@ -133,13 +133,15 @@ class TestUICounts(unittest.TestCase):
             "neighborhood", "impact_score", "notes"
         ]
         self.assertEqual(reader.fieldnames, expected_columns, "Master CSV columns mismatch")
-        self.assertEqual(len(rows), 50, f"Expected 50 rows in master CSV, got {len(rows)}")
+        published = len(json.loads(Path("docs/data.json").read_text(encoding="utf-8"))["promises"])
+        self.assertEqual(len(rows), published, "Master CSV must hold every published record")
 
         for r in rows:
             self.assertTrue(r["promise_id"])
             self.assertTrue(r["promise_text"])
             self.assertTrue(r["entity"])
-            self.assertIn(r["verdict"], ("kept", "broken", "in_progress", "undecided", "kept_then_reversed"))
+            self.assertIn(r["verdict"], ("kept", "delayed_or_partial", "broken", "in_progress", "undecided",
+                                         "kept_then_reversed"))
             conf = float(r["confidence"])
             self.assertGreaterEqual(conf, 0.0)
             self.assertLessEqual(conf, 1.0)

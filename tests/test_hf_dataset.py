@@ -35,6 +35,12 @@ def test_hf_validate_only_staging_and_splits(tmp_path):
     assert n_promises >= 54
     with (ROOT / "data" / "sf_promises_master.csv").open("r", encoding="utf-8", newline="") as f:
         n_master = sum(1 for _ in csv.reader(f)) - 1
+    # The 16-column file covers every published record, not only the first 50.
+    assert n_master == n_promises
+    summary = json.loads((staging / "data_summary.json").read_text(encoding="utf-8"))
+    distribution = summary["verdict_distribution"]
+    assert sum(v for k, v in distribution.items() if not k.endswith("_percentage")) == n_promises
+    assert f"| {n_promises} | 16 | All {n_promises} commitments" in readme_text
     expected_splits = {
         "data/commitments/train.csv": (n_promises, 73),
         "data/standardized_16col/train.csv": (n_master, 16),
