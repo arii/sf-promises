@@ -205,6 +205,16 @@
   --orange-bg: #3a2a16;
   --orange-border: #6e4c22;
   --bg-surface: #121f2d;
+  /* Tokens that rules below and app.js use. They were never defined, so the
+     bars, raised panels and rounded corners that rely on them did not render. */
+  --cyan: #6fd3e6;
+  --red: #ef4444;
+  --surface-raised: var(--surface-alt);
+  --line-active: var(--blue);
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --transition: 0.15s ease;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
   --surface-light: #182838;
   --safe-area-inset-top: env(safe-area-inset-top, 0px);
 }
