@@ -505,7 +505,7 @@
     // know that charts, filters and the drawer are dead.
     setDataLoadState('loading');
     try {
-      const res = await fetch('data.json');
+      const res = await fetch('data.json', { cache: 'no-cache' });
       if (!res.ok) throw new Error('HTTP ' + res.status);
       demoData = await res.json();
     } catch (err) {
@@ -2752,7 +2752,7 @@
 
     const tier = getSourceTier(p.source_url);
     if (promiseQuote) promiseQuote.textContent = `“${cleanQuoteText(p.promise_text || '')}”`;
-    if (spkVal) spkVal.textContent = isCorporate ? `${p.entity} (Corporate / Commercial Entity)` : `${p.entity} (${p.role || 'Public Official'})`;
+    if (spkVal) spkVal.textContent = isCorporate ? `${p.entity} (Corporate / Commercial Entity)` : (p.role ? `${p.entity} (${p.role})` : p.entity);
     const saidDateFormatted = formatPrecisionDate(p.promised_date, p.promise_date_precision);
     if (saidVal) saidVal.textContent = saidDateFormatted + (p.promise_date_precision && p.promise_date_precision !== 'day' ? ` (${p.promise_date_precision})` : '');
     if (saidVal && p.promise_date_derived === true) {
@@ -2780,7 +2780,7 @@
       hashEl.textContent = hash ? `${hash.slice(0, 16)}…${hash.slice(-8)} (${cleanFile})` : 'not recorded';
     }
     if (btnCopy) btnCopy.setAttribute('data-hash', hash);
-    if (retVal) retVal.textContent = p.fetched_at ? p.fetched_at.split('T')[0] : 'Nov 10, 2026';
+    if (retVal) retVal.textContent = p.fetched_at ? p.fetched_at.split('T')[0] : 'Not recorded';
 
     // Media
     const mediaBox = document.getElementById('drawer-media-box');
@@ -2843,7 +2843,7 @@
       basisEl.textContent = basisText;
       basisEl.hidden = !basisText;
     }
-    if (decidedAtEl) decidedAtEl.textContent = p.decided_at ? p.decided_at.split('T')[0] : (p.opened_date || 'Nov 10, 2026');
+    if (decidedAtEl) decidedAtEl.textContent = p.decided_at ? p.decided_at.split('T')[0] : (p.opened_date || 'Not recorded');
 
     // Part 3: Advocates
     const keptBody = document.getElementById('drawer-adv-kept-body');

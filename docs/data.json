@@ -19523,7 +19523,7 @@
       "source_hash": "7ce32907dd07d85b69fb3e35f401dfa9f678b79744e2a731743e963f41aa6673",
       "source_type": "news_report",
       "source_tier": "News",
-      "fetched_at": null,
+      "fetched_at": "2026-11-24T07:14:40.741163+00:00",
       "verbatim_quote": "21, with the barriers remaining in place through April 2027.",
       "title": "Port temporary flood barriers on Embarcadero and piers",
       "document_title": "Port of San Francisco Commitment",
@@ -19705,7 +19705,7 @@
       "source_hash": "4e353ee53a4f5f4b5d76a1a2b52a8e04377ff59e7a32e2a0cee5002353736567",
       "source_type": "official_record",
       "source_tier": "Official",
-      "fetched_at": null,
+      "fetched_at": "2026-11-24T08:33:03.453264+00:00",
       "verbatim_quote": "Construction is slated to begin in early 2027.",
       "title": "629 Post Street veterans supportive housing",
       "document_title": "Swords to Plowshares Commitment",
@@ -19892,7 +19892,7 @@
       "source_hash": "c369ac832abf0c8b1a9ec4abffa76dd19fa41ced589a7f7ce431833bbeee255c",
       "source_type": "official_record",
       "source_tier": "Official",
-      "fetched_at": null,
+      "fetched_at": "2026-11-24T07:08:38.004940+00:00",
       "verbatim_quote": "The project is expected to break ground in late 2026 and be completed in 2028.",
       "title": "Embarcadero Plaza and Sue Bierman Park waterfront park",
       "document_title": "Recreation and Park Department Commitment",
@@ -20074,7 +20074,7 @@
       "source_hash": "bc3e1a686d2cae88e40cd8d612705bb46eb50ed4a1c95e84181f93580c4c69a2",
       "source_type": "official_record",
       "source_tier": "News",
-      "fetched_at": null,
+      "fetched_at": "2026-11-24T07:06:51.377099+00:00",
       "verbatim_quote": "San Francisco has a long term goal of capturing 1 billion gallons of stormwater each year by 2050 and is on track to meet that target.",
       "title": "San Francisco 1 billion gallon stormwater capture goal",
       "document_title": "San Francisco Public Utilities Commission Commitment",
@@ -20256,7 +20256,7 @@
       "source_hash": "647b1ab58359c4fe872d78541e86b43ae8fff258e4c7133b201afaa4c3cf67d0",
       "source_type": "official_record",
       "source_tier": "News",
-      "fetched_at": null,
+      "fetched_at": "2026-11-24T07:11:08.626559+00:00",
       "verbatim_quote": "SFUSD expects to announce the permanent location in January 2027, with the school expected to move to its permanent campus in Fall 2028.",
       "title": "Mandarin immersion TK\u20138 school permanent campus",
       "document_title": "San Francisco Unified School District Commitment",
@@ -20438,7 +20438,7 @@
       "source_hash": "c3f79823f528676c4681f1867e5060267431abcc38edbd6fba0e2da1450ef181",
       "source_type": "official_record",
       "source_tier": "Official",
-      "fetched_at": null,
+      "fetched_at": "2026-11-24T08:34:21.843211+00:00",
       "verbatim_quote": "5 million annually for programming and maintenance at Embarcadero Plaza, supplementing existing San Francisco Recreation and Parks funding.",
       "title": "Downtown district assessment for Embarcadero Plaza programming",
       "document_title": "Office of the Mayor Commitment",
@@ -20621,7 +20621,7 @@
       "source_hash": "1fd78b215dfe2d1770a5823d87601f1b7ddc961e908b194e994819ffe9e9a4bb",
       "source_type": "official_record",
       "source_tier": "Official",
-      "fetched_at": null,
+      "fetched_at": "2026-11-24T07:05:30.368665+00:00",
       "verbatim_quote": "the goal is to add 1,075 new",
       "title": "Home by the Bay 1,075 new shelter beds",
       "document_title": "Department of Homelessness and Supportive Housing Commitment",
@@ -20803,7 +20803,7 @@
       "source_hash": "91251e99cbfb4b0bfa734ace1961315cc9aa9f0b15df2838d061a2f6c36a7cdc",
       "source_type": "news_report",
       "source_tier": "News",
-      "fetched_at": null,
+      "fetched_at": "2026-11-24T08:50:53.874781+00:00",
       "verbatim_quote": "A grand reopening for the theater is scheduled for 2023.",
       "title": "Castro Theatre renovation and reopening",
       "document_title": "Another Planet Entertainment Commitment",
@@ -20814,7 +20814,19 @@
         "sf": 2,
         "interesting": 2
       },
-      "advocate_bundles": {},
+      "advocate_bundles": {
+        "kept": {
+          "claims": []
+        },
+        "broken": {
+          "claims": [
+            {
+              "quote": "The theatre, which closed back in February of 2024, will reopen in February of 2026 with a bit of a different look.",
+              "source_url": "https://www.cbsnews.com/sanfrancisco/news/san-franciscos-castro-theatre-to-reopen-february-2026/"
+            }
+          ]
+        }
+      },
       "checks": [
         {
           "check": "authenticity_domain",
@@ -21002,7 +21014,7 @@
       "source_hash": "64eb7e6696d58102caa99621d344c4e8cf43aea5897904f9edd8c769684116dd",
       "source_type": "news_report",
       "source_tier": "News",
-      "fetched_at": null,
+      "fetched_at": "2026-11-24T19:36:47.126769+00:00",
       "verbatim_quote": "SAN FRANCISCO (CBS SF) \u2014 The CEO of Salesforce.com visited a San Francisco school on Monday to highlight a $2.7 million donation by his company to the city's middle schools -- the largest one-time donation in the school district's history, city officials said.",
       "title": "Salesforce donation to San Francisco middle schools",
       "document_title": "Salesforce Commitment",
@@ -21190,7 +21202,7 @@
       "source_hash": "c369ac832abf0c8b1a9ec4abffa76dd19fa41ced589a7f7ce431833bbeee255c",
       "source_type": "official_record",
       "source_tier": "Official",
-      "fetched_at": null,
+      "fetched_at": "2026-11-24T08:31:50.943153+00:00",
       "verbatim_quote": "Construction is expected to begin in late 2027, with the renovated park opening in 2029.",
       "title": "Jackson Playground renovation",
       "document_title": "San Francisco Recreation and Park Department Commitment",
@@ -21377,7 +21389,7 @@
       "source_hash": "9ac29cb002f7530afe939a3730b2d8f6318449b1967ce226363ed69f2dc98df7",
       "source_type": "official_record",
       "source_tier": "News",
-      "fetched_at": null,
+      "fetched_at": "2026-11-24T08:30:21.567712+00:00",
       "verbatim_quote": "Both Seacliff 1 & 2 pump station facilities are approaching completed construction status, with both locations anticipated to be finished with the sewer upgrades in the area in late 2026.",
       "title": "Seacliff 1 and 2 pump station sewer upgrades",
       "document_title": "San Francisco Public Utilities Commission Commitment",
@@ -21564,7 +21576,7 @@
       "source_hash": "dbce3a4b8f92f2adf6f9a3f8ad83a447c0fd71f6fe0fd40d7ae8af643b941b7b",
       "source_type": "official_record",
       "source_tier": "Official",
-      "fetched_at": null,
+      "fetched_at": "2026-11-24T07:09:59.181691+00:00",
       "verbatim_quote": "Between now and May 2029, the San Francisco Department of Homelessness and Supportive Housing (HSH) will run a competitive process to re-award its full portfolio of homelessness services and housing contracts, employing outcomes-based contracting to ensure that the city and its service providers are effectively serving clients and supporting all San Franciscans.",
       "title": "HSH homelessness services contracts re-award",
       "document_title": "San Francisco Department of Homelessness and Supportive Housing Commitment",
@@ -21746,7 +21758,7 @@
       "source_hash": "6f3c0a934598cd8bab1ba83abb9920b89a58584697dc5433cffa28d8faf7dd42",
       "source_type": "official_record",
       "source_tier": "Official",
-      "fetched_at": null,
+      "fetched_at": "2026-11-24T07:09:06.828871+00:00",
       "verbatim_quote": "Construction is anticipated to start by fall 2026, with substantial completion expected in 2027.",
       "title": "Powell Street renovation",
       "document_title": "San Francisco Public Works Commitment",
@@ -21927,7 +21939,7 @@
       "source_hash": "f7f3f7334326e91c61f78d4a3885335e550e107654eee6f179a5b6c2b36a2261",
       "source_type": "official_record",
       "source_tier": "News",
-      "fetched_at": null,
+      "fetched_at": "2026-11-24T19:40:33.788768+00:00",
       "verbatim_quote": "A Notice to Proceed (NTP) is planned for early 2027.",
       "title": "Lower Alemany stormwater tunnel notice to proceed",
       "document_title": "San Francisco Public Utilities Commission Commitment",
@@ -22114,7 +22126,7 @@
       "source_hash": "c3ab3bf30a3d055cba1a129d518f75723cc72645e1d51e1e2941156282e3e20a",
       "source_type": "official_record",
       "source_tier": "News",
-      "fetched_at": null,
+      "fetched_at": "2026-11-24T08:29:24.590651+00:00",
       "verbatim_quote": "completion is anticipated in 2028.",
       "title": "Folsom Area Stormwater Improvement Project",
       "document_title": "San Francisco Public Utilities Commission Commitment",
@@ -22301,7 +22313,7 @@
       "source_hash": "a269db82720cdf3fc16f6c930780deb9b9d7c7af38e0f208911af42d21324394",
       "source_type": "news_report",
       "source_tier": "News",
-      "fetched_at": null,
+      "fetched_at": "2026-11-24T06:57:31.918506+00:00",
       "verbatim_quote": "Breed is tasking The City\u2019s transit agency to build out 20 miles of protected bike lanes in just two years.",
       "title": "20 miles of protected bike lanes in two years",
       "document_title": "San Francisco Municipal Transportation Agency Commitment",
@@ -22483,7 +22495,7 @@
       "source_hash": "407b5982776778cd539bf747a602940e3e0d5e5006a678ca8bcff17ee47022b4",
       "source_type": "news_report",
       "source_tier": "News",
-      "fetched_at": null,
+      "fetched_at": "2026-11-24T19:47:41.407033+00:00",
       "verbatim_quote": "Work planned through 2026 will reduce seismic risk, potentially beginning around the Ferry Building, where some of the oldest sections of the wall are cracking.",
       "title": "Port seawall earthquake safety work",
       "document_title": "Port of San Francisco Commitment",
@@ -22670,7 +22682,7 @@
       "source_hash": "ebdecd3622697dcc8f07597fa994437191d0c99d0eab75980c7e57997e331559",
       "source_type": "news_report",
       "source_tier": "News",
-      "fetched_at": null,
+      "fetched_at": "2026-11-24T08:39:50.123413+00:00",
       "verbatim_quote": "The SFMTA will aim to begin testing the new system on two buses by March of next year.",
       "title": "SFMTA transit-lane camera enforcement on buses",
       "document_title": "SFMTA Commitment",
@@ -22857,7 +22869,7 @@
       "source_hash": "52b388b6e5934ed0e320deef02ff7d01f8bcfe05cf5ee6a186a34c426c1562eb",
       "source_type": "official_record",
       "source_tier": "Official",
-      "fetched_at": null,
+      "fetched_at": "2026-11-24T07:04:33.060880+00:00",
       "verbatim_quote": "Starting January 30, 2027, riders will see changes across the system: more frequent service on busy routes, easier rides downtown, more room on crowded trips, and more reliable schedules.",
       "title": "Muni service expansion starting January 2027",
       "document_title": "San Francisco Municipal Transportation Agency Commitment",
@@ -23039,7 +23051,7 @@
       "source_hash": "d4825858ece6c1eb7a4c9303dfcacceed08fec17d7c724b1b8c6e5c832133460",
       "source_type": "official_record",
       "source_tier": "Official",
-      "fetched_at": null,
+      "fetched_at": "2026-11-24T08:50:54.332903+00:00",
       "verbatim_quote": "Artwork is scheduled for installation in spring 2027 with full project completion that summer.",
       "title": "Minna and Natoma streets art corridor",
       "document_title": "San Francisco Arts Commission Commitment",
@@ -23226,7 +23238,7 @@
       "source_hash": "06d59f4f07b5b2e38c4e5aa78fcf41b921f26af925a88709bae23eee8bfc580a",
       "source_type": "news_report",
       "source_tier": "News",
-      "fetched_at": null,
+      "fetched_at": "2026-11-24T19:49:27.982094+00:00",
       "verbatim_quote": "The 12-month pilot program will see two-way bike lane traffic running down the middle of the road with cars on the sides.",
       "title": "Valencia Street center-running bikeway pilot",
       "document_title": "San Francisco Municipal Transportation Agency Commitment",
@@ -23237,7 +23249,19 @@
         "sf": 2,
         "interesting": 2
       },
-      "advocate_bundles": {},
+      "advocate_bundles": {
+        "kept": {
+          "claims": [
+            {
+              "quote": "Pilot construction \ncompleted and \nevaluation period \nhas started",
+              "source_url": "https://www.sfmta.com/media/36882/download?inline="
+            }
+          ]
+        },
+        "broken": {
+          "claims": []
+        }
+      },
       "checks": [
         {
           "check": "authenticity_domain",
@@ -23425,7 +23449,7 @@
       "source_hash": "a80248e98fe5df822cd747ebbde7d4d92c40d6b7347c7a55d12896ffa0c45bd3",
       "source_type": "official_record",
       "source_tier": "Official",
-      "fetched_at": null,
+      "fetched_at": "2026-11-24T19:45:45.498226+00:00",
       "verbatim_quote": "The Building Official shall not issue permits for",
       "title": "No permits for new mixed-fuel buildings",
       "document_title": "San Francisco Board of Supervisors Commitment",
@@ -23612,7 +23636,7 @@
       "source_hash": "1e221b6b6aa5fd553eb2b673430fb82123fe5254e1b198a916f62943a1614575",
       "source_type": "official_record",
       "source_tier": "Official",
-      "fetched_at": null,
+      "fetched_at": "2026-11-24T07:02:14.758431+00:00",
       "verbatim_quote": "Mercy Housing is leading development of the six-story, 68,000-square-foot building at Trade Winds Avenue and Macky Road, which is expected to be completed in late 2028.",
       "title": "Trade Winds Avenue recovery housing building",
       "document_title": "Mercy Housing Commitment",
@@ -23794,7 +23818,7 @@
       "source_hash": "1d967a6cde8ae7fa8288008d56427676ec0ddb4a346a14b7e3af45e8624523dd",
       "source_type": "official_record",
       "source_tier": "Official",
-      "fetched_at": null,
+      "fetched_at": "2026-11-24T07:04:32.898551+00:00",
       "verbatim_quote": "Groundbreaking on the senior homes is anticipated in the first half of 2027, with the new co-op to follow.",
       "title": "Freedom West 2.0 senior homes",
       "document_title": "Office of the Mayor / MOHCD (Freedom West 2.0) Commitment",
@@ -23976,7 +24000,7 @@
       "source_hash": "bc3e1a686d2cae88e40cd8d612705bb46eb50ed4a1c95e84181f93580c4c69a2",
       "source_type": "official_record",
       "source_tier": "News",
-      "fetched_at": null,
+      "fetched_at": "2026-11-24T07:01:08.571852+00:00",
       "verbatim_quote": "Design is expected to begin in 2026, with construction planned to start in March 2028.",
       "title": "Islais Creek watershed green stormwater project",
       "document_title": "San Francisco Public Utilities Commission Commitment",
@@ -24158,7 +24182,7 @@
       "source_hash": "647b1ab58359c4fe872d78541e86b43ae8fff258e4c7133b201afaa4c3cf67d0",
       "source_type": "official_record",
       "source_tier": "News",
-      "fetched_at": null,
+      "fetched_at": "2026-11-24T07:05:44.454679+00:00",
       "verbatim_quote": "The new school is scheduled to open in Fall 2027 at the temporary location before growing into a full TK\u20138 program.",
       "title": "Mandarin immersion TK\u20138 school opening at Noe Street",
       "document_title": "San Francisco Unified School District Commitment",
@@ -24340,7 +24364,7 @@
       "source_hash": "f738e2b30dc6c209b851b8a428ba95417219052fc5f00d9d563d01378f41a822",
       "source_type": "official_record",
       "source_tier": "Official",
-      "fetched_at": null,
+      "fetched_at": "2026-11-24T07:07:04.121169+00:00",
       "verbatim_quote": "and USACE continue working to complete the Flood Study and a Recommended Plan by end of",
       "title": "Port and Army Corps flood study and recommended plan",
       "document_title": "Port of San Francisco Commitment",
@@ -24522,7 +24546,7 @@
       "source_hash": "e2d1583e5b83a42fff6f2ea261dd9b081bfa5fafead37a05649bc869f0b59592",
       "source_type": "official_record",
       "source_tier": "News",
-      "fetched_at": null,
+      "fetched_at": "2026-11-24T07:08:17.047243+00:00",
       "verbatim_quote": "We anticipate construction to start in",
       "title": "Ocean Beach climate change adaptation project construction",
       "document_title": "San Francisco Public Utilities Commission Commitment",
@@ -24704,7 +24728,7 @@
       "source_hash": "6d262e974d2c522cbf36618cc982655030c80d03a6cbe136191c0dcb4f5ee999",
       "source_type": "official_record",
       "source_tier": "Official",
-      "fetched_at": null,
+      "fetched_at": "2026-11-24T08:51:22.341380+00:00",
       "verbatim_quote": "- Another Planet Entertainment has committed to bringing free outdoor concerts to Downtown San Francisco\u2019s historic plazas, including Civic Center Plaza, Union Square, and Embarcadero Plaza annually for three years starting in 2024.",
       "title": "Free outdoor concerts at downtown plazas",
       "document_title": "Another Planet Entertainment Commitment",
@@ -24891,7 +24915,7 @@
       "source_hash": "d8268f3c6c782a19ea4f74d975fc8ea116e5dfe74575f6bc633fd4a1801b123b",
       "source_type": "official_record",
       "source_tier": "Official",
-      "fetched_at": null,
+      "fetched_at": "2026-11-25T01:27:00.342954+00:00",
       "verbatim_quote": "He\nalso announced that the strategic planning process will resume with\ncommunity engagement and is expected to be completed by spring 2027.",
       "title": "Arts Commission strategic plan",
       "document_title": "San Francisco Arts Commission Commitment",
@@ -25072,7 +25096,7 @@
       "source_hash": "07c319f6dad46e6f5e2bf387104db1f34fffef40c204e411538fd178503d591d",
       "source_type": "official_record",
       "source_tier": "Official",
-      "fetched_at": null,
+      "fetched_at": "2026-11-25T01:33:00.440107+00:00",
       "verbatim_quote": "As a result, one behavioral health clinic, Southeast Mission Geriatrics, will\nclose on Aug. 28, 2026.",
       "title": "Southeast Mission Geriatrics clinic closure",
       "document_title": "San Francisco Department of Public Health Commitment",
@@ -25253,7 +25277,7 @@
       "source_hash": "870e3b19afa2fea59afcf7c50c0a3a45e19bc22d18253798e3bf385b29288820",
       "source_type": "official_record",
       "source_tier": "Official",
-      "fetched_at": null,
+      "fetched_at": "2026-11-25T01:25:51.714762+00:00",
       "verbatim_quote": "Renovations expected to begin in early 2027 and be complete \nby late 2028",
       "title": "1660 Mission Street behavioral health renovation",
       "document_title": "San Francisco Department of Public Health Commitment",
@@ -25435,7 +25459,7 @@
       "source_hash": "244a92b02ca0a50f082243ac2efa77fb70345e4d5db65740e3006f7089ecfc39",
       "source_type": "official_record",
       "source_tier": "News",
-      "fetched_at": null,
+      "fetched_at": "2026-11-25T01:12:58.938905+00:00",
       "verbatim_quote": "San Francisco has a target of facilitating 32,800 additional homes affordable at lower incomes by 2031.",
       "title": "32,800 affordable homes target by 2031",
       "document_title": "San Francisco Planning Department Commitment",
@@ -25616,7 +25640,7 @@
       "source_hash": "795fc9f3b478597b057de1e3258af549bcce99b6dc0306433b69ac953dbc73bd",
       "source_type": "official_record",
       "source_tier": "Official",
-      "fetched_at": null,
+      "fetched_at": "2026-11-25T01:20:27.319509+00:00",
       "verbatim_quote": "The AirTrain station currently serving Terminal 3 will close until the new facility opens in 2027.",
       "title": "SFO Terminal 3 AirTrain station",
       "document_title": "San Francisco International Airport Commitment",
@@ -25627,7 +25651,19 @@
         "sf": 2,
         "interesting": 2
       },
-      "advocate_bundles": {},
+      "advocate_bundles": {
+        "kept": {
+          "claims": [
+            {
+              "quote": "The AirTrain station currently serving Terminal 3 is closed until the new facility opens in 2027.",
+              "source_url": "https://www.flysfo.com/flight-info/alerts-advisories/terminal-3-construction-closures-passenger-impacts"
+            }
+          ]
+        },
+        "broken": {
+          "claims": []
+        }
+      },
       "checks": [
         {
           "check": "authenticity_domain",
@@ -25825,7 +25861,7 @@
       "source_hash": "cebba5146bdbc0163c8aad5c24435fe0e49f2bbd4ddd034dc257ffcf362ba8fa",
       "source_type": "official_record",
       "source_tier": "Official",
-      "fetched_at": null,
+      "fetched_at": "2026-11-25T01:17:06.402958+00:00",
       "verbatim_quote": "SFMTA, Port of San Francisco, and San Francisco Department of Public Works are \nworking on concurrent 65% level design, environmental review, and public engagement \nphases to solidify the project scope and advance towards a construction start target of fall \n2026.",
       "title": "Central Embarcadero Safety Project construction start",
       "document_title": "San Francisco Municipal Transportation Agency Commitment",
@@ -26006,7 +26042,7 @@
       "source_hash": "a088284dfa8e6b240105b539601fb0d2a571a6aa1bf7465b97ee1aabfd3fce05",
       "source_type": "official_record",
       "source_tier": "Official",
-      "fetched_at": null,
+      "fetched_at": "2026-11-25T01:31:54.449578+00:00",
       "verbatim_quote": "Starting in FY25-26, DSP will complete a shelter expansion project that will\nadd an additional 61 beds bringing the total shelter capacity to 152 beds.",
       "title": "Mission Action shelter expansion by 61 beds",
       "document_title": "San Francisco Department of Homelessness and Supportive Housing Commitment",
@@ -26187,7 +26223,7 @@
       "source_hash": "dfe49b44115b46966908b190c7602b505ccc074f48fe26ac91bde90d11a5fb50",
       "source_type": "official_record",
       "source_tier": "Official",
-      "fetched_at": null,
+      "fetched_at": "2026-11-25T01:34:04.274163+00:00",
       "verbatim_quote": "In\nadvance of street changes anticipated to\nbe installed in Spring 2025, light-touch\npedestrian safety treatments on Beach Street\nbetween Jones Street and The Embarcadero\nwere completed this month.",
       "title": "Beach Street quick-build safety treatments",
       "document_title": "San Francisco Municipal Transportation Agency Commitment",
@@ -26368,7 +26404,7 @@
       "source_hash": "d01061a990dbea2bd6482fddd7d064eeaa03953442e126828c39bc35d1138ce8",
       "source_type": "official_record",
       "source_tier": "Official",
-      "fetched_at": null,
+      "fetched_at": "2026-11-25T01:35:08.734214+00:00",
       "verbatim_quote": "The project will be installed for a period of one\nyear commencing on July 1, 2023 through July 1, 2024.",
       "title": "Middleground public art installation at Main Library",
       "document_title": "San Francisco Arts Commission Commitment",
@@ -26550,7 +26586,7 @@
       "source_hash": "5ee1d43cf31cb162ea2b422aab62b87adb6f5dcf12808e28c3d149c10e7fe3b4",
       "source_type": "official_record",
       "source_tier": "Official",
-      "fetched_at": null,
+      "fetched_at": "2026-11-25T01:22:59.661180+00:00",
       "verbatim_quote": "San Francisco will participate in the first cohort of counties implementing CARE Court, \nbeginning October 2023.",
       "title": "CARE Court participation in San Francisco",
       "document_title": "San Francisco Department of Public Health Commitment",
@@ -26732,7 +26768,7 @@
       "source_hash": "9b405e98a64f74d0f0cab47b1adb4b1a9427e7adae8582d52df8d6ac4560e518",
       "source_type": "official_record",
       "source_tier": "Official",
-      "fetched_at": null,
+      "fetched_at": "2026-11-25T01:15:01.214836+00:00",
       "verbatim_quote": "This assessment will\nhelp fulfill the Vision Zero Action Strategy commitment to complete Quick-Build\nimprovements on the full High Injury Network by the end of 2024.",
       "title": "Vision Zero quick-builds on full High Injury Network",
       "document_title": "San Francisco Municipal Transportation Agency Commitment",
@@ -26914,7 +26950,7 @@
       "source_hash": "5fecc457c1b34bacb6fd42847c039d573399520658f17cedef7eb0ec06e0d33d",
       "source_type": "official_record",
       "source_tier": "Official",
-      "fetched_at": null,
+      "fetched_at": "2026-11-25T01:36:35.572851+00:00",
       "verbatim_quote": "Western Addition Community Safe Streets Project will begin in Summer 2023 and include traffic signal upgrades and speed management improvements",
       "title": "Western Addition Community Safe Streets Project",
       "document_title": "San Francisco Municipal Transportation Agency Commitment",
@@ -27095,7 +27131,7 @@
       "source_hash": "e5f0382e3c462656113e598f28014a22854abdd0ba8588ec86cd4dd225cc05b4",
       "source_type": "official_record",
       "source_tier": "News",
-      "fetched_at": null,
+      "fetched_at": "2026-11-25T01:28:43.168328+00:00",
       "verbatim_quote": "17th and Folsom neighborhood: The project is expected to begin construction in mid-2023, with completion estimated by 2027.",
       "title": "17th and Folsom flooding reduction project",
       "document_title": "San Francisco Public Utilities Commission Commitment",
@@ -27277,7 +27313,7 @@
       "source_hash": "d93e99e1d32dc567d828d0c62d525586bb438fc53526394423c10096464ce4ff",
       "source_type": "official_record",
       "source_tier": "Official",
-      "fetched_at": null,
+      "fetched_at": "2026-11-25T01:14:01.265028+00:00",
       "verbatim_quote": "Once the final of five construction and development phases is completed in 2035, nearly 1,700 units will be built at the Potrero HOPE SF site.",
       "title": "Potrero HOPE SF build-out",
       "document_title": "Mayor's Office of Housing and Community Development Commitment",
@@ -27458,7 +27494,7 @@
       "source_hash": "ab97d4654c0f17c0ce788ac4019419ab73ca70ff096f4e337862c03654bf3dbb",
       "source_type": "official_record",
       "source_tier": "Official",
-      "fetched_at": null,
+      "fetched_at": "2026-11-25T01:19:08.757662+00:00",
       "verbatim_quote": "Phases 5 and 6 will start predevelopment in 2022.",
       "title": "Alice Griffith HOPE SF phases 5 and 6",
       "document_title": "Mayor's Office of Housing and Community Development Commitment",
@@ -27640,7 +27676,7 @@
       "source_hash": "78fc3fb6deb9644d8fb8d782f07f6e3d9a265ee308683c16fe8988d20fb33823",
       "source_type": "official_record",
       "source_tier": "News",
-      "fetched_at": null,
+      "fetched_at": "2026-11-25T01:29:23.495749+00:00",
       "verbatim_quote": "2025 - 2027 Renovation: AAACC will be renovated from 2025-2027.",
       "title": "AAACC cultural center renovation",
       "document_title": "San Francisco Arts Commission Commitment",
@@ -27822,7 +27858,7 @@
       "source_hash": "24826ac554293b4de18c203faa84a62db6ed8af4b4c7644474eeeea04086fbdc",
       "source_type": "official_record",
       "source_tier": "Official",
-      "fetched_at": null,
+      "fetched_at": "2026-11-25T01:20:17.736408+00:00",
       "verbatim_quote": "Construction of the TIRI Project will require Treasure Island Road to remain closed to public \ntraffic and the Forest Road Detour to remain in place until the Project\u2019s significant completion \nanticipated to be around December 2027.",
       "title": "Treasure Island Road closure for TIRI Project",
       "document_title": "Treasure Island Development Authority Commitment",
@@ -28004,7 +28040,7 @@
       "source_hash": "908f4057241a5a7029a1e9c0b4a15fa6e288ba01e0b1f34b4f835c29f5fd16c9",
       "source_type": "official_record",
       "source_tier": "News",
-      "fetched_at": null,
+      "fetched_at": "2026-11-25T01:24:42.873906+00:00",
       "verbatim_quote": "To pass these savings on to customers as\nquickly as possible and remain competitive with PG&E\u2019s recent rate and fee changes, a 20-25%\ngeneration rate decrease (depending on customer class) is planned for March 1, 2026, with top-line\nrates expected to remain flat through the end of FY 2026-27.",
       "title": "SFPUC generation rate decrease for CleanPowerSF",
       "document_title": "San Francisco Public Utilities Commission Commitment",
@@ -28187,7 +28223,7 @@
       "source_hash": "4b5c150d743ca6ccc6dbb5983c8dc5f16879fe63b2e61aced393831fd787e557",
       "source_type": "official_record",
       "source_tier": "Official",
-      "fetched_at": null,
+      "fetched_at": "2026-11-25T01:34:41.828257+00:00",
       "verbatim_quote": "The mural will be up for two years, January 2026 \u2013 2028, and will be\nmaintained by local artists, Paint the Void, and Mid-Market Foundation.",
       "title": "Orpheum Theater mural by eL Seed",
       "document_title": "San Francisco Arts Commission Commitment",
@@ -28369,7 +28405,7 @@
       "source_hash": "cdadcca5bcfe3b097101bd6082cc5b86bf98a2278e7acdd5cbe04efec204ae99",
       "source_type": "official_record",
       "source_tier": "Official",
-      "fetched_at": null,
+      "fetched_at": "2026-11-25T01:13:57.160221+00:00",
       "verbatim_quote": "The Bay Area women\u2019s professional soccer team, Bay FC, will soon break ground on a training facility on Treasure Island that will open in 2027.",
       "title": "Bay FC Treasure Island training facility",
       "document_title": "Bay FC Commitment",
@@ -28380,7 +28416,19 @@
         "sf": 2,
         "interesting": 2
       },
-      "advocate_bundles": {},
+      "advocate_bundles": {
+        "kept": {
+          "claims": [
+            {
+              "quote": "Bay FC began pitch installation, laying three training fields that will support daily training and player development.",
+              "source_url": "https://bayfc.com/lp/performance-center/"
+            }
+          ]
+        },
+        "broken": {
+          "claims": []
+        }
+      },
       "checks": [
         {
           "check": "authenticity_domain",
@@ -28578,7 +28626,7 @@
       "source_hash": "67528f8db9e7eff3ccb23707496ca4b407a95987b506fb517e586db27c48f491",
       "source_type": "official_record",
       "source_tier": "Official",
-      "fetched_at": null,
+      "fetched_at": "2026-11-25T01:30:35.088870+00:00",
       "verbatim_quote": "Construction is expected to be completed in early 2027.",
       "title": "1515 South Van Ness affordable housing",
       "document_title": "Mayor's Office of Housing and Community Development Commitment",
@@ -28589,7 +28637,19 @@
         "sf": 2,
         "interesting": 2
       },
-      "advocate_bundles": {},
+      "advocate_bundles": {
+        "kept": {
+          "claims": [
+            {
+              "quote": "On the residential floors, crews are continuing with flooring, cabinetry, painting, and other finish work inside the future homes.",
+              "source_url": "https://1515svn.org/newsletter-%2321-9%2F30%2F26-1"
+            }
+          ]
+        },
+        "broken": {
+          "claims": []
+        }
+      },
       "checks": [
         {
           "check": "authenticity_domain",
@@ -28787,7 +28847,7 @@
       "source_hash": "366d81f74cb44876c80df91efc6bb20138c8cfa9759dfa45029b936a1d18225d",
       "source_type": "official_record",
       "source_tier": "Official",
-      "fetched_at": null,
+      "fetched_at": "2026-11-25T01:36:51.498938+00:00",
       "verbatim_quote": "City\u2019s Housing Trust Fund, which will invest $1.5 billion in affordable housing production and housing \nprograms over the next 30 years, as well as local General Fund money to support a wide range of \nservices\u2014in FY21-22, this included $67.4 million in grant funding to community-based organizations.",
       "title": "MOHCD Housing Trust Fund 30-year investment",
       "document_title": "Mayor's Office of Housing and Community Development Commitment",
@@ -28969,7 +29029,7 @@
       "source_hash": "b257bc750b9591f426c6f94478f51999ab41ec6f276eb233584626422783c862",
       "source_type": "official_record",
       "source_tier": "Official",
-      "fetched_at": null,
+      "fetched_at": "2026-11-25T01:27:08.484817+00:00",
       "verbatim_quote": "It is anticipated that 180 Jones will be move-in ready by late 2023.",
       "title": "180 Jones Street affordable housing",
       "document_title": "Mayor's Office of Housing and Community Development Commitment",
@@ -29151,7 +29211,7 @@
       "source_hash": "8c7f58cd496d336e634e76b336b87834f1674ce845636923b3daa9bc1fd73875",
       "source_type": "official_record",
       "source_tier": "News",
-      "fetched_at": null,
+      "fetched_at": "2026-11-25T01:12:59.797008+00:00",
       "verbatim_quote": "5 Pending changes to federal tax credit regulations, which will be necessary to compete effectively for State funding resources, MOHCD projects that\nthese 2,679 units will be delivered by 2030.",
       "title": "MOHCD 2,679 affordable units by 2030",
       "document_title": "Mayor's Office of Housing and Community Development Commitment",
@@ -29333,7 +29393,7 @@
       "source_hash": "4d2bd7e01496e1be28d6fa43a48c98761e3866d5916fa4cb77fd280636b0f15c",
       "source_type": "official_record",
       "source_tier": "News",
-      "fetched_at": null,
+      "fetched_at": "2026-11-25T01:37:47.185873+00:00",
       "verbatim_quote": "The analysis and outreach completed as part of the HAS will inform the update of the Housing Element \nfor 2022.",
       "title": "Housing Element update for 2022",
       "document_title": "San Francisco Planning Department Commitment",
@@ -29515,7 +29575,7 @@
       "source_hash": "945ff6a2af2a484fbdd069a7b71a13f9417900f8af61cfaef35d1085d8f1de68",
       "source_type": "official_record",
       "source_tier": "Official",
-      "fetched_at": null,
+      "fetched_at": "2026-11-25T01:25:46.485079+00:00",
       "verbatim_quote": "In addition to the $5 million investment in prevention funding, Mayor Breed will continue the progress being made to open over 300 new shelter beds this year, and an additional 500 beds in 2020.",
       "title": "New shelter beds in 2019 and 2020",
       "document_title": "Office of the Mayor Commitment",
@@ -29697,7 +29757,7 @@
       "source_hash": "dbaf22e4adb54b401de55cb4c3292de71e4223014ccdb0617850e8a0588e76e2",
       "source_type": "official_record",
       "source_tier": "Official",
-      "fetched_at": null,
+      "fetched_at": "2026-11-25T01:14:49.588212+00:00",
       "verbatim_quote": "Transportation Sector Climate Action Strategy, which set an aggressive goal of 80 percent of travel\ndone by sustainable modes by 2030.",
       "title": "Transportation Sector Climate Action Strategy 80 percent goal",
       "document_title": "San Francisco Municipal Transportation Agency Commitment",
@@ -29879,7 +29939,7 @@
       "source_hash": "a61d7889242d1c6522c6985d4c1ef133e91f4160484e4e9a654e3d936f0f25e5",
       "source_type": "official_record",
       "source_tier": "Official",
-      "fetched_at": null,
+      "fetched_at": "2026-11-25T01:38:10.590792+00:00",
       "verbatim_quote": "Construction has now begun and will run through 2030.",
       "title": "Potrero Yard Modernization Project",
       "document_title": "San Francisco Municipal Transportation Agency Commitment",
@@ -30061,7 +30121,7 @@
       "source_hash": "996885ad50c690f30db49fb1a5b9a42157482b8ea66414113ea6f2775760b3f1",
       "source_type": "official_record",
       "source_tier": "Official",
-      "fetched_at": null,
+      "fetched_at": "2026-11-25T01:28:34.776431+00:00",
       "verbatim_quote": "Several grantees have already opened their doors \u2014 including Chicken Fried Palace, a Mission diner, Freshroll, a fast-casual Vietnamese restaurant in SoMa, and Steet Taco, Mexican street food in SoMA \u2014 and all 2026 recipients are expected to be open by 2027.",
       "title": "Small Business Opportunity Grant storefront openings",
       "document_title": "Office of Economic and Workforce Development Commitment",
@@ -30243,7 +30303,7 @@
       "source_hash": "4b5c150d743ca6ccc6dbb5983c8dc5f16879fe63b2e61aced393831fd787e557",
       "source_type": "official_record",
       "source_tier": "Official",
-      "fetched_at": null,
+      "fetched_at": "2026-11-25T01:35:04.403031+00:00",
       "verbatim_quote": "Eight artworks commissioned in 2015 will\ncome into the Civic Art Collection in 2026 at\ncompletion of transfer.",
       "title": "Eight Bayview Shipyard artworks into Civic Art Collection",
       "document_title": "San Francisco Arts Commission Commitment",
@@ -30425,7 +30485,7 @@
       "source_hash": "cdadcca5bcfe3b097101bd6082cc5b86bf98a2278e7acdd5cbe04efec204ae99",
       "source_type": "official_record",
       "source_tier": "Official",
-      "fetched_at": null,
+      "fetched_at": "2026-11-25T01:16:34.729594+00:00",
       "verbatim_quote": "Nearly 1,000 homes are now open or under construction on Treasure Island and neighboring Yerba Buena Island with more than 1,200 market-rate and affordable units set to be completed by the end of 2025.",
       "title": "Treasure Island and Yerba Buena Island new homes",
       "document_title": "Treasure Island Development Authority Commitment",
@@ -30606,7 +30666,7 @@
       "source_hash": "3fbe641653c3e75f716dd0e1c776d59d244204e8a7583d5321221d72fa9340d3",
       "source_type": "official_record",
       "source_tier": "Official",
-      "fetched_at": null,
+      "fetched_at": "2026-11-25T01:33:56.852336+00:00",
       "verbatim_quote": "Financing Plan, which is expected to be final in Fall 2025.",
       "title": "Financing plan for downtown conversion district",
       "document_title": "Office of Economic and Workforce Development Commitment",
@@ -30788,7 +30848,7 @@
       "source_hash": "9dae2f193c85887631efce00684a079e0e208830d687300df98d077c8823ec8b",
       "source_type": "official_record",
       "source_tier": "News",
-      "fetched_at": null,
+      "fetched_at": "2026-11-25T01:32:31.257231+00:00",
       "verbatim_quote": "The department has provided a range of supportive policies (see Attachments 5-8), including a draft notice \nfor the Management Dashboard Pilot in the Southern District that is scheduled to go live in the first quarter \nof 2025.",
       "title": "SFPD Management Dashboard pilot in Southern District",
       "document_title": "San Francisco Police Department Commitment",
@@ -30970,7 +31030,7 @@
       "source_hash": "366d81f74cb44876c80df91efc6bb20138c8cfa9759dfa45029b936a1d18225d",
       "source_type": "official_record",
       "source_tier": "Official",
-      "fetched_at": null,
+      "fetched_at": "2026-11-25T01:36:49.400338+00:00",
       "verbatim_quote": "An update to the Inclusionary Manual will be produced in early 2024.",
       "title": "Inclusionary Manual update",
       "document_title": "Mayors Office of Housing and Community Development Commitment",
@@ -31152,7 +31212,7 @@
       "source_hash": "599a5eba78dca378f2e51b92afc131da1b3cd81cb1d019b79a09562adad594ff",
       "source_type": "official_record",
       "source_tier": "Official",
-      "fetched_at": null,
+      "fetched_at": "2026-11-25T01:17:38.991295+00:00",
       "verbatim_quote": "DPH\u2019s Office of Health Equity will be starting a youth focused career development pipeline \nprogram, and has demonstrated commitment to prioritizing foster youth in FY 22-23.",
       "title": "DPH youth career development pipeline program",
       "document_title": "San Francisco Department of Public Health Commitment",
@@ -31335,7 +31395,7 @@
       "source_hash": "50b1cff4be376a8b8b8dc422f8fb2e79c4d9489bfdb4a90adeee76d956d8ca05",
       "source_type": "official_record",
       "source_tier": "News",
-      "fetched_at": null,
+      "fetched_at": "2026-11-25T01:27:03.678856+00:00",
       "verbatim_quote": "10035733 EFWS Studies:\n\u2022 Future fire water demands and seawater supply \nstudies are expected to be completed by June 2021.",
       "title": "Fire water supply and seawater studies",
       "document_title": "San Francisco Public Utilities Commission Commitment",
@@ -31517,7 +31577,7 @@
       "source_hash": "52698f59e87a38fb49c3e76ad15fed24b65112f9974ffd1deeb1cd695bc5e957",
       "source_type": "official_record",
       "source_tier": "Official",
-      "fetched_at": null,
+      "fetched_at": "2026-11-25T01:15:31.778805+00:00",
       "verbatim_quote": "Furthermore, the SFMTA and the Department of Public Health (DPH) will be analyzing and developing policy recommendations on limiting right turns at red lights by Spring 2020.",
       "title": "Left-turn traffic calming pilots at eight intersections",
       "document_title": "San Francisco Municipal Transportation Agency Commitment",
@@ -31699,7 +31759,7 @@
       "source_hash": "945ff6a2af2a484fbdd069a7b71a13f9417900f8af61cfaef35d1085d8f1de68",
       "source_type": "official_record",
       "source_tier": "Official",
-      "fetched_at": null,
+      "fetched_at": "2026-11-25T01:14:29.132087+00:00",
       "verbatim_quote": "San Francisco will also open 300 new units of supportive housing in 2019, which have already been funded, and there are over 1,000 more units in the pipeline.",
       "title": "300 new supportive housing units in 2019",
       "document_title": "Office of the Mayor Commitment",
@@ -31881,7 +31941,7 @@
       "source_hash": "9e23a0228cb1115317f2bc39bcce4a17a36d4825c754d717420186b4c0b99a95",
       "source_type": "official_record",
       "source_tier": "Official",
-      "fetched_at": null,
+      "fetched_at": "2026-11-25T01:18:45.178584+00:00",
       "verbatim_quote": "Once the final of five construction and development phases is completed in 2029, the Potrero Hill Master Plan will result in between 1,400 and 1,700 units, 65% of which will be affordable.",
       "title": "Potrero Hill Master Plan HOPE SF build-out",
       "document_title": "Mayors Office of Housing and Community Development Commitment",
@@ -32063,7 +32123,7 @@
       "source_hash": "85353810f810eddafb6bd61e0069ff903d9e6548340cfe96e2d743aa85740b4e",
       "source_type": "official_record",
       "source_tier": "News",
-      "fetched_at": null,
+      "fetched_at": "2026-11-25T01:36:39.413191+00:00",
       "verbatim_quote": "The construction is expected to begin in February 2027 and be completed in December 2028.",
       "title": "Freedom West senior housing construction",
       "document_title": "Freedom West Senior Partners, L.P. Commitment",
@@ -32244,7 +32304,7 @@
       "source_hash": "089424f311e7179445e09301836f4b3f58383d9759c8f69208fe59522a263f20",
       "source_type": "official_record",
       "source_tier": "Official",
-      "fetched_at": null,
+      "fetched_at": "2026-11-25T01:13:07.818700+00:00",
       "verbatim_quote": "He affirmed the City\u2019s commitment to the\nfuture of the site and stated that the Arts Commission, the Mayor\u2019s Office,\nand District 9 Supervisor are working with community partners to plan for\nlong-term stewardship, including a major seismic and life-safety renovation\nanticipated to begin in 2027.",
       "title": "Mission Cultural Center for Latino Arts renovation",
       "document_title": "San Francisco Arts Commission Commitment",
@@ -32425,7 +32485,7 @@
       "source_hash": "fbf1eb9d8a88c8e813c0a089078bb9c0523a0df04c95f9c2139459c19884bfea",
       "source_type": "official_record",
       "source_tier": "Official",
-      "fetched_at": null,
+      "fetched_at": "2026-11-25T01:31:49.363108+00:00",
       "verbatim_quote": "The project is expected to be completed in mid-2026.",
       "title": "SFO International Terminal roof and solar project",
       "document_title": "San Francisco International Airport Commitment",
@@ -32606,7 +32666,7 @@
       "source_hash": "45db49754051056b870623917602668aa55c0dc3d0ad05de7c8ba239ff926fbe",
       "source_type": "official_record",
       "source_tier": "News",
-      "fetched_at": null,
+      "fetched_at": "2026-11-25T01:28:47.108209+00:00",
       "verbatim_quote": "Contract Bid and Award Dates\n\u2022 Anticipated to bid Winter 2025\n\u2022 Anticipated to award by early 2026.",
       "title": "Lower Alemany stormwater project bid and award",
       "document_title": "San Francisco Public Utilities Commission Commitment",
@@ -32788,7 +32848,7 @@
       "source_hash": "e8e954bd59c48e34ae32b9fa1cab132d19fbd8ea0ca3443cff548c0cb0f58875",
       "source_type": "official_record",
       "source_tier": "Official",
-      "fetched_at": null,
+      "fetched_at": "2026-11-25T01:39:09.321958+00:00",
       "verbatim_quote": "The Mayor will sign this measure onto the March 2024 ballot, where it would need a simple majority to pass into law.",
       "title": "Safer San Francisco public safety ballot measure",
       "document_title": "Office of the Mayor Commitment",
@@ -32799,7 +32859,19 @@
         "sf": 2,
         "interesting": 2
       },
-      "advocate_bundles": {},
+      "advocate_bundles": {
+        "kept": {
+          "claims": [
+            {
+              "quote": "E on the ballot to give police more tools and put new limits on the Police Commission.",
+              "source_url": "https://www.sfchronicle.com/sf/article/sf-march-election-prop-e-breed-police-ballot-18693892.php"
+            }
+          ]
+        },
+        "broken": {
+          "claims": []
+        }
+      },
       "checks": [
         {
           "check": "authenticity_domain",
@@ -32981,7 +33053,7 @@
       "source_hash": "5697df3736cf4c4e98d699ea10e51360e6c42b65f166fd64a115d9fdcf23548d",
       "source_type": "official_record",
       "source_tier": "Official",
-      "fetched_at": null,
+      "fetched_at": "2026-11-25T01:24:42.583246+00:00",
       "verbatim_quote": "Two affordable projects totaling 185 units (including a total of \nthree manager\u2019s units) in Hunters Point Shipyard Phase 1 are starting construction \nthis May and will be completed in 2025.",
       "title": "Hunters Point Shipyard Phase 1 affordable housing",
       "document_title": "Office of Community Investment and Infrastructure Commitment",
@@ -33163,7 +33235,7 @@
       "source_hash": "60942631abc476a01e575dd1bd70a5ee537872ad7b239537aaf7765f02c987b8",
       "source_type": "official_record",
       "source_tier": "Official",
-      "fetched_at": null,
+      "fetched_at": "2026-11-25T01:18:27.940711+00:00",
       "verbatim_quote": "By the end of FY22-23, given resources already operating or under development, San Francisco\u2019s \nhomelessness response system will include 12,813 permanent housing units/slots for adult \nhouseholds and 2,947 units for families with children.",
       "title": "San Francisco homeless response permanent housing units",
       "document_title": "Department of Homelessness and Supportive Housing Commitment",
@@ -33344,7 +33416,7 @@
       "source_hash": "1de66d4a16a214bd6e50399a96da20dbd23936d24f81d4c15af94ce0de2faa79",
       "source_type": "official_record",
       "source_tier": "News",
-      "fetched_at": null,
+      "fetched_at": "2026-11-25T01:26:03.474620+00:00",
       "verbatim_quote": "Pending environmental review and SFPUC Commission approvals, \nconstruction is anticipated to start in 2025 with an expected duration \nof 3 years.",
       "title": "Lower Alemany stormwater project construction",
       "document_title": "San Francisco Public Utilities Commission Commitment",
@@ -33525,7 +33597,7 @@
       "source_hash": "2a393a4db6463abc46dc30fa8c474521ddf71152c5850bd6ee603109cf9fe059",
       "source_type": "official_record",
       "source_tier": "News",
-      "fetched_at": null,
+      "fetched_at": "2026-11-25T01:14:54.271866+00:00",
       "verbatim_quote": "SFMTA has informed SFPUC that they will restart the design effort for Phase 2 in 2022.",
       "title": "Phase 2 design restart for SFMTA and SFPUC project",
       "document_title": "SFMTA Commitment",
@@ -33707,7 +33779,7 @@
       "source_hash": "74e8095ea6e156c00243da8d924bbbb587ee1cc6eb01319e0b9882521a9f13f0",
       "source_type": "official_record",
       "source_tier": "News",
-      "fetched_at": null,
+      "fetched_at": "2026-11-25T01:28:22.851134+00:00",
       "verbatim_quote": "The Board is expected to review a draft policy in March 2027.",
       "title": "Neighborhood-based student assignment draft policy",
       "document_title": "San Francisco Unified School District Commitment",
@@ -33889,7 +33961,7 @@
       "source_hash": "05babe1adc6fe204d1ef73f75cae311e8bd72131b695e54ff32a6fb815cf461d",
       "source_type": "official_record",
       "source_tier": "Official",
-      "fetched_at": null,
+      "fetched_at": "2026-11-25T01:12:58.076885+00:00",
       "verbatim_quote": "After successfully hosting six FIFA World Cup matches this summer, the Super Bowl in February, and NBA All-Star Weekend last year, San Francisco will welcome the [WNBA All-Star](https://www.sf.gov/news-mayor-luries-statement-on-san-francisco-winning-2027-wnba-all-star-game) and [MLB All-Star](https://www.sf.gov/news-mayor-luries-statement-on-san-francisco-winning-2028-mlb-all-star-game) games in 2027 and 2028.",
       "title": "WNBA and MLB All-Star games in San Francisco",
       "document_title": "Office of the Mayor Commitment",
@@ -34071,7 +34143,7 @@
       "source_hash": "09283ca897c02676752f92b3bbf6795b82ee5f15ddc5534d99f699578799388d",
       "source_type": "official_record",
       "source_tier": "Official",
-      "fetched_at": null,
+      "fetched_at": "2026-11-25T01:30:48.901388+00:00",
       "verbatim_quote": "It will be on view at Civic Center Plaza from September 28, 2026 through April \n4, 2027.",
       "title": "Akua sculpture at Civic Center Plaza",
       "document_title": "San Francisco Arts Commission Commitment",
@@ -34253,7 +34325,7 @@
       "source_hash": "8adef8b4105eaaea69382a1582e72a0cff1bf36abf4170b1e243ec27bd38b725",
       "source_type": "official_record",
       "source_tier": "News",
-      "fetched_at": null,
+      "fetched_at": "2026-11-25T01:15:15.472713+00:00",
       "verbatim_quote": "Mission Bay Elementary is planned to grow into a full TK\u20135 school with Preschool by 2032.",
       "title": "Mission Bay Elementary growth to TK\u20135",
       "document_title": "San Francisco Unified School District Commitment",
@@ -34435,7 +34507,7 @@
       "source_hash": "d6730f38d10ec078dd22aa09b8cca7dc2097373f3fe2a67d16c1eb479e117e6f",
       "source_type": "official_record",
       "source_tier": "News",
-      "fetched_at": null,
+      "fetched_at": "2026-11-25T01:20:49.407085+00:00",
       "verbatim_quote": "SFTP 2050+ will be released in 2026 and will include updated modeling and a focused look\nat transportation within the Housing Opportunity Areas.",
       "title": "San Francisco Transportation Plan 2050+",
       "document_title": "San Francisco County Transportation Authority Commitment",
@@ -34617,7 +34689,7 @@
       "source_hash": "d026f2a68a1e1d3f6b016a18c90c61ba08951261031a95ad406c33f343b0148e",
       "source_type": "official_record",
       "source_tier": "Official",
-      "fetched_at": null,
+      "fetched_at": "2026-11-25T01:33:33.040570+00:00",
       "verbatim_quote": "Potrero Block B is expected to welcome its first residents in fall 2024 and will be the second new affordable housing project to break ground as part of the Potrero Hill Master Plan.",
       "title": "Potrero Block B affordable housing",
       "document_title": "Mayor's Office of Housing and Community Development Commitment",
@@ -34799,7 +34871,7 @@
       "source_hash": "0dc4498a845912811bc0f1cb6c9b19defec9d149ce96f21e44e5e56974d675d8",
       "source_type": "official_record",
       "source_tier": "News",
-      "fetched_at": null,
+      "fetched_at": "2026-11-25T01:14:10.042227+00:00",
       "verbatim_quote": "Detail design will wrap at the end of this year, and construction is expected to begin by December 2023 once necessary permits are received.",
       "title": "Mission Bay school detailed design and construction",
       "document_title": "San Francisco Unified School District Commitment",
@@ -34981,7 +35053,7 @@
       "source_hash": "dbaf22e4adb54b401de55cb4c3292de71e4223014ccdb0617850e8a0588e76e2",
       "source_type": "official_record",
       "source_tier": "Official",
-      "fetched_at": null,
+      "fetched_at": "2026-11-25T01:25:56.351895+00:00",
       "verbatim_quote": "Starting in 2025, we will only purchase all-electric buses in an effort to meet the goal for an all-\nelectric bus fleet by 2035.",
       "title": "Muni all-electric bus purchases from 2025",
       "document_title": "San Francisco Municipal Transportation Agency Commitment",
@@ -35163,7 +35235,7 @@
       "source_hash": "e5baf4f75916c61c111814ba54ec9a467a9e4be93e1dd394f6977376e0a16eb3",
       "source_type": "official_record",
       "source_tier": "News",
-      "fetched_at": null,
+      "fetched_at": "2026-11-25T01:56:38.387645+00:00",
       "verbatim_quote": "The work is expected to be completed in fall 2026.",
       "title": "Sewer improvement project completion",
       "document_title": "San Francisco Public Utilities Commission Commitment",
@@ -35345,7 +35417,7 @@
       "source_hash": "ec40a3e49d4c77ecf7d03f25224637f1c00b84a514d0ca5f6aa61796b9942109",
       "source_type": "official_record",
       "source_tier": "Official",
-      "fetched_at": null,
+      "fetched_at": "2026-11-25T01:47:44.752077+00:00",
       "verbatim_quote": "By the end \nof the summer, Bay Wheels bikeshare services will be available on both islands, with new public \ntransportation connections and enhancements in pedestrian and cycling pathways in progress to be \ncompleted in 2027.",
       "title": "Treasure Island transit and bikeshare connections",
       "document_title": "Treasure Island Development Authority Commitment",
@@ -35527,7 +35599,7 @@
       "source_hash": "e227377474c5d55c92a679d4fe62327611267dbf36285fa4eaee3d851bf27a62",
       "source_type": "official_record",
       "source_tier": "Official",
-      "fetched_at": null,
+      "fetched_at": "2026-11-25T01:41:08.797094+00:00",
       "verbatim_quote": "A fifth behavioral health building on Treasure Island, \n\nslated to break ground in late 2026 and open in 2028\n\n4\n\n1660 Mission Street",
       "title": "Treasure Island Behavioral Health Building",
       "document_title": "San Francisco Department of Public Health Commitment",
@@ -35709,7 +35781,7 @@
       "source_hash": "2d4ab9b435a491089cf9a53075aafc9e49b20214a71d5b2bfae5eccd3655c4c8",
       "source_type": "official_record",
       "source_tier": "Official",
-      "fetched_at": null,
+      "fetched_at": "2026-11-25T01:58:38.210215+00:00",
       "verbatim_quote": "Release a 2025 High Injury Network draft plan to enhance safety with tools such as providing separation, signal timing optimization, physical barriers, and additional deployment of turn and traffic calming tools.",
       "title": "2025 High Injury Network draft plan",
       "document_title": "Office of the Mayor Commitment",
@@ -35891,7 +35963,7 @@
       "source_hash": "53697ac59064d1130f36de384bb470ac2df5263a1eae609f42f7c6d240754b1c",
       "source_type": "official_record",
       "source_tier": "Official",
-      "fetched_at": null,
+      "fetched_at": "2026-11-25T01:37:51.659033+00:00",
       "verbatim_quote": "This ground lease will be in effect until the City accepts the\ninfrastructure through a Board of Supervisors action, which is expected in 2024.",
       "title": "Potrero HOPE SF Phase 1A3 ground lease",
       "document_title": "San Francisco Housing Authority Commitment",
@@ -36073,7 +36145,7 @@
       "source_hash": "845940af2aaca292d83a960f9a9848f1ca3353c7d5e8d923cb7950bc25a9587f",
       "source_type": "official_record",
       "source_tier": "News",
-      "fetched_at": null,
+      "fetched_at": "2026-11-25T01:42:08.642198+00:00",
       "verbatim_quote": "The next GO bond is expected to be presented to San Francisco voters in 2024.",
       "title": "SFUSD facilities master plan and next GO bond",
       "document_title": "San Francisco Unified School District Commitment",
@@ -36254,7 +36326,7 @@
       "source_hash": "cd8e6519e30ed1c6b46e3b4e375dbc18fd1e3814f9941db28dcb5e5c6ad3efcf",
       "source_type": "official_record",
       "source_tier": "Official",
-      "fetched_at": null,
+      "fetched_at": "2026-11-25T01:51:31.386458+00:00",
       "verbatim_quote": "Predevelopment activity is expected to begin by the end of 2022.",
       "title": "Potrero HOPE SF Block R and Q predevelopment",
       "document_title": "Mayor's Office of Housing and Community Development Commitment",
@@ -36436,7 +36508,7 @@
       "source_hash": "52698f59e87a38fb49c3e76ad15fed24b65112f9974ffd1deeb1cd695bc5e957",
       "source_type": "official_record",
       "source_tier": "Official",
-      "fetched_at": null,
+      "fetched_at": "2026-11-25T01:50:18.555746+00:00",
       "verbatim_quote": "These pilots will be installed and evaluated at eight intersections by early 2020.",
       "title": "Left-turn traffic calming pilot evaluations",
       "document_title": "San Francisco Municipal Transportation Agency Commitment",
@@ -36447,7 +36519,19 @@
         "sf": 2,
         "interesting": 2
       },
-      "advocate_bundles": {},
+      "advocate_bundles": {
+        "kept": {
+          "claims": [
+            {
+              "quote": "SFMTA conducted a pilot in Fall 2020, where they installed designs to force driver to turn more slowly, which allows them to drive more carefully.",
+              "source_url": "https://www.sf.gov/news--mayor-breed-and-city-officials-mark-10-years-vision-zero-and-next-steps-street-safety"
+            }
+          ]
+        },
+        "broken": {
+          "claims": []
+        }
+      },
       "checks": [
         {
           "check": "authenticity_domain",
@@ -36629,7 +36713,7 @@
       "source_hash": "dc6d436ca5ba01db2d777f90bb0934b10fb19004792cc933d2f54f76be477ba1",
       "source_type": "official_record",
       "source_tier": "News",
-      "fetched_at": null,
+      "fetched_at": "2026-11-25T01:40:33.271988+00:00",
       "verbatim_quote": "The Shoreline Plan will begin in 2026 and is anticipated to be completed by late 2028, plus local adoptions\nand regulatory approval by both CCC and BCDC in early 2029.",
       "title": "Shoreline Adaptation Plan",
       "document_title": "San Francisco Planning Department Commitment",
@@ -36811,7 +36895,7 @@
       "source_hash": "ec40a3e49d4c77ecf7d03f25224637f1c00b84a514d0ca5f6aa61796b9942109",
       "source_type": "official_record",
       "source_tier": "Official",
-      "fetched_at": null,
+      "fetched_at": "2026-11-25T01:48:55.313627+00:00",
       "verbatim_quote": "Bristol Below Market Rate Condominium is for sale now\n\u2022 The Senior Housing Building will have 60 Affordable Units for rent in 2028\n\u2022 IC4.3 will have 59 Affordable Units for rent in 2028",
       "title": "Treasure Island senior and below-market housing for rent",
       "document_title": "Treasure Island Development Authority Commitment",
@@ -36993,7 +37077,7 @@
       "source_hash": "b3438585edd6f80ff514b7227bd7484ab277b38ff0907533901a0cddab081c35",
       "source_type": "official_record",
       "source_tier": "Official",
-      "fetched_at": null,
+      "fetched_at": "2026-11-25T01:59:26.882339+00:00",
       "verbatim_quote": "The project, which is scheduled to be completed in 2029, is expected to create more than 450 construction jobs, with local residents performing 30% of the work hours and 50% of the apprentice work hours.",
       "title": "Bayview Hunters Point fire department training campus",
       "document_title": "San Francisco Public Works Commitment",
@@ -37175,7 +37259,7 @@
       "source_hash": "9afd605dffde26b8d833afc2df7bf59790079e6f3bf41f2dc2dcbfba50771e22",
       "source_type": "official_record",
       "source_tier": "Official",
-      "fetched_at": null,
+      "fetched_at": "2026-11-25T01:56:15.307771+00:00",
       "verbatim_quote": "The bond is expected to be on the June 2026 ballot and is being advanced from 2028 to 2026 to address urgent seismic needs.",
       "title": "Public safety and infrastructure bond for June 2026 ballot",
       "document_title": "Office of the Mayor Commitment",
@@ -37357,7 +37441,7 @@
       "source_hash": "fb8ae83a7637efd71e7c2bcc9647e4bf368058712028c2d7c66bbf8d1d88a648",
       "source_type": "official_record",
       "source_tier": "Official",
-      "fetched_at": null,
+      "fetched_at": "2026-11-25T01:51:12.884570+00:00",
       "verbatim_quote": "The department plans to receive 1,100 sets of non-PFAS turnout gear, one set for every frontline suppression member, by December 31, 2025.",
       "title": "Fire Department non-PFAS turnout gear",
       "document_title": "San Francisco Fire Department Commitment",
@@ -37540,7 +37624,7 @@
       "source_hash": "f47b3059d93e50110f5e1a28892d1984c16ca080f75ffcc66b6f717f6879840a",
       "source_type": "official_record",
       "source_tier": "Official",
-      "fetched_at": null,
+      "fetched_at": "2026-11-25T01:41:22.402576+00:00",
       "verbatim_quote": "The agency is currently\nworking on a data-driven proactive traffic calming program that\ndelivers the greatest safety benefits and aims to have it\nimplemented by December 2026.",
       "title": "Data-driven proactive traffic calming program",
       "document_title": "San Francisco Municipal Transportation Agency Commitment",
@@ -37721,7 +37805,7 @@
       "source_hash": "ae0080f3709638afdc3751dbb9f56d8a227a0a8806ba37bbd82234ca10ed53a7",
       "source_type": "official_record",
       "source_tier": "Official",
-      "fetched_at": null,
+      "fetched_at": "2026-11-25T01:53:10.022570+00:00",
       "verbatim_quote": "She noted the \nartwork is currently scheduled to be installed in spring of 2024 with \nthe terminal opening to the public in Summer 2024.",
       "title": "Harvey Milk Terminal 1 atrium mural",
       "document_title": "San Francisco Arts Commission Commitment",
@@ -37903,7 +37987,7 @@
       "source_hash": "02f8a3673fd63fabda9fbe03c940e81b062bf3ee58474e6a04b1eb12eeea13b4",
       "source_type": "official_record",
       "source_tier": "Official",
-      "fetched_at": null,
+      "fetched_at": "2026-11-25T01:52:25.385726+00:00",
       "verbatim_quote": "It is anticipated that 78 Haight will be move-in ready by late 2023.",
       "title": "78 Haight Street affordable housing",
       "document_title": "Mayor's Office of Housing and Community Development Commitment",
@@ -37914,7 +37998,19 @@
         "sf": 2,
         "interesting": 2
       },
-      "advocate_bundles": {},
+      "advocate_bundles": {
+        "kept": {
+          "claims": [
+            {
+              "quote": "SAN FRANCISCO** \u2013 Mayor Daniel Lurie today celebrated the grand opening of 78 Haight Street, a new 64\u2011unit affordable housing community in Hayes Valley that provides permanent homes and comprehensive support services for transitional\u2011age youth and low\u2011income families.",
+              "source_url": "https://www.sf.gov/news-mayor-lurie-opens-64-new-affordable-homes-for-transitional-age-youth-low-income-families"
+            }
+          ]
+        },
+        "broken": {
+          "claims": []
+        }
+      },
       "checks": [
         {
           "check": "authenticity_domain",
@@ -38095,7 +38191,7 @@
       "source_hash": "cd8e6519e30ed1c6b46e3b4e375dbc18fd1e3814f9941db28dcb5e5c6ad3efcf",
       "source_type": "official_record",
       "source_tier": "Official",
-      "fetched_at": null,
+      "fetched_at": "2026-11-25T01:58:08.028301+00:00",
       "verbatim_quote": "Third issuance expenditure \nschedule is largely driven by $25M allocation to educator housing at 43rd & Irving now expected \nto begin construction in the fall of 2022.",
       "title": "Educator housing at 43rd and Irving",
       "document_title": "Mayor's Office of Housing and Community Development Commitment",
@@ -38276,7 +38372,7 @@
       "source_hash": "0c9a8d07c745fa60aff95023623b8b2dce122b27223de87e7a0d73e03144b442",
       "source_type": "official_record",
       "source_tier": "Official",
-      "fetched_at": null,
+      "fetched_at": "2026-11-25T01:39:00.129645+00:00",
       "verbatim_quote": "Following Board approval, the Airport\u2019s Director of Revenue Development & Management, \nCheryl Nashir, expects ProperFood SFO Airport will begin its estimated five-month construction \nperiod sometime in January 2022 or February 2022, and ultimately open the store between June \n2022 and July 2022.",
       "title": "ProperFood SFO Terminal 1 store",
       "document_title": "San Francisco International Airport Commitment",
@@ -38457,7 +38553,7 @@
       "source_hash": "e274b663a95a72a8c6dd806420fbc184f02b2e64734333a0b4890e981277eb9f",
       "source_type": "official_record",
       "source_tier": "Official",
-      "fetched_at": null,
+      "fetched_at": "2026-11-25T01:43:30.837474+00:00",
       "verbatim_quote": "Once completed in late 2021, 1064 Mission will also house the City\u2019s new Homeless Services Center, including the San Francisco Homeless Outreach Team, the Street Medicine Team, and the relocated Department of Public Health Urgent Care Clinic.",
       "title": "1064 Mission Street supportive housing",
       "document_title": "Mayor's Office of Housing and Community Development Commitment",
@@ -38639,7 +38735,7 @@
       "source_hash": "dbaf22e4adb54b401de55cb4c3292de71e4223014ccdb0617850e8a0588e76e2",
       "source_type": "official_record",
       "source_tier": "Official",
-      "fetched_at": null,
+      "fetched_at": "2026-11-25T01:44:28.703123+00:00",
       "verbatim_quote": "By the end of 2019, we will have expanded the fleet by 68 additional vehicles.",
       "title": "Muni Siemens light-rail vehicle fleet expansion",
       "document_title": "San Francisco Municipal Transportation Agency Commitment",
@@ -38821,7 +38917,7 @@
       "source_hash": "34505d446d6ed48cb1d513c16b8574e172ac7cfed4b1ac1016c5bb6903317a4e",
       "source_type": "official_record",
       "source_tier": "Official",
-      "fetched_at": null,
+      "fetched_at": "2026-11-25T01:48:06.518453+00:00",
       "verbatim_quote": "\uf0a7 Four Port land parcels (Parcels A, B, F, and K) will be conveyed in 75\u2010year ground leases \nto developers (see Exhibit 6 below) and the ground lease payments will be prepaid in \n2019 and 2020.",
       "title": "Port land parcels ground leases for development",
       "document_title": "Port of San Francisco Commitment",
@@ -39003,7 +39099,7 @@
       "source_hash": "c8ae3d270ae042d5266525171dea940e3539dd333e9b163d3cf8468826f56a7a",
       "source_type": "official_record",
       "source_tier": "News",
-      "fetched_at": null,
+      "fetched_at": "2026-11-25T01:58:13.641085+00:00",
       "verbatim_quote": "It will open for Pre-K, TK, and Kindergarten students on the first day of the new school year, August 17, 2026, and grow to a 550-student elementary school serving Pre-K through 5th grade.",
       "title": "Mission Bay School opening",
       "document_title": "San Francisco Unified School District Commitment",
@@ -39186,7 +39282,7 @@
       "source_hash": "07c319f6dad46e6f5e2bf387104db1f34fffef40c204e411538fd178503d591d",
       "source_type": "official_record",
       "source_tier": "Official",
-      "fetched_at": null,
+      "fetched_at": "2026-11-25T02:02:37.325780+00:00",
       "verbatim_quote": "From 2026 to 2030, an additional 200 beds will be opened to further strengthen the continuum of care and enhance access to critical services.",
       "title": "DPH 200 additional treatment and care beds",
       "document_title": "San Francisco Department of Public Health Commitment",
@@ -39368,7 +39464,7 @@
       "source_hash": "540877564a59ca0ae18d1d9346dd1122793e925a91e00429909b3ed447a079ab",
       "source_type": "official_record",
       "source_tier": "Official",
-      "fetched_at": null,
+      "fetched_at": "2026-11-25T01:54:14.139513+00:00",
       "verbatim_quote": "Construction at 2970 16th Street is expected to be completed in late 2027, with full occupancy expected by mid-2028.",
       "title": "2970 16th Street affordable housing",
       "document_title": "Mayor's Office of Housing and Community Development Commitment",
@@ -39550,7 +39646,7 @@
       "source_hash": "f47b3059d93e50110f5e1a28892d1984c16ca080f75ffcc66b6f717f6879840a",
       "source_type": "official_record",
       "source_tier": "Official",
-      "fetched_at": null,
+      "fetched_at": "2026-11-25T01:41:20.009589+00:00",
       "verbatim_quote": "Looking ahead, this data will be compiled into a single\ndashboard location by December 2025.",
       "title": "Safe Streets Evaluation dashboard",
       "document_title": "SFMTA Commitment",
@@ -39732,7 +39828,7 @@
       "source_hash": "d4130ca16e4b1d07d01c0ca04e14a498acfe08fb714eda80f268e2e7528a492b",
       "source_type": "official_record",
       "source_tier": "Official",
-      "fetched_at": null,
+      "fetched_at": "2026-11-25T01:40:28.951552+00:00",
       "verbatim_quote": "Long-Term Hiring Goals*: Create funding to hire 220 new officers in the next two years, with an initial goal of reaching at least 1,800 sworn officers by 2024.",
       "title": "SFPD hiring to 1,800 sworn officers by 2024",
       "document_title": "Office of the Mayor Commitment",
@@ -39913,7 +40009,7 @@
       "source_hash": "90962e57a6aae6d02ab847855fe903ca1301bdf1ee6fdbb4d9625c19c3949602",
       "source_type": "official_record",
       "source_tier": "Official",
-      "fetched_at": null,
+      "fetched_at": "2026-11-25T01:52:53.048121+00:00",
       "verbatim_quote": "Seismic Hose Tower Removal at Fire Station 15:  Bidding is currently anticipated to commence \nby mid-2023 with a target construction start date by late 2023.",
       "title": "Fire Station 15 seismic hose tower removal",
       "document_title": "San Francisco Public Works Commitment",
@@ -40095,7 +40191,7 @@
       "source_hash": "00ebc053098654765b60bc9628f2b1464b431f00d1463c285eee1eb8a7f310fc",
       "source_type": "official_record",
       "source_tier": "News",
-      "fetched_at": null,
+      "fetched_at": "2026-11-25T01:45:25.016011+00:00",
       "verbatim_quote": "SFUSD is working with design-build team [McCarthy Building Companies, Inc.](https://protect-us.mimecast.com/s/Wi7nClYXWAHRV7YKHG3zYx) and[ DLR Group](https://protect-us.mimecast.com/s/JYVqCmZ8WBiyg2QYtOF_Li) to deliver the new school project, which is anticipated to open in August of 2025.",
       "title": "Mission Bay school design-build delivery",
       "document_title": "San Francisco Unified School District Commitment",
@@ -40106,7 +40202,19 @@
         "sf": 2,
         "interesting": 2
       },
-      "advocate_bundles": {},
+      "advocate_bundles": {
+        "kept": {
+          "claims": [
+            {
+              "quote": "San Francisco (August 7, 2026) -** The San Francisco Unified School District (SFUSD) celebrated the opening of Mission Bay School on August 6, with a ribbon cutting event to commemorate the grand opening of the school.",
+              "source_url": "https://www.sfusd.edu/about-sfusd/sfusd-news/press-releases/2026-08-07-sfusd-celebrates-milestone-opening-long-awaited-new-school-mission-bay-neighborhood"
+            }
+          ]
+        },
+        "broken": {
+          "claims": []
+        }
+      },
       "checks": [
         {
           "check": "authenticity_domain",
@@ -40288,7 +40396,7 @@
       "source_hash": "aa409b60e43121c2672ba539cdb32ae6f1bd58e568833d6e5ce3ee7353c8e728",
       "source_type": "official_record",
       "source_tier": "Official",
-      "fetched_at": null,
+      "fetched_at": "2026-11-25T02:10:55.655773+00:00",
       "verbatim_quote": "These shovel-ready projects are expected to begin construction in early 2023.",
       "title": "Early 2023 construction starts for affordable housing projects",
       "document_title": "Mayor's Office of Housing and Community Development Commitment",
@@ -40470,7 +40578,7 @@
       "source_hash": "9607c3692d339ec6636970e4ee56f8fde6a943fd7aad6c430bdf26ff2f3a6bc1",
       "source_type": "official_record",
       "source_tier": "Official",
-      "fetched_at": null,
+      "fetched_at": "2026-11-25T02:08:36.314011+00:00",
       "verbatim_quote": "Victoria\u2019s House is scheduled to open and begin receiving clients on August 8, 2022.",
       "title": "Victoria's House residential treatment opening",
       "document_title": "San Francisco Department of Public Health Commitment",
@@ -40653,7 +40761,7 @@
       "source_hash": "ab97d4654c0f17c0ce788ac4019419ab73ca70ff096f4e337862c03654bf3dbb",
       "source_type": "official_record",
       "source_tier": "Official",
-      "fetched_at": null,
+      "fetched_at": "2026-11-25T01:44:27.759734+00:00",
       "verbatim_quote": "Potrero\u2019s first vertical development, 1101 Connecticut (Block X), is complete and fully\nleased; Block B, with approximately 157 units, is in predevelopment and will start construction in 2021.",
       "title": "Potrero Block B construction start",
       "document_title": "Mayor's Office of Housing and Community Development Commitment",
@@ -40664,7 +40772,19 @@
         "sf": 2,
         "interesting": 2
       },
-      "advocate_bundles": {},
+      "advocate_bundles": {
+        "kept": {
+          "claims": [
+            {
+              "quote": "Building permits were issued for the project in June 2020 and construction began in June 2021.",
+              "source_url": "https://media.api.sf.gov/documents/CGOBOC_2019_Affordable_Housing_Bond_123125.pdf"
+            }
+          ]
+        },
+        "broken": {
+          "claims": []
+        }
+      },
       "checks": [
         {
           "check": "authenticity_domain",
@@ -40846,7 +40966,7 @@
       "source_hash": "f1256b536987c7f9e652ec6cd25be4a76782a8dd6f3b3cab5ab66aff56780f20",
       "source_type": "official_record",
       "source_tier": "Official",
-      "fetched_at": null,
+      "fetched_at": "2026-11-25T02:05:27.909055+00:00",
       "verbatim_quote": "Construction is expected to start in 2023.",
       "title": "Mid-Sunset Irving Street affordable housing",
       "document_title": "Mayor's Office of Housing and Community Development Commitment",
@@ -41027,7 +41147,7 @@
       "source_hash": "d2d12e357eb39db7b0f5753d4d34c7150fa369b8905c8f7ba897b1ca4bdb7a0a",
       "source_type": "official_record",
       "source_tier": "Official",
-      "fetched_at": null,
+      "fetched_at": "2026-12-29T04:28:18.722876+00:00",
       "verbatim_quote": "The five-month closure of Runway 28 Left is scheduled to begin on Tuesday, January 16, 2024, and is expected to reopen no later than Monday, July 1, 2024, in advance of the Independence Day weekend and peak summer travel season.",
       "title": "SFO Runway 28 Left reopening by July 1, 2024",
       "document_title": "San Francisco International Airport Commitment",
@@ -41038,7 +41158,19 @@
         "sf": 2,
         "interesting": 2
       },
-      "advocate_bundles": {},
+      "advocate_bundles": {
+        "kept": {
+          "claims": [
+            {
+              "quote": "Runway 28 Left reopened in June 2024, with aircraft now able to exit runways 28 Left and 28 Right more easily and safely after landing.",
+              "source_url": "https://www.flysfo.com/about/finances/fy-2023-2024-annual-report/building-sfo"
+            }
+          ]
+        },
+        "broken": {
+          "claims": []
+        }
+      },
       "checks": [
         {
           "check": "authenticity_domain",

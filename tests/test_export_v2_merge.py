@@ -587,3 +587,23 @@ def test_static_page_marks_only_worked_out_dates_as_derived():
     assert derived({"promise_date_derived": True, "promised_date_note": "derived: byline"})
     assert not derived({"promise_date_derived": False, "promised_date_note": "stated in the source"})
     assert not derived({})
+
+
+def test_outcome_quotes_fill_the_evidence_panel_on_the_side_they_support(base, tmp_path):
+    kept, _ = merged(base, tmp_path / "kept", {
+        "pid": "P901", "verdict": "KEPT", "extra": [DELIVERY], "verifier": {"delivery": True}})
+    bundles = kept["promises"][-1]["advocate_bundles"]
+    assert [c["quote"] for c in bundles["kept"]["claims"]] == [DELIVERY_TEXT]
+    assert bundles["broken"]["claims"] == []
+
+    broken, _ = merged(base, tmp_path / "broken", {
+        "pid": "P901", "verdict": "BROKEN", "verifier": {"delivery": True},
+        "extra": [("DELIVERY", "The library was not built and the plan was cancelled.",
+                   "2025-03-01")]})
+    bundles = broken["promises"][-1]["advocate_bundles"]
+    assert bundles["kept"]["claims"] == [] and len(bundles["broken"]["claims"]) == 1
+
+
+def test_retrieved_date_is_when_the_origin_source_was_saved(base, tmp_path):
+    payload, _ = merged(base, tmp_path, {"pid": "P901"})
+    assert payload["promises"][-1]["fetched_at"] == "2024-01-02T00:00:00+00:00"
