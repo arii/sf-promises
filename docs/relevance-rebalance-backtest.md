@@ -8,7 +8,7 @@ The publish threshold is unchanged: **total >= 5 with `real_promise >= 1`**; res
 | Style | n | pass before | pass after | mean total before | mean total after |
 |---|---|---|---|---|---|
 | capital_project | 61 | 57/61 (93%) | 57/61 (93%) | 7.213 | 7.197 |
-| service_program | 167 | 152/167 (91%) | 152/167 (91%) | 7.174 | 7.234 |
+| service_program | 168 | 153/168 (91%) | 153/168 (91%) | 7.179 | 7.238 |
 
 ## Reading
 
