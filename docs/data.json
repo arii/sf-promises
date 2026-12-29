@@ -2,19 +2,19 @@
   "metadata": {
     "title": "SF Promises",
     "city": "San Francisco",
-    "last_checked": "Nov 25, 2026",
-    "last_updated": "Nov 25, 2026",
+    "last_checked": "Dec 29, 2026",
+    "last_updated": "Dec 29, 2026",
     "github_repo": "https://github.com/arii/sf-promises",
-    "commit_sha": "7f5323f2f9ce2fb675aa8fcb43f376bf763105c5",
+    "commit_sha": "d6b172acff971df90de9b67a0cde42af8589ba19",
     "sqlite_file": "promises.db",
     "sqlite_tables": 20,
-    "exported_at": "2026-11-25T02:25:01Z",
-    "v2_promises_added": 117,
+    "exported_at": "2026-12-29T04:29:24Z",
+    "v2_promises_added": 118,
     "legacy_promises": 50
   },
   "database_status": {
-    "commit_sha": "7f5323f2f9ce2fb675aa8fcb43f376bf763105c5",
-    "tracked_count": 167,
+    "commit_sha": "d6b172acff971df90de9b67a0cde42af8589ba19",
+    "tracked_count": 168,
     "seed_promises_count": 12,
     "total_db_promises": 62,
     "total_db_verdicts": 87,
@@ -3789,12 +3789,12 @@
       "S8",
       "S9"
     ],
-    "id_reconciliation": "167 published (117 from v2 pipeline) \u00b7 13 in quarantine registry \u00b7 38 seeds awaiting intake",
+    "id_reconciliation": "168 published (118 from v2 pipeline) \u00b7 13 in quarantine registry \u00b7 38 seeds awaiting intake",
     "id_scheme": "Ranked #1\u2013#{len(all_promises)} by civic impact, public interest, and verifiability. Gaps reflect quarantined test cases or pending intake.",
     "acceptance_verified": true,
     "acceptance_status_label": "Acceptance verified by harness run F-20261111-045601 on 2026-11-11 (separated processes, not Firecracker)",
     "counts": {
-      "kept": 24,
+      "kept": 25,
       "broken": 18,
       "kept_then_reversed": 1,
       "in_progress": 70,
@@ -3827,7 +3827,7 @@
       "Local worker processes are not a VM or filesystem/network security boundary.",
       "Earlier demo revisions hardcoded tally counts instead of querying live SQLite counts; current counts render from this export.",
       "Staging references (sources/test_cases/quarantined to promises) dangle pre-verdict by design; arbitrator publishes FK ON (decided, see QUESTIONS.md).",
-      "117 of 167 published records come from the v2 pipeline; their sources were re-hashed and every quote re-found in saved text at export. Funnel and DB totals count the legacy database only."
+      "118 of 168 published records come from the v2 pipeline; their sources were re-hashed and every quote re-found in saved text at export. Funnel and DB totals count the legacy database only."
     ],
     "discrepancy_files": [
       "QUESTIONS.md",
@@ -7522,15 +7522,15 @@
         }
       }
     },
-    "v2_promises_added": 117,
+    "v2_promises_added": 118,
     "v2_merge": {
-      "databases": 12,
-      "added": 117,
+      "databases": 13,
+      "added": 118,
       "added_by_verdict": {
         "broken": 1,
         "delayed_or_partial": 3,
         "in_progress": 61,
-        "kept": 3,
+        "kept": 4,
         "undecided": 49
       },
       "skipped_duplicates": 0,
@@ -9116,6 +9116,7 @@
       ],
       "document_title": "Whole Foods Mid-Market Flagship Safety",
       "title": "Whole Foods Mid-Market Flagship Safety",
+      "reversed_date": "2023-04-10",
       "media_image_url": "https://s.hdnux.com/photos/01/66/20/50/31001134/3/rawImage.jpg",
       "image_url": "https://s.hdnux.com/photos/01/66/20/50/31001134/3/rawImage.jpg",
       "media_caption": "Whole Foods Market 64,737-square-foot flagship store at 8th and Market Street",
@@ -9191,8 +9192,7 @@
       "source_archived_url": "https://web.archive.org/web/*/https://www.webwire.com/ViewPressRel.asp?aId=285415",
       "entity_promise_count": 1,
       "entity_sample_warning": true,
-      "source_tier": "News",
-      "reversed_date": "2023-04-10"
+      "source_tier": "News"
     },
     {
       "promise_id": "P11",
@@ -25758,7 +25758,7 @@
       "entity_canonical_name": "San Francisco International Airport",
       "entity_category": "city_department",
       "entity_category_canonical": "city_department",
-      "entity_promise_count": 3,
+      "entity_promise_count": 4,
       "entity_sample_warning": false,
       "outcome_basis": {
         "rules": [
@@ -32542,7 +32542,7 @@
       "entity_canonical_name": "San Francisco International Airport",
       "entity_category": "city_department",
       "entity_category_canonical": "city_department",
-      "entity_promise_count": 3,
+      "entity_promise_count": 4,
       "entity_sample_warning": false,
       "outcome_basis": {
         "rules": [
@@ -38393,7 +38393,7 @@
       "entity_canonical_name": "San Francisco International Airport",
       "entity_category": "city_department",
       "entity_category_canonical": "city_department",
-      "entity_promise_count": 3,
+      "entity_promise_count": 4,
       "entity_sample_warning": false,
       "outcome_basis": {
         "rules": [
@@ -40978,6 +40978,190 @@
       "promise_date_basis": "publication",
       "promise_date_derived": true,
       "promised_date_note": "derived: publication date of the source",
+      "title_source": "editorial"
+    },
+    {
+      "promise_id": "SFO-28L-01",
+      "pipeline": "v2",
+      "v2_promise_id": "SFO-28L-01",
+      "promise_text": "The five-month closure of Runway 28 Left is scheduled to begin on Tuesday, January 16, 2024, and is expected to reopen no later than Monday, July 1, 2024, in advance of the Independence Day weekend and peak summer travel season.",
+      "promise_text_expanded": false,
+      "entity": "San Francisco International Airport",
+      "role": null,
+      "entity_type": "city_department",
+      "entity_type_legacy": "City Agency",
+      "sector": "Transit & Streets",
+      "category": "Transit & Streets",
+      "category_l1": "Transit & Streets",
+      "pillar": "Transit & Movement",
+      "neighborhood": "Location not stated",
+      "neighborhood_canonical": "Not stated",
+      "geographic_scope": "citywide",
+      "location_status": "not_stated",
+      "is_citywide": false,
+      "is_centroid": true,
+      "promised_date": "2023-12-18",
+      "due_date": "2024-07-01",
+      "promise_made_date": "2023-12-18",
+      "deadline_date": "2024-07-01",
+      "completion_date": null,
+      "promise_date_precision": "day",
+      "due_date_precision": "day",
+      "completion_date_precision": "not_recorded",
+      "promised_date_display": "Dec 18, 2023",
+      "due_date_display": "Jul 1, 2024",
+      "due_date_status": "present",
+      "completion_date_status": "not_captured",
+      "address_full": null,
+      "address_status": "not_captured",
+      "supervisor_district": null,
+      "district_status": "not_captured",
+      "page_number": null,
+      "verdict": "kept",
+      "verdict_reason": "The release is dated December 18, 2023 in its dateline and states Runway 28 Left is expected to reopen no later than Monday, July 1, 2024. The airport annual report page states Runway 28 Left reopened in June 2024, which is before the July 1, 2024 deadline. SFO is the entity and the release names no neighborhood. No survival sentence supplied. (current status not checked)",
+      "decided_at": "2026-12-29T04:28:18.721176+00:00",
+      "factual_outcome": "The release is dated December 18, 2023 in its dateline and states Runway 28 Left is expected to reopen no later than Monday, July 1, 2024. The airport annual report page states Runway 28 Left reopened in June 2024, which is before the July 1, 2024 deadline. SFO is the entity and the release names no neighborhood. No survival sentence supplied. (current status not checked)",
+      "source_id": "Sd2d12e357eb3",
+      "source_url": "https://www.flysfo.com/about/media/press-releases/sfo-announces-five-month-closure-runway-28l-early-2024-taxiway",
+      "source_file_path": "d2d12e357eb39db7b0f5753d4d34c7150fa369b8905c8f7ba897b1ca4bdb7a0a.md",
+      "source_hash": "d2d12e357eb39db7b0f5753d4d34c7150fa369b8905c8f7ba897b1ca4bdb7a0a",
+      "source_type": "official_record",
+      "source_tier": "Official",
+      "fetched_at": null,
+      "verbatim_quote": "The five-month closure of Runway 28 Left is scheduled to begin on Tuesday, January 16, 2024, and is expected to reopen no later than Monday, July 1, 2024, in advance of the Independence Day weekend and peak summer travel season.",
+      "title": "SFO Runway 28 Left reopening by July 1, 2024",
+      "document_title": "San Francisco International Airport Commitment",
+      "relevance": {
+        "score": 8,
+        "real": 2,
+        "measurable": 2,
+        "sf": 2,
+        "interesting": 2
+      },
+      "advocate_bundles": {},
+      "checks": [
+        {
+          "check": "authenticity_domain",
+          "passed": true,
+          "reason": "Source domain and tier re-screened at export."
+        },
+        {
+          "check": "authenticity_hash",
+          "passed": true,
+          "reason": "SHA-256 of every cited saved source re-computed at export and matched."
+        },
+        {
+          "check": "accuracy_quote",
+          "passed": true,
+          "reason": "Every cited quote found verbatim in the saved source text at export."
+        },
+        {
+          "check": "accuracy_date",
+          "passed": true,
+          "reason": "Origin publication date is consistent with the promise date and deadline."
+        },
+        {
+          "check": "verdict_evidence",
+          "passed": true,
+          "reason": "Evidence phases required by the verdict are present: DELIVERY."
+        },
+        {
+          "check": "independent_verifier",
+          "passed": true,
+          "reason": "A passed independent verifier row is recorded for this promise."
+        }
+      ],
+      "all_checks_passed": true,
+      "failed_check_count": 0,
+      "failed_check_names": [],
+      "verdict_history": [
+        {
+          "verdict": "kept",
+          "decided_at": "2026-12-29T04:28:18.721176+00:00",
+          "reason": "The release is dated December 18, 2023 in its dateline and states Runway 28 Left is expected to reopen no later than Monday, July 1, 2024. The airport annual report page states Runway 28 Left reopened in June 2024, which is before the July 1, 2024 deadline. SFO is the entity and the release names no neighborhood. No survival sentence supplied. (current status not checked)"
+        }
+      ],
+      "verification_history": [
+        {
+          "check": "advocate_kept",
+          "passed": true,
+          "checked_at": "2026-12-29T04:28:18.721176+00:00",
+          "model_id": "obvious-agent"
+        },
+        {
+          "check": "advocate_broken",
+          "passed": true,
+          "checked_at": "2026-12-29T04:28:18.721176+00:00",
+          "model_id": "obvious-agent"
+        },
+        {
+          "check": "origin_verifier",
+          "passed": true,
+          "checked_at": "2026-12-29T04:28:18.721176+00:00",
+          "model_id": "obvious-agent"
+        },
+        {
+          "check": "independent_verifier",
+          "passed": true,
+          "checked_at": "2026-12-29T04:28:18.721176+00:00",
+          "model_id": "obvious-agent"
+        },
+        {
+          "check": "outcome_basis",
+          "passed": true,
+          "checked_at": "2026-12-29T04:28:18.721176+00:00"
+        },
+        {
+          "check": "preliminary_source",
+          "passed": true,
+          "checked_at": "2026-12-29T04:28:18.724012+00:00"
+        }
+      ],
+      "evidence": [
+        {
+          "phase": "ORIGIN",
+          "source_tier": "TIER1_GOV",
+          "url": "https://www.flysfo.com/about/media/press-releases/sfo-announces-five-month-closure-runway-28l-early-2024-taxiway",
+          "published_date": "2023-12-18T19:00:02Z",
+          "source_hash": "d2d12e357eb39db7b0f5753d4d34c7150fa369b8905c8f7ba897b1ca4bdb7a0a",
+          "source_file_path": "d2d12e357eb39db7b0f5753d4d34c7150fa369b8905c8f7ba897b1ca4bdb7a0a.md",
+          "quote": "The five-month closure of Runway 28 Left is scheduled to begin on Tuesday, January 16, 2024, and is expected to reopen no later than Monday, July 1, 2024, in advance of the Independence Day weekend and peak summer travel season."
+        },
+        {
+          "phase": "DELIVERY",
+          "source_tier": "TIER1_GOV",
+          "url": "https://www.flysfo.com/about/finances/fy-2023-2024-annual-report/building-sfo",
+          "published_date": "2026-10-29T22:03:58Z",
+          "source_hash": "6a4d618bb17d1e23b58969234dd48aeb0d373b8c8482820d87028590a5fe9cb0",
+          "source_file_path": "6a4d618bb17d1e23b58969234dd48aeb0d373b8c8482820d87028590a5fe9cb0.md",
+          "quote": "Runway 28 Left reopened in June 2024, with aircraft now able to exit runways 28 Left and 28 Right more easily and safely after landing."
+        }
+      ],
+      "has_contradictory_evidence": false,
+      "verdict_supporting_evidence_count": 3,
+      "verdict_contradicting_evidence_count": 0,
+      "affirming_evidence_count": 3,
+      "refuting_evidence_count": 0,
+      "record_type": "promise",
+      "impact_rank": 168,
+      "display_no": 168,
+      "entity_canonical_name": "San Francisco International Airport",
+      "entity_category": "city_department",
+      "entity_category_canonical": "city_department",
+      "entity_promise_count": 4,
+      "entity_sample_warning": false,
+      "outcome_basis": {
+        "rules": [
+          "R4"
+        ],
+        "outcome_rule": "R4",
+        "open_ended": false,
+        "reason": "current status not checked",
+        "relied_on": [
+          "DELIVERY"
+        ],
+        "status_not_checked": true
+      },
       "title_source": "editorial"
     }
   ],

@@ -28,13 +28,13 @@
       "mean_total_after": 7.197
     },
     "service_program": {
-      "n": 167,
-      "pass_before": 152,
-      "pass_after": 152,
-      "pass_rate_before": 0.9102,
-      "pass_rate_after": 0.9102,
-      "mean_total_before": 7.174,
-      "mean_total_after": 7.234
+      "n": 168,
+      "pass_before": 153,
+      "pass_after": 153,
+      "pass_rate_before": 0.9107,
+      "pass_rate_after": 0.9107,
+      "mean_total_before": 7.179,
+      "mean_total_after": 7.238
     }
   },
   "flips_up": [],

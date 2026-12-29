@@ -14,7 +14,7 @@ It starts with a promise made in public, finds the official source, and re-check
 
 **How it works:** fetch the official source and save it, extract the promise text from saved files only, check that the promise is real, measurable, and about San Francisco, then let one advocate argue the promise was kept and another argue it was broken, from separate sources. A code-only check runs the rules and decides, with deadlines checked first. No verdict comes from a single model call.
 
-**Verified scope (`docs/data.json` on `main`, as of November 25, 2026; live counts come from the Archil database):** 167 published commitments (24 kept, 70 in progress, 18 broken, 51 undecided, 3 delayed/partial, 1 kept-then-reversed) across City Hall, SFO Airport, regional transit, sports, and tech. 13 quarantined items caught by deterministic checks and kept out of public tables. 100% agreement (21 of 21) with the hand-labeled gold set, which had 25 promises before four airport records without a source were removed. On the November 20, 2026 evaluation benchmark: 0.0% false-accept rate across 50 automated adversarial mutations.
+**Verified scope (`docs/data.json` on `main`, as of December 28, 2026; live counts come from the Archil database):** 168 published commitments (25 kept, 70 in progress, 18 broken, 51 undecided, 3 delayed/partial, 1 kept-then-reversed) across City Hall, SFO Airport, regional transit, sports, and tech. 13 quarantined items caught by deterministic checks and kept out of public tables. 100% agreement (21 of 21) with the hand-labeled gold set, which had 25 promises before four airport records without a source were removed. On the November 20, 2026 evaluation benchmark: 0.0% false-accept rate across 50 automated adversarial mutations.
 
 **Demo:** the 24/7 crisis center at 822 Geary Street, promised by Mayor Daniel Lurie, opened April 28, 2025, verdict kept. And 1,500 shelter beds in six months, verdict broken.
 
@@ -148,6 +148,10 @@ re-hashed and every quote re-found in the saved text, and failing records are
 reported and never published. Added records carry `pipeline: "v2"`; duplicates
 are skipped; counts and `database_status.v2_merge` say how many came from v2.
 Only the staging directory is written.
+
+The published site is built from `promises.db` plus thirteen v2 databases on the
+Archil disk: `v2-run2/shard-0` to `shard-3`, `v2-run3/shard-0` to `shard-7` and
+`v2-run4/shard-0`, passed in that order.
 
 ### Credentials
 
