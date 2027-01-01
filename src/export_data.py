@@ -1568,9 +1568,8 @@ def generate_promise_row_html(p, idx=0):
     neighborhood = html_esc(p.get("neighborhood", "Citywide San Francisco"))
     category = html_esc(p.get("category", "Civic Governance"))
     
-    # 0.3 Promise quote vs outcome quote
-    promise_raw = clean_quote_text(p.get("promise_text", ""))
-    promise_clamped = html_esc(promise_raw[:150] + ("…" if len(promise_raw) > 150 else ""))
+    title_raw = p.get("title") or p.get("document_title") or PROMISE_TITLES.get(p.get("promise_id"), f"Commitment {p.get('promise_id', '')}")
+    title = html_esc(title_raw)
 
     # What happened plain reason
     outcome_raw = PROMISE_FACTUAL_OUTCOMES.get(p.get("promise_id"), format_plain_verdict_reason(p.get("verdict_reason"), p.get("verdict")))
@@ -1600,7 +1599,7 @@ def generate_promise_row_html(p, idx=0):
 
     paged_cls = " paged-row hidden-page-row" if idx >= 10 else ""
 
-    return f'''              <tr class="promise-row{paged_cls}" id="promise-{pid}" data-promise-id="{pid}" tabindex="0" role="button" aria-label="Inspect #{rank} {entity}: {promise_clamped}">
+    return f'''              <tr class="promise-row{paged_cls}" id="promise-{pid}" data-promise-id="{pid}" tabindex="0" role="button" aria-label="Inspect #{rank} {entity}: {title}">
                 <td class="table-entity-cell">
                   <div class="entity-headline-row">
                     <span class="table-entity-name">{entity}</span>
@@ -1608,9 +1607,7 @@ def generate_promise_row_html(p, idx=0):
 {('                  ' + role_markup + chr(10)) if role_markup else ''}                  <div class="entity-geo-tag font-mono">{neighborhood}</div>
                 </td>
                 <td class="table-quote-cell">
-                  <div class="table-promise-block">
-                    <blockquote class="table-quote-text font-serif">&ldquo;{promise_clamped}&rdquo;</blockquote>
-                  </div>
+                  <div class="row-title">{title}</div>
                   <div class="table-outcome-block">
                     <span class="table-outcome-kicker font-mono">WHAT HAPPENED:</span>
                     <span class="table-outcome-text">{outcome_reason}</span>
