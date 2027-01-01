@@ -69,7 +69,6 @@ class TestPublishedCountSentences(unittest.TestCase):
             r"A sourced record of (\d+) San Francisco public commitments",
             r"outcome distribution of (\d+) verified promises",
             r'id="outcome-dist-verified"[^>]*>(\d+) PUBLISHED',
-            r"This site tracks (\d+) such commitments",
             r'id="tally-total">(\d+)<',
         ]
         for pattern in patterns:

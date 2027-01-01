@@ -239,25 +239,23 @@ def verify_visualizations(code, data):
           not os.path.exists(os.path.join(DEMO, "list.min.js"))
           and "list.min.js" not in html and "list.min.js" not in code["export_data.py"])
 
-    # Baked row aria-labels must carry the full displayed promise text (no
-    # separate bake-time truncation): the label's quote portion equals the
-    # visible blockquote text of the same row.
     def label_pairs(src):
-        rows = re.findall(r'<tr[^>]+class="promise-row[^"]*"[^>]*>(.*?)</tr>', src, re.S)
+        rows = re.findall(r'(<tr[^>]+class="promise-row[^"]*"[^>]*>.*?</tr>)', src, re.S)
         out = []
         for row in rows:
-            m_label = re.search(r'aria-label="Inspect #\d+ [^"]*: ([^"]*)"', row)
-            m_quote = re.search(r'<blockquote class="table-quote-text font-serif">(.*?)</blockquote>', row, re.S)
-            if m_label and m_quote:
-                quote = re.sub(r"&ldquo;|&rdquo;", '"', m_quote.group(1))
-                out.append((m_label.group(1), quote.strip()))
+            m_label = re.search(r'aria-label="(Inspect #[^"]*)"', row)
+            m_title = re.search(r'<div class="row-title">(.*?)</div>', row, re.S)
+            if m_label and m_title:
+                out.append((m_label.group(1), m_title.group(1).strip()))
         return out
 
     baked_rows = label_pairs(html)
-    truncated = [lbl[-40:] for lbl, quote in baked_rows
-                 if lbl != quote and not (lbl.endswith("…") and quote.startswith(lbl[:-1]))]
-    check("row aria-labels carry the full displayed promise text", not truncated,
-          f"{len(truncated)}/{len(baked_rows)} mismatched", )
+    mismatched = [label for label, title in baked_rows if not label.endswith(f": {title}")]
+    row_count = len(re.findall(r'<tr[^>]+class="promise-row', html))
+    check("row aria-labels match titles and registry rows contain no quotes",
+          len(baked_rows) == row_count and not mismatched
+          and 'class="table-quote-text' not in html,
+          f"{len(baked_rows)}/{row_count} labeled rows; {len(mismatched)} mismatched")
 
     promises = data["promises"]
     exp_verdicts = {}

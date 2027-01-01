@@ -29,8 +29,9 @@ class TestCopy(unittest.TestCase):
             self.assertIn(word, HTML)
         self.assertIn('id="hero-scope"', HTML)
         self.assertIn('id="verdict-legend"', HTML)
-        for v in ("Kept", "Broken", "In Progress", "Undecided", "Reversed"):
-            self.assertIn(f"<dt>{v}</dt>", HTML)
+        self.assertIn("Verdict notes", HTML)
+        self.assertNotIn("What counts as a promise:", HTML)
+        self.assertNotIn("verdict-legend-list", HTML)
         self.assertIn('id="methodology"', HTML)
 
     def test_watch_has_no_intro_or_stage_descriptions(self):

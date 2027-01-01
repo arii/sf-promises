@@ -3281,7 +3281,7 @@
       if (ent) ent.insertAdjacentHTML('afterbegin', categoryThumbHtml(p));
       const quoteCell = tr.querySelector('.table-quote-cell');
       if (quoteCell) {
-        if (p.title) quoteCell.insertAdjacentHTML('afterbegin', `<div class="row-title">${escapeHtml(p.title)}</div>`);
+        if (p.title && !quoteCell.querySelector('.row-title')) quoteCell.insertAdjacentHTML('afterbegin', `<div class="row-title">${escapeHtml(p.title)}</div>`);
         const outcome = quoteCell.querySelector('.table-outcome-block');
         if (outcome) outcome.id = `row-outcome-${pid}`;
       }
